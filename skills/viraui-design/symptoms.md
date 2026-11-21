@@ -27,8 +27,9 @@ These cues used to live in hub `description` (≤1024 discovery budget). They st
 | `style`/CSS `justify-content`/`align-items`/`safe center` on Stack      | [layout.md](layout.md) — `hAlign`/`vAlign` with prefer-`safe` content-position                          |
 | `width:100%`/`w-full`/size-fill `className` on Button or other controls | [layout.md](layout.md) — Stack `fullWidth`/`expandChildren` or control `fullWidth`                      |
 | `height:100%`/`block-size:100%` on panels/Stack children                | [layout.md](layout.md) — Stack `fullHeight` + `expandChildren` + stretch                                |
-| CSS module/Tailwind first “to match mock” on Vira root                  | [styling.md](styling.md) — coverage plan + props + `usage` before CSS                                   |
-| Smaller caption / “Made for X” logos beside names — new CSS class       | Hub Step 0 — `Text` + `Stack` + icon/`img`; plan before edit                                            |
+| CSS module/Tailwind first “to match mock” on Vira root                  | [styling.md](styling.md) — `structural` + compact coverage plan + props + `usage` before CSS            |
+| Smaller caption / “Made for X” logos beside names — new CSS class       | Hub Step 0 — `structural`; `Text` + `Stack` + icon/`img`; plan before edit                              |
+| Prop/token/copy swap only — agent still emits full coverage table       | Hub Step 0 — `micro`; skip plan; cite `skipped — micro` at ship                                         |
 | `letter-spacing`/`text-transform`/gap/padding reinvented as CSS         | [styling.md](styling.md)/[typography.md](typography.md) — public props                                  |
 | Full-bleed paragraph CSS `line-height`/`max-width`/`text-wrap`          | [typography.md](typography.md) — measure ~10–12 words/line; `lineHeight`/`maxWidth`/`wrap`/`whiteSpace` |
 | Restyle bare `ul`/`ol`/prose/tables already owned by preflight          | [preflight-baseline.md](preflight-baseline.md)                                                          |

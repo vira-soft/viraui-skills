@@ -66,7 +66,7 @@ import { LinePath, AxisBottom, GridRows, scaleLinear } from '@viraui/charts';
 | Passthrough | `scaleLinear`, `Group`, `useParentSize`, `ParentSize`, tooltip hooks, … | Re-export only — no Vira paint |
 | Preflight-safe | `ScaleSVG` | Charts wrapper (raw visx collapses under preflight `svg` rules) |
 
-Domain units under `components/<id>/` (shape, axis, grid, tooltip, legend, responsive, …).
+Domain units under `components/<id>/` (shape, axis, grid, tooltip, legend, responsive, heatmap, …).
 
 ## Name collisions
 
@@ -153,7 +153,7 @@ Activity `compose-chart`/`responsive-size` in `activity-hints.xml`. Responsive s
 
 ## Deferred
 
-Brush, zoom, drag, bounds, heatmap, voronoi, threshold, stats, wordcloud, network, sankey, chord, geo, xychart, hard-coded Gradient\* presets, shape `Link*` — import `@visx/*` directly. Specs: `foundation/exports.xml`.
+Brush, zoom, drag, bounds, voronoi, threshold, stats, wordcloud, network, sankey, chord, geo, xychart, hard-coded Gradient\* presets, shape `Link*` — import `@visx/*` directly. Specs: `foundation/exports.xml`.
 
 ## A11y
 

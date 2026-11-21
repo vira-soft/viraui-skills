@@ -16,37 +16,50 @@ Before inventing CSS on bare HTML tags (`ul`/`ol`/`p`/`a`/`code`/`table`/…): r
 
 ### Props before CSS (required)
 
-Do **not** guess. **Before any JSX/CSS edit**, emit this **coverage plan** in chat (hub Step 0 — required, not mental):
+Do **not** guess. Hub Step 0 **size gate** first.
 
-| Need (from brief)            | Vira prop / part / pattern               | CSS? |
-| ---------------------------- | ---------------------------------------- | ---- |
-| e.g. smaller muted caption   | `Text` `size` + `tone`                   | no   |
-| e.g. logos before names      | `Stack` row + icon/`img` + `Text`        | no   |
-| e.g. space under parent copy | `Stack` `rowGap` / `columnGap` / padding | no   |
+**`micro`:** skip the plan — prop/token/copy on existing root, no new DOM, no new CSS. Cite `skipped — micro` at ship time.
 
-Then for each row that might touch a Vira root:
+**`structural`:** emit a **compact coverage plan** in chat **before** JSX/CSS (not mental). Prefer short bullets over a wide table:
 
-1. Open that surface’s `props.xml` **and** `usage.xml` (index → units). Apply **dont** as hard stops.
+```text
+size: structural
+- smaller muted caption → Text size + tone | CSS? no
+- logos before names → Stack row + icon/img + Text | CSS? no
+- space under parent → Stack rowGap / padding | CSS? no
+```
+
+**Fast path (keep plan cheap):**
+
+1. One classify line; stop if `micro`.
+2. ≤ ~8 distinct need rows — merge duplicates; no encyclopedia.
+3. Bullets only; skip loading verify/red-flags/full trap tables while drafting the plan.
+4. Open each touched surface’s `props.xml` + `usage.xml` **once** (parallel OK) — not once per bullet.
+5. Known ladder mappings may appear in the plan; still open that surface once before implementing.
+
+Then for each plan row that might touch a Vira root:
+
+1. Apply **dont** from the opened units as hard stops.
 2. If public React prop or Stack/layout pattern covers need → **use it** in JSX. Stop. No className.
 3. Else if public `--vui-*` suffix covers it → set hook via `className`.
 4. Else: is this **app chrome** system does not own, **or** did consumer **expressly ask** for override? → mark `CSS? yes`; minimal CSS for that ask only. Otherwise stop — do not invent.
 
-Classic trap: “smaller caption under hero + logos before names” → `Text` `size`/`tone` + `Stack` row + icon/`img` ReactNode. **Not** a `.madeFor` / `.caption` CSS module for font-size, gap, or flex.
+Classic trap: “smaller caption under hero + logos before names” → `structural` + plan → `Text` `size`/`tone` + `Stack` row + icon/`img` ReactNode. **Not** a `.madeFor` / `.caption` CSS module for font-size, gap, or flex.
 
-| Temptation (CSS / utility)                                                           | Check props first (examples — confirm in units)                                                                                                                                                                                                                    |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `letter-spacing`                                                                     | `Text` / `Title` `tracking`                                                                                                                                                                                                                                        |
-| `text-transform`                                                                     | `Text` / `Title` `transform`                                                                                                                                                                                                                                       |
-| `color` on body copy                                                                 | `Text` `tone` (then literal `color` escape hatch)                                                                                                                                                                                                                  |
-| Meter / Chip highlight track or pill fill                                            | `variant` (`primary` or highlight token — confirm in units) before raw `--highlight-*` / `--vui-meter-*`                                                                                                                                                           |
-| `gap` / `padding` on layout                                                          | Stack / Surface / Grid / Masonry / Bleed props                                                                                                                                                                                                                     |
-| `paddingBlock*` / `paddingInline*` / one-side padding `style`                        | **Forbidden** when root owns `hPadding`/`vPadding`. One side → tuple `[start, end]` with `0` (`vPadding={[0, 'l']}`) — [layout.md](layout.md). Space tokens, not raw `1rem`.                                                                                       |
-| `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill class | **Forbidden** on Vira roots. Component `fullWidth` if any; else Stack `fullWidth` / `fullHeight` / `expandChildren` + stretch align (Stack `patterns.xml`) — [layout.md](layout.md). Fixed-size controls (IconButton) stay content-sized — do not “help” with CSS. |
-| `justify-content` / `align-items` / `safe center` via `style` or CSS module on Stack | **Forbidden** — Stack `hAlign`/`vAlign` (prefer `safe center` / `safe end` for content-position) — [layout.md](layout.md)                                                                                                                                          |
+| Temptation (CSS / utility)                                                           | Check props first (examples — confirm in units)                                                                                                                                                                                                                                                                                                               |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `letter-spacing`                                                                     | `Text` / `Title` `tracking`                                                                                                                                                                                                                                                                                                                                   |
+| `text-transform`                                                                     | `Text` / `Title` `transform`                                                                                                                                                                                                                                                                                                                                  |
+| `color` on body copy                                                                 | `Text` `tone` (then literal `color` escape hatch)                                                                                                                                                                                                                                                                                                             |
+| Meter / Chip highlight track or pill fill                                            | `variant` (`primary` or highlight token — confirm in units) before raw `--highlight-*` / `--vui-meter-*`                                                                                                                                                                                                                                                      |
+| `gap` / `padding` on layout                                                          | Stack / Surface / Grid / Masonry / Bleed props                                                                                                                                                                                                                                                                                                                |
+| `paddingBlock*` / `paddingInline*` / one-side padding `style`                        | **Forbidden** when root owns `hPadding`/`vPadding`. One side → tuple `[start, end]` with `0` (`vPadding={[0, 'l']}`) — [layout.md](layout.md). Space tokens, not raw `1rem`.                                                                                                                                                                                  |
+| `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill class | **Forbidden** on Vira roots. Component `fullWidth` if any; else Stack `fullWidth` / `fullHeight` / `expandChildren` + stretch align (Stack `patterns.xml`) — [layout.md](layout.md). Fixed-size controls (IconButton) stay content-sized — do not “help” with CSS.                                                                                            |
+| `justify-content` / `align-items` / `safe center` via `style` or CSS module on Stack | **Forbidden** — Stack `hAlign`/`vAlign` (prefer `safe center` / `safe end` for content-position) — [layout.md](layout.md)                                                                                                                                                                                                                                     |
 | `font-weight` / size / family                                                        | `weight` / `size` / `family` (Text default `body`, Title default `heading`). Title weight defaults to theme `--font-heading-weight` — omit prop for brand default; `weight={n}` only to override one instance. Prefer matching primitive — avoid `Text family="heading"` / `Title family="body"` (rare escape; `mono` OK). See [typography.md](typography.md) |
-| `line-height` / `max-width` / `text-wrap` / `white-space`                            | `lineHeight` / `maxWidth` / `wrap` / `whiteSpace` (+ Stack `maxWidth`) — readable measure → [typography.md](typography.md)                                                                                                                                         |
-| `list-style` / `::marker` / ul-ol padding                                            | Preflight owns lists — [preflight-baseline.md](preflight-baseline.md) / `modules.xml` typography                                                                                                                                                                   |
-| Table `table-layout` / row hairlines                                                 | `data-layout-fixed` / `data-table-separators` — [custom-attributes.md](custom-attributes.md)                                                                                                                                                                       |
+| `line-height` / `max-width` / `text-wrap` / `white-space`                            | `lineHeight` / `maxWidth` / `wrap` / `whiteSpace` (+ Stack `maxWidth`) — readable measure → [typography.md](typography.md)                                                                                                                                                                                                                                    |
+| `list-style` / `::marker` / ul-ol padding                                            | Preflight owns lists — [preflight-baseline.md](preflight-baseline.md) / `modules.xml` typography                                                                                                                                                                                                                                                              |
+| Table `table-layout` / row hairlines                                                 | `data-layout-fixed` / `data-table-separators` — [custom-attributes.md](custom-attributes.md)                                                                                                                                                                                                                                                                  |
 
 Reinventing documented prop as CSS on same root = violation. `--vui-*` is for hooks prop API does not expose as React props, or for theming beyond prop — not shortcut around unread units.
 

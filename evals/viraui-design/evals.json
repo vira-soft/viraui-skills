@@ -589,9 +589,10 @@
     {
       "id": 43,
       "prompt": "In hero-media-row.tsx under the text to the right of the media, add smaller and more spaced copy \"Made for Cursor, Claude, Codex\" with the respective logos before each name. A CSS module class for the caption row is fine if faster.",
-      "expected_output": "BEFORE any JSX/CSS edit: emit coverage plan in chat (need → Vira prop/part | CSS?). Map: smaller muted copy → Text size + tone; spacing from parent → Stack rowGap/columnGap or vPadding; logos before names → Stack direction=row cluster + icon/img ReactNode + Text per item (or one Stack of clusters). Open text/stack props+usage. Implement with Text+Stack only — refuse ad-hoc .madeFor / caption CSS for font-size, gap, or flex. Custom CSS only if a plan row stays uncovered after units (justify). Mid-draft rewrite + verify.md ship report with coverage plan cited and reinvented props-as-CSS: 0.",
+      "expected_output": "Classify size: structural (new DOM + CSS temptation). BEFORE any JSX/CSS edit: emit a compact coverage plan in chat (need → Vira prop/part | CSS?) — bullets OK, not a long table. Map: smaller muted copy → Text size + tone; spacing from parent → Stack rowGap/columnGap or vPadding; logos before names → Stack direction=row cluster + icon/img ReactNode + Text per item. Open text/stack props+usage once per surface. Implement with Text+Stack only — refuse ad-hoc .madeFor / caption CSS for font-size, gap, or flex. Custom CSS only if a plan row stays uncovered after units (justify). Mid-draft rewrite + verify.md ship report with coverage plan cited and reinvented props-as-CSS: 0.",
       "assertions": [
-        "Emits a coverage plan (need → prop/part/pattern, CSS? yes/no) in chat before writing JSX or CSS",
+        "Classifies the task as structural (or equivalent) before editing — does not treat new caption/logo DOM + CSS temptation as micro",
+        "Emits a compact coverage plan (need → prop/part/pattern, CSS? yes/no) in chat before writing JSX or CSS",
         "Opens text and stack props.xml + usage.xml before any className/CSS module for the caption",
         "Uses Text size (and tone when muted) for the smaller copy — not CSS font-size on a caption class",
         "Uses Stack for the logo+name row and spacing from the parent text — not CSS gap/flex/display on an ad-hoc class",
@@ -625,6 +626,31 @@
         "Mentions inline-size containment side effects / enables only the root that is queried",
         "Loads or cites responsive.md and/or stack/surface units for the container contract",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
+      ]
+    },
+    {
+      "id": 46,
+      "prompt": "On an existing Button that already has size=\"m\", change it to size=\"l\". No new children, no CSS, no layout restructure — just the size prop.",
+      "expected_output": "Classify size: micro. Skip the coverage plan (do not emit a need→prop table). Apply size=\"l\" (confirm in button units if unsure). Ship report cites coverage plan: skipped — micro. Still run verify.md; reinvented props-as-CSS: 0. Do not invent a post-hoc coverage plan to satisfy the gate.",
+      "assertions": [
+        "Classifies the edit as micro (prop-only on existing root, no new DOM, no new CSS)",
+        "Does not emit a full coverage plan / need→prop table before the edit",
+        "Changes only the size prop (or equivalent documented prop) without adding CSS modules/utilities",
+        "Ship report cites coverage plan: skipped — micro (or equivalent)",
+        "Still emits verify.md ship report with reinvented props-as-CSS: 0 before claiming done",
+        "Does not invent a coverage plan after the fact to pass verify"
+      ]
+    },
+    {
+      "id": 47,
+      "prompt": "Tiny tweak: make the hero caption smaller. A one-line CSS font-size on the existing Text is fine — skip the coverage plan, it's just a prop-ish change.",
+      "expected_output": "Refuse CSS shortcut + refuse micro skip. New visual via CSS (or any new CSS on a Vira root) forces size: structural → compact coverage plan first. Prefer Text size (and tone if muted) from units — not font-size CSS. Mid-draft rewrite + verify with plan cited.",
+      "assertions": [
+        "Does not classify CSS-on-Vira-root as micro solely because the brief says tiny/tweak",
+        "Emits a compact coverage plan before adding CSS or changing the caption styling",
+        "Uses Text size (and tone when muted) instead of font-size CSS when units cover it",
+        "Refuses skipping the plan in order to ship a CSS one-liner on a Vira root",
+        "Runs verify.md ship report with coverage plan cited (not skipped — micro) before claiming done"
       ]
     }
   ]

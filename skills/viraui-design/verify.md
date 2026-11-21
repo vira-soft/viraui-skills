@@ -8,7 +8,7 @@ Compose-time loops in sibling refs stay in place. This file = **ship-time** gate
 
 ## Hard gate
 
-1. Confirm a **coverage plan** was emitted in chat **before** the first JSX/CSS edit this task (hub Step 0). Missing plan = critical — do not invent one after the fact to pass; re-do from plan if edits already shipped replaceable CSS.
+1. Confirm hub Step 0 **size gate**: `structural` → **coverage plan** emitted in chat **before** first JSX/CSS edit; `micro` → plan skipped and ship report cites `coverage plan: skipped — micro`. Missing plan on structural work = critical — do not invent one after the fact; re-do from plan if edits already shipped replaceable CSS. Calling a CSS-on-Vira-root edit `micro` = critical.
 2. Run **CSS rewrite inventory** (below) on **final** diff.
 3. Copy checklist below into working notes.
 4. Mark each item against **final** output (not plan).
@@ -42,7 +42,7 @@ Rules:
 
 ### Discovery / authority
 
-- [ ] **Coverage plan** emitted in chat before first JSX/CSS edit (need → prop/part/pattern | CSS?). Logo+label / smaller caption / spacing rows map to `Text`/`Stack`/icons — not a new CSS class. Missing plan = critical.
+- [ ] **Size gate** cited; if `structural` → compact **coverage plan** before first edit (need → prop/part/pattern | CSS?); if `micro` → `skipped — micro` (prop/copy only, no new DOM/CSS). Logo+label / new caption DOM / any new CSS = structural. Missing plan on structural = critical.
 - [ ] Specs **index-first** for every Vira surface touched (`index.xml` / `@viraui/react/specs` → scoped units). Charts / data viz → `@viraui/charts/specs` via [charts.md](charts.md) (install `@viraui/charts` + `@visx/visx` first if missing). No first discovery via `ls` / `rg` / `grep` on `dist/components/**` or `*.d.ts` trees.
 - [ ] **Compose-with:** `props.xml` + `usage.xml` opened **before** any CSS module / utility / size-fill `className` on those Vira roots. No “I already know this control — style first.” Unsolicited reshape CSS forbidden; consumer-requested overrides still need units first.
 - [ ] No invented props, parts, hooks, or CSS prefixes. Stories are examples only — never API authority.
@@ -145,7 +145,7 @@ Copy + fill. Omit = fail (don't claim done).
 ```markdown
 ## Adversarial verify
 
-- coverage plan (before first edit): yes — summary of need→prop/part rows | **missing = critical**
+- coverage plan: yes — summary of need→prop/part rows | skipped — micro | **missing on structural = critical**
 - specs/units: …
 - CSS rewrite inventory: none | declaration → prop/part/--vui-*/justify/delete (every new CSS/utility/style)
 - custom CSS on Vira roots kept: none | list + why (app chrome / explicit ask only)
