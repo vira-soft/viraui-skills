@@ -47,6 +47,7 @@ Ids below are package folder/index ids (co-located exports share parent folder â
 | Flex row/column | `Stack` | `stack` |
 | CSS grid tracks | `Grid` | `grid` |
 | Themed panel/card | `Surface` | `surface` |
+| Lock child box to CSS aspect-ratio | `AspectRatio` | `aspect-ratio` |
 | Break out of padding | `Bleed` | `bleed` |
 | Visually hidden, AT-accessible text | `SROnly` | `sr-only` |
 | Column masonry grid | `Masonry` | `masonry` |
