@@ -108,6 +108,7 @@ Both `wrap="nowrap"` and `whiteSpace="nowrap"` can stop wrapping — **prefer `w
 3. Set `lineHeight` when default is wrong for size/context.
 4. Default `wrap="pretty"`; pass `wrap="balance"` when short multi-line needs even rag.
 5. `align` only when intentional.
+6. Heading color → `Title` `tone` (nest muted Title; omit every other prop so type inherits). Nested Text/Title: omit = inherit outer typography.
 
 ```tsx
 <Stack rowGap="m" expandChildren maxWidth="70ch">

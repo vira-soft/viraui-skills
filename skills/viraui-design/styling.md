@@ -50,7 +50,7 @@ Classic trap: “smaller caption under hero + logos before names” → `structu
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `letter-spacing`                                                                     | `Text` / `Title` `tracking`                                                                                                                                                                                                                                                                                                                                   |
 | `text-transform`                                                                     | `Text` / `Title` `transform`                                                                                                                                                                                                                                                                                                                                  |
-| `color` on body copy                                                                 | `Text` `tone` (then literal `color` escape hatch)                                                                                                                                                                                                                                                                                                             |
+| `color` on body / heading copy                                                       | `Text` / `Title` `tone` (then literal `color` escape hatch)                                                                                                                                                                                                                                                                                                   |
 | Meter / Chip highlight track or pill fill                                            | `variant` (`primary` or highlight token — confirm in units) before raw `--highlight-*` / `--vui-meter-*`                                                                                                                                                                                                                                                      |
 | `gap` / `padding` on layout                                                          | Stack / Surface / Grid / Masonry / Bleed props                                                                                                                                                                                                                                                                                                                |
 | `paddingBlock*` / `paddingInline*` / one-side padding `style`                        | **Forbidden** when root owns `hPadding`/`vPadding`. One side → tuple `[start, end]` with `0` (`vPadding={[0, 'l']}`) — [layout.md](layout.md). Space tokens, not raw `1rem`.                                                                                                                                                                                  |
@@ -65,7 +65,7 @@ Reinventing documented prop as CSS on same root = violation. `--vui-*` is for ho
 
 Never use `style` for Vira-coverable box-model keys on Vira components (`blockSize` / `inlineSize` / `display` / `padding` / `paddingBlock*` / `paddingInline*` / `margin` / `gap`) or themeable values (`color` / `radius` / shadows / elevation / z-index). Prefer props, then `className` (CSS module or Tailwind). One-sided inset → `vPadding`/`hPadding` `[start, end]` tuples — not `paddingBlockEnd: '1rem'`.
 
-Body copy color: prefer `Text` `tone` (`default` | `primary` | `muted` | `interactive` | `positive` | `informative` | `danger` | `warning`) over literal `color` or raw `--global-*` / `--highlight-*` on wrappers. `primary` → `--global-primary`; literal `color` still wins when set.
+Body / heading color: prefer `Text` / `Title` `tone` (`default` | `primary` | `muted` | `interactive` | `positive` | `informative` | `danger` | `warning`) over literal `color` or raw `--global-*` / `--highlight-*` on wrappers. `primary` → `--global-primary`; literal `color` still wins when set. Mixed-tone heading → nest Title with `tone` (omit nested `size` / `lineHeight`).
 
 Fluid type: Text locks size by default (`fluid` false); pass `fluid` for viewport clamp on page/body copy. Title still clamps by default — use `fluid={false}` on dense chrome headings. Theme `--effect-fluid-typography: initial` locks all instances.
 
@@ -79,11 +79,11 @@ theme is design. Every Vira surface ships resolved default paint; **omitting col
 | ------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | Plain reading / chrome    | omit color props entirely                                                        | restate default (`color="var(--global-foreground)"` on part whose default is already foreground) |
 | Status / severity / bands | per-zone or per-segment token (`--highlight-*`), plus arc that follows them      | color every part up front "to match mock" or "to be safe"                                        |
-| One accent for hierarchy  | surface's own prop (`Text tone`, `Meter` / `Chip` `variant`, `IconMeter` accent) | raw `--highlight-*` when prop already names semantics                                            |
+| One accent for hierarchy  | surface's own prop (`Text` / `Title` `tone`, `Meter` / `Chip` `variant`, `IconMeter` accent) | raw `--highlight-*` when prop already names semantics                                            |
 
 Restating documented default is quiet failure: it changes nothing on screen, and it pins that part to literal token so theme changes stop reaching it. Treat "set color so it's explicit" as bug, same as passing any other equals-default prop (`discovery.md` → omit equals-default props).
 
-Applies per component family: `Gauge` parts (`color`, `tailColor`, `dimColor`, `haloColor`, `zones[].color`), `Meter` / `Chip` `variant`, `IconMeter` accent, `Text` `tone`. Confirm default in that surface's `props.xml` before adding paint.
+Applies per component family: `Gauge` parts (`color`, `tailColor`, `dimColor`, `haloColor`, `zones[].color`), `Meter` / `Chip` `variant`, `IconMeter` accent, `Text` / `Title` `tone`. Confirm default in that surface's `props.xml` before adding paint.
 
 ## Modern CSS motion (prefer over JS)
 
@@ -208,7 +208,7 @@ Do not set `z-index` above `4` unless extremely necessary. In-tree exception: th
 - `style` / CSS `justify-content` / `align-items` / `safe center` on Stack when `hAlign`/`vAlign` cover it — prefer `safe center` / `safe end` ([layout.md](layout.md)).
 - Inline gap/padding/radius/color/sizing before checking props.
 - Part color set to its own default (`color="var(--global-foreground)"` on Gauge ticks/text, `color="var(--global-primary)"` on `GaugeArc`, `variant="primary"` on `Meter` that already defaults to it) — paint only for meaning — [Paint: defaults first](#paint-defaults-first).
-- Body copy via raw `--global-*` / literal `color` when `Text tone` covers it.
+- Body / heading copy via raw `--global-*` / literal `color` when `Text` / `Title` `tone` covers it.
 - `list-style` / marker / ul-ol padding, link underline, or inline `code`/`kbd`/`mark` chrome when preflight already owns it — [preflight-baseline.md](preflight-baseline.md).
 - `Surface elevation={…}` or hand-rolled `box-shadow` instead of `Elevator`.
 - `z-index` `999`+ to escape overlays; sticky header above Dialog.
