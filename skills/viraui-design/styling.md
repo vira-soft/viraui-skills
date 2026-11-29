@@ -142,7 +142,7 @@ Still Vira for Dialog / Popover / Menu / Tooltip / Toast — do not replace thos
 
 - `ButtonLink` / `IconButtonLink` share `--vui-button-*`.
 - Compound hooks sit on documented part root (e.g. `Dialog.Sheet`).
-- Button family / `Avatar` / `AvatarGroup` inside padded `Surface`: prefer `radius="auto"` (concentric `--vui-*-radius-*`, group also drives overlap hole + overflow) over hand-tuning radius tokens. Default `radius="natural"` is size-driven; `radius="pill"` is fully rounded (no boolean `pill` prop). On `AvatarGroup`, set group `radius` — not per-avatar.
+- Button family / `Avatar` / `AvatarGroup` / field controls (`Textfield`, `Textarea`, `Select`, `Autocomplete`, `NumberField`, `OTPField`) inside padded `Surface`: prefer `radius="auto"` (concentric `--vui-*-radius-*` / `--vui-*-border-radius-*`, group also drives overlap hole + overflow) over hand-tuning radius tokens. Default `radius="natural"` is size-driven; `radius="pill"` is fully rounded (no boolean `pill` prop). On `AvatarGroup` / `OTPField`, set Root/group `radius` — not per-avatar or per-slot. Select/Autocomplete list popups stay Surface-owned.
 
 ```css
 .primaryAction {
