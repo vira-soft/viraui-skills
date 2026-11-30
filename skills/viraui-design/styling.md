@@ -67,7 +67,7 @@ Never use `style` for Vira-coverable box-model keys on Vira components (`blockSi
 
 Body / heading color: prefer `Text` / `Title` `tone` (`default` | `primary` | `muted` | `interactive` | `positive` | `informative` | `danger` | `warning`) over literal `color` or raw `--global-*` / `--highlight-*` on wrappers. `primary` → `--global-primary`; literal `color` still wins when set. Mixed-tone heading → nest Title with `tone` (omit nested `size` / `lineHeight`).
 
-Fluid type: Text locks size by default (`fluid` false); pass `fluid` for viewport clamp on page/body copy. Title still clamps by default — use `fluid={false}` on dense chrome headings. Theme `--effect-fluid-typography: initial` locks all instances.
+Fluid type: Text and Title lock size by default (`fluid` false); pass `fluid` for viewport clamp on page/display copy. Theme `--effect-fluid-typography: initial` locks all instances even when `fluid` is true.
 
 Layout roots first → [layout.md](layout.md). Then layout/visual props from units. Motion **tokens** → **viraui-motion**. Motion **implementation** → prefer modern CSS below before JS/React.
 

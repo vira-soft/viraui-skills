@@ -1,6 +1,6 @@
 # Layout
 
-**When to read:** any compose that uses `Stack`, `Surface`, `Grid`, `Masonry`, `Bleed`, `AspectRatio`, `Prose`, or other Vira layout roots — including page/section flex, panels, galleries, articles, and container queries.
+**When to read:** any compose that uses `Stack`, `Surface`, `Grid`, `Masonry`, `Bleed`, `AspectRatio`, `ScrollArea`, `Prose`, or other Vira layout roots — including page/section flex, panels, galleries, articles, and container queries.
 
 Exact prop names/defaults → `components/<id>/props.xml` (+ types verify). Multi-surface screen recipes → `@viraui/react/specs/patterns/*` (`compose-layout-first`, `settings-*`, `card-grid`, …). Stack-owned fill / Surface-render / page-chrome / equal-width → `components/stack/patterns.xml` (+ stack `usage`). Activity `compose-layout`. Discipline only.
 

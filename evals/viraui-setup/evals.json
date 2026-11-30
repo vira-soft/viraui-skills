@@ -119,12 +119,12 @@
     {
       "id": 11,
       "prompt": "I want Text and Title sizes fixed at their largest step — no fluid scaling when the viewport shrinks. How do I turn that off?",
-      "expected_output": "Set --effect-fluid-typography: initial on the theme root (:root or html). Empty/unset keeps fluid clamp on (brand default). Off locks Text/Title to each size’s theme scale token (--font-scale-body-* / --font-scale-display / --font-scale-h*). No React prop or data-* on Text/Title. Text size s and xs stay fixed either way.",
+      "expected_output": "Text and Title already lock size by default (fluid false). For a global lock that also blocks fluid={true}, set --effect-fluid-typography: initial on the theme root (:root or html). Empty/unset allows clamp only when an instance passes fluid. Off locks Text/Title to each size’s theme scale token (--font-scale-body-* / --font-scale-display / --font-scale-h*). Text size s and xs stay fixed either way.",
       "assertions": [
-        "Names --effect-fluid-typography: initial as the opt-out",
-        "Says off locks Text/Title at theme scale tokens (or equivalent fixed-at-token wording)",
-        "Does not invent a fluid/static React prop or data-* on Text/Title",
-        "Mentions empty/unset (or brand default) keeps fluid on"
+        "Notes Text/Title default locked (fluid false) and/or names --effect-fluid-typography: initial as the global opt-out",
+        "Says theme off locks Text/Title at theme scale tokens (or equivalent fixed-at-token wording)",
+        "Does not claim fluid is on by default for Title or Text",
+        "Mentions empty/unset allows clamp only when fluid is passed (or equivalent opt-in wording)"
       ]
     },
     {

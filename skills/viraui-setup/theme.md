@@ -50,7 +50,7 @@ Authority: `@viraui/react/specs/foundation/theme-topics.xml`. Preset paths → [
 | Base | `--base-*` | Neutral ramp |
 | Global | `--global-*` | Foreground, background, primary, muted, interactive, disabled, contrast |
 | Highlight | `--highlight-*` | Status / decorative |
-| Effects | `--effect-vibrancy`, `--effect-corner-shape`, `--effect-holofoil`, `--effect-shadows`, `--effect-fluid-typography` | Empty/unset = on, `initial` = off; brand holofoil defaults `initial`; shadows on → preflight `data-elevation*`; holofoil on → preflight `body::after` foil; fluid-typography on → Text/Title clamp prev→scale token (off locks `--font-scale-*` for that size) |
+| Effects | `--effect-vibrancy`, `--effect-corner-shape`, `--effect-holofoil`, `--effect-shadows`, `--effect-fluid-typography` | Empty/unset = on, `initial` = off; brand holofoil defaults `initial`; shadows on → preflight `data-elevation*`; holofoil on → preflight `body::after` foil; fluid-typography on → Text/Title clamp only when instance passes `fluid` (both default locked; off locks `--font-scale-*` even with `fluid`) |
 | Vibrancy | `--vibrancy-blur` | Glass blur amount (px input) for `data-vibrant` |
 | Radius | `--radius-*`, `--corner-shape` | Radius scale + corner-shape. With `--effect-corner-shape` on, theme `corner-shape` can cap full/pill radius — raw CSS pills need local `corner-shape: unset` (consumer-owned). ViraUI sets internal `--__corner-shape` for token `full` / pills. |
 | Space | `--space-*` | Spacing scale |
