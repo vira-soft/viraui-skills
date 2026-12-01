@@ -29,13 +29,13 @@ Don't fake widgets (`role="button"` on `Stack`/`div` — use `Button` / `IconBut
 
 `Title` / `Text` default `span`. **Size / tone = look. Tag = meaning** — set host via `render`. Prefer **most correct native HTML element** over ARIA or generic `span`/`div`. Table = **examples only** — not closed list (`mark`, `code`, `kbd`, `samp`, `var`, `cite`, `q`, `abbr`, `address`, `small`, `del`/`ins`, `dfn`, `data`, … — pick what content is).
 
-| Meaning (examples) | Host via `render` (examples) |
-| --- | --- |
-| Document / section heading | `Title` + `h1`…`h6` (never bare `Title` as outline) |
-| Block body / paragraph | `Text` + `p` when copy is block |
-| Date or time | `Text` + `time` with machine-readable `dateTime` |
-| Calculation / form result | `Text` + `output` (wire `htmlFor` / form when applies) |
-| Inline prose link | `Text` + `a` (`href` required) |
+| Meaning (examples)          | Host via `render` (examples)                                 |
+| --------------------------- | ------------------------------------------------------------ |
+| Document / section heading  | `Title` + `h1`…`h6` (never bare `Title` as outline)          |
+| Block body / paragraph      | `Text` + `p` when copy is block                              |
+| Date or time                | `Text` + `time` with machine-readable `dateTime`             |
+| Calculation / form result   | `Text` + `output` (wire `htmlFor` / form when applies)       |
+| Inline prose link           | `Text` + `a` (`href` required)                               |
 | Stress / importance in copy | `em` / `strong` when meaning needs it — not weight/CSS alone |
 
 Rule: meaning → correct element → `render` that host. Confirm defaults/don’ts in `title` / `text` `a11y` + `usage` units. Don't use `Text` as heading; don't treat `Title` `size` as HTML level.
@@ -88,6 +88,8 @@ Rule: meaning → correct element → `render` that host. Confirm defaults/don�
 ```
 
 ## Buttons, forms, overlays, decorative
+
+Disabled Button family (`Button` / `IconButton` / `ToggleButton` / `ToggleTextButton`, and `Tabs.Tab` chrome) stays in the tab order by default (`focusableWhenDisabled` true → `aria-disabled`). Opt out with `focusableWhenDisabled={false}`. Confirm surface `a11y.xml`.
 
 Confirm labels, Field ownership, Dialog/Popover titles, decorative `aria-hidden` in target surface `a11y.xml` / `usage.xml`. Don't invent widget ARIA from APG samples.
 

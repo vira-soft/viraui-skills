@@ -24,32 +24,32 @@ Fetch pattern URL, not example-index. No row = no APG widget pattern; audit page
 
 Base: `https://www.w3.org/WAI/ARIA/apg/patterns/<id>/`
 
-| Vira | Pattern | URL |
-| --- | --- | --- |
-| `Accordion` | Accordion | https://www.w3.org/WAI/ARIA/apg/patterns/accordion/ |
-| `Autocomplete` | Combobox | https://www.w3.org/WAI/ARIA/apg/patterns/combobox/ |
-| `Button` / `IconButton` / `ToggleButton` / `ToggleTextButton` | Button | https://www.w3.org/WAI/ARIA/apg/patterns/button/ |
-| `ButtonLink` / `IconButtonLink` | Link | https://www.w3.org/WAI/ARIA/apg/patterns/link/ |
-| `Checkbox` / `CheckboxGroup` | Checkbox | https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/ |
-| `Dialog` | Dialog (Modal) | https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ |
-| `Disclosure` | Disclosure | https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/ |
-| `Menu` | Menu Button | https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/ |
-| `OTPField` | n/a (Base UI OTP labeling) | — |
-| `NumberField` | n/a (Base UI Number Field labeling) | — |
-| `Meter` | Meter | https://www.w3.org/WAI/ARIA/apg/patterns/meter/ |
-| `IconMeter` | Meter | https://www.w3.org/WAI/ARIA/apg/patterns/meter/ |
-| `Gauge` | Meter | https://www.w3.org/WAI/ARIA/apg/patterns/meter/ |
-| `GaugeControl` | Slider | https://www.w3.org/WAI/ARIA/apg/patterns/slider/ |
-| `Popover` | Disclosure | https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/ |
-| `Radio` / `RadioGroup` | Radio Group | https://www.w3.org/WAI/ARIA/apg/patterns/radio/ |
-| `Select` | Combobox | https://www.w3.org/WAI/ARIA/apg/patterns/combobox/ |
-| `Slider` | Slider | https://www.w3.org/WAI/ARIA/apg/patterns/slider/ |
-| `Switch` | Switch | https://www.w3.org/WAI/ARIA/apg/patterns/switch/ |
-| `Tabs` | Tabs | https://www.w3.org/WAI/ARIA/apg/patterns/tabs/ |
-| `Toast` | Alert | https://www.w3.org/WAI/ARIA/apg/patterns/alert/ |
-| `ToggleGroup` | Toolbar | https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/ |
-| `Tooltip` | Tooltip | https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/ |
-| `Fieldset` | Radio Group / Checkbox (group name) | https://www.w3.org/WAI/ARIA/apg/patterns/radio/ |
-| Page landmarks | Landmarks | https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/ |
+| Vira                                                          | Pattern                             | URL                                                    |
+| ------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------ |
+| `Accordion`                                                   | Accordion                           | https://www.w3.org/WAI/ARIA/apg/patterns/accordion/    |
+| `Autocomplete`                                                | Combobox                            | https://www.w3.org/WAI/ARIA/apg/patterns/combobox/     |
+| `Button` / `IconButton` / `ToggleButton` / `ToggleTextButton` | Button                              | https://www.w3.org/WAI/ARIA/apg/patterns/button/       |
+| `ButtonLink` / `IconButtonLink`                               | Link                                | https://www.w3.org/WAI/ARIA/apg/patterns/link/         |
+| `Checkbox` / `CheckboxGroup`                                  | Checkbox                            | https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/     |
+| `Dialog`                                                      | Dialog (Modal)                      | https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ |
+| `Disclosure`                                                  | Disclosure                          | https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/   |
+| `Menu`                                                        | Menu Button                         | https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/  |
+| `OTPField`                                                    | n/a (Base UI OTP labeling)          | —                                                      |
+| `NumberField`                                                 | n/a (Base UI Number Field labeling) | —                                                      |
+| `Meter`                                                       | Meter                               | https://www.w3.org/WAI/ARIA/apg/patterns/meter/        |
+| `IconMeter`                                                   | Meter                               | https://www.w3.org/WAI/ARIA/apg/patterns/meter/        |
+| `Gauge`                                                       | Meter                               | https://www.w3.org/WAI/ARIA/apg/patterns/meter/        |
+| `GaugeControl`                                                | Slider                              | https://www.w3.org/WAI/ARIA/apg/patterns/slider/       |
+| `Popover`                                                     | Disclosure                          | https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/   |
+| `Radio` / `RadioGroup`                                        | Radio Group                         | https://www.w3.org/WAI/ARIA/apg/patterns/radio/        |
+| `Select`                                                      | Combobox                            | https://www.w3.org/WAI/ARIA/apg/patterns/combobox/     |
+| `Slider`                                                      | Slider                              | https://www.w3.org/WAI/ARIA/apg/patterns/slider/       |
+| `Switch`                                                      | Switch                              | https://www.w3.org/WAI/ARIA/apg/patterns/switch/       |
+| `Tabs`                                                        | Tabs                                | https://www.w3.org/WAI/ARIA/apg/patterns/tabs/         |
+| `Toast`                                                       | Alert                               | https://www.w3.org/WAI/ARIA/apg/patterns/alert/        |
+| `ToggleGroup`                                                 | Toolbar                             | https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/      |
+| `Tooltip`                                                     | Tooltip                             | https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/      |
+| `Fieldset`                                                    | Radio Group / Checkbox (group name) | https://www.w3.org/WAI/ARIA/apg/patterns/radio/        |
+| Page landmarks                                                | Landmarks                           | https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/    |
 
 `LinearProgress` — no APG widget row; determinate vs `value={null}` stays in **viraui-design** [accessibility.md](../viraui-design/accessibility.md). `Interpolator` — no APG widget row; two-face morph shell; faces own semantics; no auto-focus (`components/interpolator/a11y.xml`). `OTPField` — no APG widget row; first slot uses field label; later slots Base UI `Character N of {length}` names (see `components/otp-field/a11y.xml`). `NumberField` — no APG widget row; visible `label` names control; steppers use Decrement/Increment names; optional label scrub (see `components/number-field/a11y.xml`). Layout (`Stack`, `Surface`, `Grid`, `Prose`, `SROnly`, `AspectRatio`, …), `BreakpointsProvider` / `useBreakpoints`, `DirectionProvider` / `useDirection`, decorative effects = not APG widgets. `AspectRatio` — no host DOM / no widget role; child name/role authoritative (`components/aspect-ratio/a11y.xml`). `ScrollArea` — layout scrollport / region (Base UI Viewport focus when overflow); scrollbar chrome `aria-hidden`; not an APG widget (`components/scroll-area/a11y.xml`).
