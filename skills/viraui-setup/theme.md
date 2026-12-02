@@ -8,7 +8,7 @@
 
 | Choice | Meaning | Next |
 | ----------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **Default Vira theme** | Shipped `@viraui/foundation` preset (`vira`, `vira-condensed`, `sunburst`, `cinder`, …) | Install foundation + matching fonts — [foundation-exports.md](foundation-exports.md) |
+| **Default Vira theme** | Shipped `@viraui/foundation` preset (`vira`, `vira-condensed`, `sunburst`, `cinder`, `clay`, …) | Install foundation + matching fonts — [foundation-exports.md](foundation-exports.md) |
 | **Custom (App Studio)** | CSS generated / exported from ViraUI App Studio | Do **not** install foundation. Ask them to paste `theme.css` (or point at ZIP entry). Follow **Studio custom path** below. |
 
 Do **not** assume default. Do **not** install foundation or fonts until they answer.
@@ -73,7 +73,7 @@ import '@fontsource-variable/geist-mono/wght.css';
 import '@viraui/react/preflight.css';
 ```
 
-Also: `vira-condensed.css`, `sunburst.css`, `cinder.css` — [foundation-exports.md](foundation-exports.md).
+Also: `vira-condensed.css`, `sunburst.css`, `cinder.css`, `clay.css` — [foundation-exports.md](foundation-exports.md).
 
 ## Studio custom path
 

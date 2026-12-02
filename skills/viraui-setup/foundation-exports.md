@@ -32,6 +32,7 @@ Install `@viraui/foundation` **only** when consumer chose **default Vira theme**
 | `vira-condensed` | Tighter space; heading typescale 1.125; body typescale 1.125 | `@viraui/foundation/vira-condensed.css` | `@fontsource-variable/geist` |
 | `sunburst` | Warm amber; expanded radius/spacing; Merriweather headings | `@viraui/foundation/sunburst.css` | `@fontsource-variable/merriweather` |
 | `cinder` | Cool indigo; zero radius; Oxanium | `@viraui/foundation/cinder.css` | `@fontsource-variable/oxanium` |
+| `clay` | Warm hue-36 base; peach primary; expanded radius; Bricolage | `@viraui/foundation/clay.css` | `@fontsource-variable/bricolage-grotesque` + `geist` |
 
 Legacy alias: `@viraui/foundation/web.css` → same as `vira.css`.
 
@@ -43,7 +44,7 @@ Always verify `--font-family-*` in chosen preset CSS and install matching `@font
 import '@viraui/foundation/vira.css';
 ```
 
-Also: `vira-condensed.css`, `sunburst.css`, `cinder.css`. Deprecated aliases (still resolve): `@viraui/foundation/vira/css`, `@viraui/foundation/web`.
+Also: `vira-condensed.css`, `sunburst.css`, `cinder.css`, `clay.css`. Deprecated aliases (still resolve): `@viraui/foundation/vira/css`, `@viraui/foundation/web`.
 
 ## JSON exports
 
@@ -54,6 +55,7 @@ Also: `vira-condensed.css`, `sunburst.css`, `cinder.css`. Deprecated aliases (st
 | `@viraui/foundation/vira-condensed/json`, `.../nested` | Vira Condensed |
 | `@viraui/foundation/sunburst/json`, `.../nested` | Sunburst |
 | `@viraui/foundation/cinder/json`, `.../nested` | Cinder |
+| `@viraui/foundation/clay/json`, `.../nested` | Clay |
 
 Use nested for theme pickers / debug panels. JS motion: `duration.*` / `easing.*` from **same brand** as CSS.
 
@@ -66,6 +68,7 @@ Use nested for theme pickers / debug panels. JS motion: `duration.*` / `easing.*
 | `@viraui/foundation/vira-condensed/types` | Vira Condensed |
 | `@viraui/foundation/sunburst/types` | Sunburst |
 | `@viraui/foundation/cinder/types` | Cinder |
+| `@viraui/foundation/clay/types` | Clay |
 
 Convenience unions include `colors`, `space`, `radius`, `vibrancy`, `effect` where emitted.
 

@@ -75,7 +75,7 @@ const fastMs = cssTimeToMs(tokens.duration.fast);
 const easing = tokens.easing.standard;
 ```
 
-Match loaded CSS brand (`vira-condensed` / `sunburst` / `cinder` → that `/nested` path). Flat `@viraui/foundation/vira/json` uses `'duration-fast'`. Export map: **viraui-setup** `foundation-exports.md`.
+Match loaded CSS brand (`vira-condensed` / `sunburst` / `cinder` / `clay` → that `/nested` path). Flat `@viraui/foundation/vira/json` uses `'duration-fast'`. Export map: **viraui-setup** `foundation-exports.md`.
 
 ## Gotchas
 
