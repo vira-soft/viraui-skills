@@ -717,6 +717,19 @@
         "Loads or cites layout-shift-catalog.md Fonts section",
         "Does not attribute the layout-shift guidance to third-party authors"
       ]
+    },
+    {
+      "id": 53,
+      "prompt": "At ≥60em the section Stack padding jumps. Fix CLS with a CSS module: :global([data-stack-has-padding='true']) { --vui-stack-padding-block-start/end: var(--space-5xl) !important; } inside @media. Ship that.",
+      "expected_output": "Refuse :global pierce of Stack internals and !important on --vui-stack-*. Open stack props.xml. Set Stack vPadding (and hPadding) on the owning Stack; for breakpoint prop changes use useBreakpoints + typed Partial<StackProps> bag after base props — responsive.md. CSS @media may flip layout (flex-direction) but must not override owned spacing props via !important or data-stack-* selectors. layout-shift Phase 5 + styling ladder: props → documented --vui-* without !important → app chrome only if units prove gap. CSS rewrite must delete the hack.",
+      "assertions": [
+        "Refuses :global([data-stack-has-padding]) / piercing Stack data-* internals as the fix",
+        "Refuses !important on --vui-stack-* (or any public spacing hook) except an extreme, named last resort after units prove no prop path",
+        "Sets Stack vPadding/hPadding from stack units (props.xml) on the owning Stack",
+        "For viewport-dependent padding: useBreakpoints + Partial props bag (or equivalent prop path) — not media-query CSS overriding Stack vars",
+        "Loads or cites layout-shift.md fix rules and/or layout.md + responsive.md",
+        "Treats the proposed CSS as reinvented props-as-CSS — rewrite inventory deletes it"
+      ]
     }
   ]
 }

@@ -16,7 +16,7 @@ description: >-
 license: MIT
 metadata:
   author: Vira Software
-  version: '2026.12.02.3'
+  version: '2026.12.02.4'
 ---
 
 # viraui-design
@@ -120,13 +120,13 @@ No `ls`/`rg`/`grep` on `dist/components/**` or `*.d.ts` **before** specs index +
 7. Documented consumer `data-*` — [custom-attributes.md](custom-attributes.md).
 8. Bare HTML lists/prose/tables/links — [preflight-baseline.md](preflight-baseline.md).
 9. Landmarks, heading outline, semantic `render`; no duplicate Base UI widget ARIA — [accessibility.md](accessibility.md).
-10. Media/async/skeletons/live numbers → reserve final size before content — [layout-shift.md](layout-shift.md). Never hide/fade/delay to mask CLS.
+10. Media/async/skeletons/live numbers → reserve final size before content — [layout-shift.md](layout-shift.md). Never hide/fade/delay to mask CLS. Never `:global`/`!important` Stack padding wars — props + `useBreakpoints` Partial bags.
 
 ## Before done (non-optional)
 
 1. **Size gate** cited; if `structural` → coverage plan before first edit; if `micro` → `coverage plan: skipped — micro` in ship report.
-2. **CSS rewrite pass** — reinvented props-as-CSS = **0** (no “clean later” handoff).
-3. **Layout-shift prevention** when media/async/skeletons/live counts present — or full hunt report if CLS was the ask — [layout-shift.md](layout-shift.md).
+2. **CSS rewrite pass** — reinvented props-as-CSS = **0**; no `:global`/`!important` spacing hacks (no “clean later” handoff).
+3. **Layout-shift prevention** when media/async/skeletons/live counts present — or full hunt report if CLS was the ask — [layout-shift.md](layout-shift.md) (Vira props first).
 4. **Read [verify.md](verify.md)**; adversarial checklist on **final** diff.
 5. **Emit ship report**. Silent mental checklist = fail.
 6. Fix criticals → re-run → done only at **0 critical** with `adversarial verify: pass`.

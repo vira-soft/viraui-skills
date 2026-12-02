@@ -111,13 +111,40 @@ Test with scrollbars always visible (macOS: Show scroll bars → Always).
 | Cookie/announce bar slides in top            | Late in-flow banner           | SSR first paint, or fixed bottom overlay                                                  |
 | “New version” mid-session                    | Same                          | Fixed overlay / Toast                                                                     |
 
-## Viewport units (mobile)
+## Viewport / responsive spacing
 
-| You see                                     | Cause                      | Fix                                                          |
-| ------------------------------------------- | -------------------------- | ------------------------------------------------------------ |
-| Full-height sections resize while scrolling | `dvh` tracks toolbar       | `svh` for layout heights; `dvh` only for fullscreen overlays |
-| `100vh` hero hides behind toolbar           | `vh` = large viewport      | `svh`                                                        |
-| Sideways shift by scrollbar                 | `100vw` includes scrollbar | `width: 100%` / Stack `fullWidth` — [layout.md](layout.md)   |
+| You see                                     | Cause                                                  | Fix                                                                                                                                                                                                                                    |
+| ------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Full-height sections resize while scrolling | `dvh` tracks toolbar                                   | `svh` for layout heights; `dvh` only for fullscreen overlays                                                                                                                                                                           |
+| `100vh` hero hides behind toolbar           | `vh` = large viewport                                  | `svh`                                                                                                                                                                                                                                  |
+| Sideways shift by scrollbar                 | `100vw` includes scrollbar                             | `width: 100%` / Stack `fullWidth` — [layout.md](layout.md)                                                                                                                                                                             |
+| Section padding “jumps” at a breakpoint     | Media CSS overrides Stack vars / pierce `data-stack-*` | Set `vPadding`/`hPadding` on the **owning** Stack/Surface; breakpoint → `useBreakpoints` + `Partial<StackProps>` — [responsive.md](responsive.md). **Never** `:global([data-stack-has-padding])` or `--vui-stack-padding-* !important` |
+
+## Forbidden fix shapes (delete on sight)
+
+These look like CLS “fixes” but fight Vira ownership — rewrite inventory **deletes** them:
+
+```css
+/* BAD — pierce Stack internals + !important */
+.Section {
+  @media (min-width: 60em) {
+    & :global([data-stack-has-padding='true']) {
+      --vui-stack-padding-block-start: var(--space-5xl) !important;
+      --vui-stack-padding-block-end: var(--space-5xl) !important;
+    }
+  }
+}
+```
+
+```tsx
+/* GOOD — owning Stack props; breakpoint via hook + Partial bag */
+const sectionPad: Partial<StackProps> = isWide ? { vPadding: '5xl' } : { vPadding: 'l' };
+<Stack {...sectionPad} rowGap="m">
+  …
+</Stack>;
+```
+
+Confirm space tokens / prop names in `stack` `props.xml`. CSS `@media` stays for flex-direction / tracks / show-hide — not for owned padding/gap.
 
 ## Server rendering / hydration
 

@@ -75,10 +75,10 @@ Layout roots first → [layout.md](layout.md). Then layout/visual props from uni
 
 theme is design. Every Vira surface ships resolved default paint; **omitting color prop is complete composition, not placeholder.** Pass color only when it carries meaning surface cannot show otherwise.
 
-| Job                       | Do                                                                               | Don't                                                                                            |
-| ------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Plain reading / chrome    | omit color props entirely                                                        | restate default (`color="var(--global-foreground)"` on part whose default is already foreground) |
-| Status / severity / bands | per-zone or per-segment token (`--highlight-*`), plus arc that follows them      | color every part up front "to match mock" or "to be safe"                                        |
+| Job                       | Do                                                                                           | Don't                                                                                            |
+| ------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Plain reading / chrome    | omit color props entirely                                                                    | restate default (`color="var(--global-foreground)"` on part whose default is already foreground) |
+| Status / severity / bands | per-zone or per-segment token (`--highlight-*`), plus arc that follows them                  | color every part up front "to match mock" or "to be safe"                                        |
 | One accent for hierarchy  | surface's own prop (`Text` / `Title` `tone`, `Meter` / `Chip` `variant`, `IconMeter` accent) | raw `--highlight-*` when prop already names semantics                                            |
 
 Restating documented default is quiet failure: it changes nothing on screen, and it pins that part to literal token so theme changes stop reaching it. Treat "set color so it's explicit" as bug, same as passing any other equals-default prop (`discovery.md` → omit equals-default props).
@@ -197,7 +197,7 @@ Do not set `z-index` above `4` unless extremely necessary. In-tree exception: th
 3. Else documented `--vui-*` (correct `shared_contract`).
 4. Else `className` / minimal CSS with theme tokens.
 5. **CSS rewrite pass** (hub Step 0): inventory every new declaration → prop/part/`--vui-*`/justify/delete. Mid-draft — do not polish or claim done with replaceable CSS left. Ship-time detail → [verify.md](verify.md).
-6. Re-check: no prop reinvented as CSS; no `--__*`, no invented `data-*`, no `z-index` > 4, no hand-rolled shadow.
+6. Re-check: no prop reinvented as CSS; no `--__*`, no invented `data-*`, no `z-index` > 4, no hand-rolled shadow; **no** `:global` pierce into Stack/`data-stack-*` / other Vira internals; **no** `!important` on `--vui-*` or theme spacing unless extreme last resort (named in ship report after units prove no prop path).
 7. Motion/reveal/stagger: CSS timeline / sibling / starting-style / interpolate-size / anchor first; JS only if blocked.
 
 ## Gotchas
@@ -205,6 +205,8 @@ Do not set `z-index` above `4` unless extremely necessary. In-tree exception: th
 - CSS `letter-spacing` / `text-transform` on `Text`/`Title` instead of `tracking` / `transform`.
 - `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill `className` on Stack or **any** Vira control (Button, IconButton, …) — including when useless on fixed-size controls. Use Stack fill props (`fullWidth` / `fullHeight` / `expandChildren` + stretch; Stack `patterns.xml`) or control’s `fullWidth`.
 - `style` / CSS `paddingBlockEnd` (etc.) on Stack/Surface/Grid when `vPadding={[0, 'l']}` / `hPadding` tuples cover it.
+- `:global([data-stack-has-padding])` / parent-module rewrite of `--vui-stack-padding-*` / gap vars (with or without `!important`) — set props on the **owning** Stack; breakpoint padding → `useBreakpoints` + `Partial` bag — [layout-shift.md](layout-shift.md) / [responsive.md](responsive.md).
+- `!important` on `--vui-*` or `--space-*` to beat component defaults — almost always wrong; props/`--vui-*` without `!important` first.
 - `style` / CSS `justify-content` / `align-items` / `safe center` on Stack when `hAlign`/`vAlign` cover it — prefer `safe center` / `safe end` ([layout.md](layout.md)).
 - Inline gap/padding/radius/color/sizing before checking props.
 - Part color set to its own default (`color="var(--global-foreground)"` on Gauge ticks/text, `color="var(--global-primary)"` on `GaugeArc`, `variant="primary"` on `Meter` that already defaults to it) — paint only for meaning — [Paint: defaults first](#paint-defaults-first).

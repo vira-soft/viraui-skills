@@ -71,7 +71,7 @@ Confirm names in units. Don't invent CSS `gap`/`padding` on these roots.
 
 `hPadding` / `vPadding` accept **one token** (both sides) **or** `[start, end]` tuple. One side only → tuple with `0` on empty side. Confirm in that surface’s `props.xml` (Stack, Surface, Grid, Separator, Text, Title, …).
 
-**Hard rule:** never invent `padding` / `paddingBlock*` / `paddingInline*` / `paddingTop` / `paddingBottom` / … via `style` or CSS module on Vira root that owns `hPadding`/`vPadding`. Use space tokens (`'l'`), not raw `1rem`.
+**Hard rule:** never invent `padding` / `paddingBlock*` / `paddingInline*` / `paddingTop` / `paddingBottom` / … via `style` or CSS module on Vira root that owns `hPadding`/`vPadding`. Use space tokens (`'l'`), not raw `1rem`. Also never pierce child Stacks with `:global([data-stack-…])` or `--vui-stack-padding-* !important` — set props on the **owning** Stack; breakpoint padding → `useBreakpoints` + `Partial` bag ([responsive.md](responsive.md), [layout-shift.md](layout-shift.md)).
 
 **Hard rule:** never wrap `Separator` in a Stack whose only job is `vPadding` / `hPadding` / `fullWidth`. Separator already owns those props — put them on `<Separator />`. Parent Stack stays for sibling layout (`rowGap` / children), not padding the divider alone.
 
@@ -329,6 +329,7 @@ CSS module on `styles.Shell` may set `min-block-size` / scroll — **not** `disp
 - Reading "compact" / "dense" as "smallest token everywhere" — compact trims optional air, never container spacing under `m`.
 - CSS `gap`/`padding` on Vira layout roots instead of public props.
 - `style` / CSS `paddingBlock*` / `paddingInline*` / side paddings on Stack/Surface/Grid/… when `vPadding`/`hPadding` tuples cover one-sided inset (`[0, 'l']`, `['l', 0]`, …).
+- `:global([data-stack-has-padding])` / `--vui-stack-padding-* !important` from a parent module — owning Stack props + responsive Partial bag instead.
 - Wrapper `Stack` around `Separator` only for `vPadding`/`hPadding`/`fullWidth` — set those on Separator (`separator` `props.xml` / `usage.xml`).
 - Bare `center` / `end` on `hAlign`/`vAlign` when `safe center` / `safe end` is better default; inventing `style`/`justifyContent`/`alignItems` solely for `safe …`.
 - **Any** `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill `className` on Stack or Vira controls — including when it would do nothing (square `IconButton`). Use Stack `fullWidth` / `fullHeight` / `expandChildren` + stretch align (Stack `patterns.xml`) or control’s own `fullWidth`.

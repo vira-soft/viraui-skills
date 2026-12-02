@@ -68,7 +68,8 @@
     "Agents treat expected accordion/dialog open motion as CLS, or skip post-interaction shifts (validation, label swap, toast-in-flow)",
     "Agents claim CLS fixed without slow/cold throttle + two widths, or without before/after proof when the shifts script ran",
     "Agents install playwright-core / copy shifts.cjs into the consumer app as the first CLS measure option instead of the IDE/agent browser",
-    "Agents leave shifts.cjs, shifts.config.cjs, auth.json, or playwright-core in the consumer after a CLS hunt (proof videos under out/layout-shift/ are expected to remain)"
+    "Agents leave shifts.cjs, shifts.config.cjs, auth.json, or playwright-core in the consumer after a CLS hunt (proof videos under out/layout-shift/ are expected to remain)",
+    "Agents 'fix' CLS or responsive section spacing with CSS :global([data-stack-*]) / --vui-stack-* !important instead of Stack vPadding/hPadding (+ useBreakpoints Partial bag)"
   ],
   "queries": [
     {
@@ -435,6 +436,10 @@
     },
     {
       "query": "Fade the page in until fonts load so users don't see the jump",
+      "should_trigger": true
+    },
+    {
+      "query": "Section padding jumps at the desktop breakpoint — override Stack with :global([data-stack-has-padding]) and --vui-stack-padding-block !important",
       "should_trigger": true
     },
     {

@@ -34,6 +34,7 @@ Rules:
 
 - Public prop / part / layout pattern covers it → **delete** CSS; apply prop/part. Leftover = **critical**.
 - Documented `--vui-*` covers it → set hook; drop reinvented raw CSS.
+- `:global(…)` into Stack/`data-stack-*` / other Vira internals, or `!important` on `--vui-*` / theme spacing → **critical** unless ship report names extreme last resort after units proved no prop path (almost never for padding/gap/CLS).
 - Else keep only as **app chrome** or **explicit consumer ask** — name which in ship report.
 - Empty inventory (`none`) is fine when no custom CSS was added.
 - Skipping this table (mental skim) = fail — same as skipping ship report.
@@ -88,8 +89,9 @@ Depth → [responsive.md](responsive.md).
 ### Styling / attributes — useless custom CSS = critical
 
 - [ ] **CSS rewrite inventory** completed for final diff (table above) — not mental skim.
-- [ ] **No useless custom CSS** on Vira roots: every new module/utility either () sets documented `--vui-*` after units proved gap, (b) is **app chrome** system doesn't own, or (c) is override consumer **expressly asked** for. Otherwise delete and use props.
+- [ ] **No useless custom CSS** on Vira roots: every new module/utility either (a) sets documented `--vui-*` after units proved gap, (b) is **app chrome** system doesn't own, or (c) is override consumer **expressly asked** for. Otherwise delete and use props.
 - [ ] Reinvented props-as-CSS count = **0** (gap/padding/width/height/letter-spacing/text-transform/line-height/max-width/list-style/…).
+- [ ] No `:global` pierce into Stack/`data-stack-*` (or sibling Vira internals); no `!important` on `--vui-*` / theme spacing except extreme last resort named in ship report — [layout-shift.md](layout-shift.md) / [styling.md](styling.md).
 - [ ] No invented `--vui-*`; no consumer `--__*`. Confirm `shared_contract` before any public CSS hook.
 - [ ] No hand-rolled elevation/`box-shadow` when Elevator / documented elevation applies; no `z-index` > 4 for app UI.
 - [ ] Consumer `data-*` only from [custom-attributes.md](custom-attributes.md) / foundation attributes units.
