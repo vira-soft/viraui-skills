@@ -11,7 +11,7 @@ description: >-
 license: MIT
 metadata:
   author: Vira Software
-  version: '2026.11.11'
+  version: '2026.12.02'
 ---
 
 # viraui-breakui
@@ -21,6 +21,18 @@ Adversarial **data** stress for `@viraui/react` screens. Demo data flatters UI; 
 Load on stress / worst-case / edge-case-**data** symptoms (see description). Read **one** sibling ref from router — not whole folder.
 
 Compose/API/layout → **viraui-design**. Skill owns break workflow + catalog; fixes via design props/Stack before inventing CSS.
+
+## Before anything — skills update gate
+
+**Once per chat session** (first `viraui-*` hub load). Skip if this session already recorded `skills update: current|updated|declined|skipped`.
+
+1. Run `npx skills check --source vira-soft/viraui-skills` (fallback: `npx skills check`).
+2. Updates available → **STOP**. Ask whether to update `viraui-*` skills now. Do not start task work.
+3. Yes → `npx skills update -y --source vira-soft/viraui-skills`, then **re-read this hub** from the new install. Cite `skills update: updated`.
+4. No → cite `skills update: declined` and continue.
+5. Already current → cite `skills update: current`. Check failed / offline / CLI missing → cite `skills update: skipped — check failed` and continue (do not block the task).
+
+Never run `skills update` without an explicit yes.
 
 ## When to load
 
@@ -39,12 +51,12 @@ Compose/API/layout → **viraui-design**. Skill owns break workflow + catalog; f
 
 ## Action router
 
-| Need | Read |
-| --- | --- |
-| Pick adversarial values | [catalog.md](catalog.md) |
-| Map surface, fixtures, Demo/Worst toggle | [harness.md](harness.md) |
-| Failure signatures + Vira fix ladder | [signatures.md](signatures.md) |
-| Report shape + fix-on-request | [report.md](report.md) |
+| Need                                         | Read                                                             |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| Pick adversarial values                      | [catalog.md](catalog.md)                                         |
+| Map surface, fixtures, Demo/Worst toggle     | [harness.md](harness.md)                                         |
+| Failure signatures + Vira fix ladder         | [signatures.md](signatures.md)                                   |
+| Report shape + fix-on-request                | [report.md](report.md)                                           |
 | Apply layout / typography / responsive fixes | **viraui-design** → then [verify.md](../viraui-design/verify.md) |
 
 ## Break contract
@@ -59,14 +71,14 @@ Compose/API/layout → **viraui-design**. Skill owns break workflow + catalog; f
 
 ## Red flags — STOP
 
-| Excuse | Reality |
-| --- | --- |
-| “Load breakui on every new form” | Explicit stress ask only |
-| “`aaaa…` proves overflow” | Plausible / schema-backed only |
-| “Edit CSS so it breaks” | Tests your edit, not the UI |
-| “`min-width:0` first” | Text/Stack props first — design units |
-| “Fix while reporting” | Report → stop → fix on ask |
-| “Read all breakui refs first” | Hub + one ref |
+| Excuse                           | Reality                               |
+| -------------------------------- | ------------------------------------- |
+| “Load breakui on every new form” | Explicit stress ask only              |
+| “`aaaa…` proves overflow”        | Plausible / schema-backed only        |
+| “Edit CSS so it breaks”          | Tests your edit, not the UI           |
+| “`min-width:0` first”            | Text/Stack props first — design units |
+| “Fix while reporting”            | Report → stop → fix on ask            |
+| “Read all breakui refs first”    | Hub + one ref                         |
 
 ## Rationalization counters
 

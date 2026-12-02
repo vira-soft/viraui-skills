@@ -16,7 +16,7 @@ Editing skills? **Read owning spec first**, then follow the Agent Skills checkli
 3. **RED before GREEN:** write or refresh `../viraui-skills/evals/<skill>/trigger_queries.json` and `evals.json` **before** editing `SKILL.md`.
 4. Hub `description`: starts `Use when…`, ≤ 1024 chars, **triggers/symptoms only** — no workflow summary (see [optimizing-descriptions](https://agentskills.io/skill-creation/optimizing-descriptions)).
 5. Hub frontmatter: `name`, `description`, then `license: MIT` and `metadata` (`author: Vira Software`, `version` semver string).
-6. Hub body ~80–120 lines: router + hard contract + out of scope; refs are load-on-demand (“Read `foo.md` when …”).
+6. Hub body ~80–120 lines: **update gate first** (skills-package §7), then router + hard contract + out of scope; refs are load-on-demand (“Read `foo.md` when …”).
 7. Same change: update spec §4 registry when action/trigger changes; discipline skills need red-flag + rationalization tables.
 8. Evals stay under `../viraui-skills/evals/<skill>/` — **never** under `skills/`.
 

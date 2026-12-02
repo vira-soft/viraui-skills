@@ -8,6 +8,21 @@ Agent skills for consuming and building with ViraUI. Install with the open [skil
 npx skills add vira-soft/viraui-skills
 ```
 
+## Update
+
+On first `viraui-*` hub load each chat, agents run an **update gate**: `npx skills check --source vira-soft/viraui-skills`, ask before applying, then:
+
+```bash
+npx skills update -y --source vira-soft/viraui-skills
+```
+
+Manual refresh anytime:
+
+```bash
+npx skills check --source vira-soft/viraui-skills
+npx skills update -y --source vira-soft/viraui-skills
+```
+
 ## Skills
 
 Each skill is a thin `SKILL.md` action hub plus sibling reference markdown files. Skills are **routers**: they teach index-first discovery against the installed package — they do not embed component encyclopedias.

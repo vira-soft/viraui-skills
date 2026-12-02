@@ -17,12 +17,24 @@ description: >-
 license: MIT
 metadata:
   author: Vira Software
-  version: '2026.11.21'
+  version: '2026.12.02'
 ---
 
 # viraui-design
 
 Thin router for `@viraui/react` (+ charts → `@viraui/charts`). When UI/task fit is ~1%+, **read this hub before JSX, CSS, or invented props.** Durable API → package specs; skill pages = discipline only. Any Agent Skills host — same hub, same gates.
+
+## Before anything — skills update gate
+
+**Once per chat session** (first `viraui-*` hub load). Skip if this session already recorded `skills update: current|updated|declined|skipped`.
+
+1. Run `npx skills check --source vira-soft/viraui-skills` (fallback: `npx skills check`).
+2. Updates available → **STOP**. Ask whether to update `viraui-*` skills now. Do not start task work.
+3. Yes → `npx skills update -y --source vira-soft/viraui-skills`, then **re-read this hub** from the new install. Cite `skills update: updated`.
+4. No → cite `skills update: declined` and continue.
+5. Already current → cite `skills update: current`. Check failed / offline / CLI missing → cite `skills update: skipped — check failed` and continue (do not block the task).
+
+Never run `skills update` without an explicit yes.
 
 ## Step 0 — size gate → coverage plan (when needed) + CSS rewrite
 

@@ -20,6 +20,7 @@ Paste near top of project agent instructions file (default on skills install / r
 This app uses `@viraui/react`. Publishable skills install via:
 `npx skills add vira-soft/viraui-skills`
 
+- **First `viraui-*` skill load this chat:** run skills update gate (`npx skills check --source vira-soft/viraui-skills`) before task work; if updates exist, ask before `npx skills update` — never silent-update.
 - **UI build / edit / style** → load **viraui-design** before JSX or custom CSS (even if nobody named the skill). Props, parts, and layout roots before CSS modules/Tailwind/`style` on Vira roots.
 - **CSS rewrite pass (mandatory, mid-draft):** after any new CSS/utility/visual `style` on or around Vira roots, inventory every declaration → public prop / part / `--vui-*` / justify (app chrome or explicit ask) / delete. Do **not** claim done while reinvented props-as-CSS remains. Do not leave a user second pass (“ricontrolla CSS → props”).
 - **Charts / graphs / data viz** → **viraui-design** `charts.md` → installed `@viraui/charts/specs` (index-first). Missing packages → install `@viraui/charts` + `@visx/visx` first. No packaged `LineChart`.

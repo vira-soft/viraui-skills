@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   author: Vira Software
-  version: '2026.11.11'
+  version: '2026.12.02'
 ---
 
 # viraui-motion
@@ -22,6 +22,18 @@ Motion is **product, not polish**. Same tokens for `@viraui/react` **and** custo
 Load this hub when motion symptoms match (see description). Read **one** sibling ref from router — not whole folder.
 
 This skill does **not** replace **viraui-design** for component choice or API. Compose/API → design; motion tokens/principles → here. **viraui-design** also routes here when composing screens with transitions.
+
+## Before anything — skills update gate
+
+**Once per chat session** (first `viraui-*` hub load). Skip if this session already recorded `skills update: current|updated|declined|skipped`.
+
+1. Run `npx skills check --source vira-soft/viraui-skills` (fallback: `npx skills check`).
+2. Updates available → **STOP**. Ask whether to update `viraui-*` skills now. Do not start task work.
+3. Yes → `npx skills update -y --source vira-soft/viraui-skills`, then **re-read this hub** from the new install. Cite `skills update: updated`.
+4. No → cite `skills update: declined` and continue.
+5. Already current → cite `skills update: current`. Check failed / offline / CLI missing → cite `skills update: skipped — check failed` and continue (do not block the task).
+
+Never run `skills update` without an explicit yes.
 
 ## When to load
 
@@ -43,29 +55,29 @@ This skill does **not** replace **viraui-design** for component choice or API. C
 
 ## Action router
 
-| Need | Read |
+| Need                                          | Read                                 |
 | --------------------------------------------- | ------------------------------------ |
-| Whether to animate; reduced-motion; frequency | [principles.md](principles.md) |
-| Functional vs evocative | [animations.md](animations.md) |
-| Duration, exits, distance | [speed.md](speed.md) |
-| Which easing | [timing.md](timing.md) |
-| Touch / drag / swipe / mobile PWA | [gestures.md](gestures.md) |
-| Jank / compositing / expensive props | [performance.md](performance.md) |
-| Multi-element sequence / stagger intent | [choreography.md](choreography.md) |
-| Build one interaction end-to-end | [build.md](build.md) |
-| Name motion pattern | [vocabulary.md](vocabulary.md) |
-| Hunt where motion helps | [opportunities.md](opportunities.md) |
-| Audit existing motion | [improve.md](improve.md) |
-| Review motion diff | [review.md](review.md) |
-| Delete / reduce motion | [remove.md](remove.md) |
+| Whether to animate; reduced-motion; frequency | [principles.md](principles.md)       |
+| Functional vs evocative                       | [animations.md](animations.md)       |
+| Duration, exits, distance                     | [speed.md](speed.md)                 |
+| Which easing                                  | [timing.md](timing.md)               |
+| Touch / drag / swipe / mobile PWA             | [gestures.md](gestures.md)           |
+| Jank / compositing / expensive props          | [performance.md](performance.md)     |
+| Multi-element sequence / stagger intent       | [choreography.md](choreography.md)   |
+| Build one interaction end-to-end              | [build.md](build.md)                 |
+| Name motion pattern                           | [vocabulary.md](vocabulary.md)       |
+| Hunt where motion helps                       | [opportunities.md](opportunities.md) |
+| Audit existing motion                         | [improve.md](improve.md)             |
+| Review motion diff                            | [review.md](review.md)               |
+| Delete / reduce motion                        | [remove.md](remove.md)               |
 
 ## Motion contract
 
 1. **Whole interface** — “Vira already animates” ≠ exemption for custom CSS.
 2. Hover, press, focus, expand/collapse, overlay open/close → **functional** motion unless `prefers-reduced-motion: reduce`.
 3. Tokens only, e.g. `transition: transform var(--duration-fast) var(--easing-standard);`
- Duration: `--duration-instant` \| `--duration-fast` \| `--duration-normal` \| `--duration-slow` \| `--duration-slowest`.
- Easing: `--easing-standard` \| `--easing-entrance` \| `--easing-exit` \| `--easing-elastic` \| `--easing-wiggle`.
+   Duration: `--duration-instant` \| `--duration-fast` \| `--duration-normal` \| `--duration-slow` \| `--duration-slowest`.
+   Easing: `--easing-standard` \| `--easing-entrance` \| `--easing-exit` \| `--easing-elastic` \| `--easing-wiggle`.
 4. Every animation you add includes `@media (prefers-reduced-motion: reduce) { transition: none; }` (or equivalent). Motion never carries meaning alone.
 5. Keyboard / 100+/day surfaces → no enter/exit motion ([principles.md](principles.md)).
 6. Prefer `@viraui/react` overlays over hand-rolled drawers; no Vaul/Framer/Sonner as required defaults.
@@ -76,15 +88,15 @@ Theme group `motion` in `@viraui/react/specs/foundation/theme-topics.xml`. Full 
 
 ## Red flags — STOP
 
-| Excuse | Reality |
+| Excuse                                   | Reality                                                      |
 | ---------------------------------------- | ------------------------------------------------------------ |
-| “Polish / next sprint / skip custom CSS” | Functional motion required |
-| “200ms ease-in-out is fine” | `--duration-*` + `--easing-*` |
-| “Framer/GSAP/Vaul for hover or sheets” | Token CSS + Vira parts unless explicitly out of scope |
-| “IO / Framer for scroll reveal” | CSS timelines first — **viraui-design** hub motion pointers |
-| “Gentler motion under reduced-motion” | Kill transitions/animations — [principles.md](principles.md) |
-| “Read all motion refs first” | Hub + one ref from router |
-| “Only load if user said viraui-motion” | Description symptoms enough — load on match |
+| “Polish / next sprint / skip custom CSS” | Functional motion required                                   |
+| “200ms ease-in-out is fine”              | `--duration-*` + `--easing-*`                                |
+| “Framer/GSAP/Vaul for hover or sheets”   | Token CSS + Vira parts unless explicitly out of scope        |
+| “IO / Framer for scroll reveal”          | CSS timelines first — **viraui-design** hub motion pointers  |
+| “Gentler motion under reduced-motion”    | Kill transitions/animations — [principles.md](principles.md) |
+| “Read all motion refs first”             | Hub + one ref from router                                    |
+| “Only load if user said viraui-motion”   | Description symptoms enough — load on match                  |
 
 ## Rationalization counters
 

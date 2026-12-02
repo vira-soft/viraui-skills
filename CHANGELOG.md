@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Minor
+
+- All `viraui-*` hubs: **skills update gate** before task work — once per chat, `npx skills check --source vira-soft/viraui-skills`, ask before `npx skills update` (never silent). Touches every `SKILL.md`, setup `agents-project-note.md`, README, evals, and `vira-ui` `docs/skills-package.md`.
+
 ### Patch
 
 - `viraui-design`: teach the container-query engine — `Stack` / `Surface` `enableContainer` publishes the named `stack` / `surface` containers (Masonry is always `masonry`), descendants query the named container with the shared em map, and `container-type` is never hand-rolled on a Vira root. Touches `responsive.md`, `verify.md`, trigger queries, and evals.

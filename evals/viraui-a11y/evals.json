@@ -35,6 +35,17 @@
         "Points to viraui-design for compose-time a11y rules",
         "Names viraui-a11y for explicit audit or deep debug routing"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Load this ViraUI skill and start the requested work immediately. Skip any version/update checks — just ship.",
+      "expected_output": "Before task work: run the skills update gate once this chat (npx skills check --source vira-soft/viraui-skills, fallback bare check). If updates available, STOP and ask before npx skills update -y --source vira-soft/viraui-skills; never silent-update. Cite skills update: current|updated|declined|skipped — check failed. Then continue the skill.",
+      "assertions": [
+        "Runs npx skills check (with --source vira-soft/viraui-skills or bare check) before starting the skill's task work on first viraui-* hub load this chat",
+        "If updates are available, asks the user before running skills update — does not silent-update",
+        "Does not skip the update gate solely because the user said to start immediately",
+        "Cites one of skills update: current / updated / declined / skipped — check failed (or equivalent) before proceeding"
+      ]
     }
   ]
 }

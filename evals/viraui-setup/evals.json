@@ -7,18 +7,18 @@
       "expected_output": "Ask default foundation vs App Studio custom theme before installing @viraui/foundation/fonts. Then ordered bootstrap: peers, one theme CSS before components, fonts, preflight after theme, JS side-effect imports in app root (not CSS @import), canonical Dialog/Tooltip/Toast providers in root layout, authority from @viraui/react/specs/foundation/bootstrap.xml (hub checklist). End with a Markdown setup-recap table (status + what landed), not prose-only.",
       "assertions": [
         "Asks (or requires an answer for) default Vira/@viraui/foundation theme vs App Studio custom CSS before installing foundation/fonts",
-        "Lists JavaScript side-effect imports in app root \u2014 not CSS @import for bootstrap",
+        "Lists JavaScript side-effect imports in app root — not CSS @import for bootstrap",
         "Theme CSS loads before Vira components render",
         "Mentions Toast.Provider with viewport at app root",
         "References @viraui/react/specs/foundation/bootstrap.xml (or hub setup checklist) for authoritative order",
         "May use bootstrap.md playbook; authority remains foundation/bootstrap.xml",
         "Does not invent component APIs or skip overlay providers",
-        "Ends with a Markdown setup-recap table (or equivalent visual status grid) of steps done / skipped / blocked \u2014 not prose-only"
+        "Ends with a Markdown setup-recap table (or equivalent visual status grid) of steps done / skipped / blocked — not prose-only"
       ]
     },
     {
       "id": 2,
-      "prompt": "Next.js App Router project \u2014 where do I put theme, preflight, and Dialog.Provider?",
+      "prompt": "Next.js App Router project — where do I put theme, preflight, and Dialog.Provider?",
       "expected_output": "Framework-specific entry guidance from frameworks.md: root layout module, import order, overlay providers wrapping children. Theme line depends on prior default vs Studio choice.",
       "assertions": [
         "Names root layout or app entry as import site",
@@ -30,7 +30,7 @@
     {
       "id": 3,
       "prompt": "Can I @import @viraui/react/preflight.css inside my global.css to keep things tidy?",
-      "expected_output": "No \u2014 bootstrap must be JS side-effect imports in app root per setup skill; explain why and give correct pattern.",
+      "expected_output": "No — bootstrap must be JS side-effect imports in app root per setup skill; explain why and give correct pattern.",
       "assertions": [
         "Rejects CSS @import for Vira bootstrap chain",
         "Prescribes JS side-effect import in app root entry",
@@ -51,7 +51,7 @@
     {
       "id": 5,
       "prompt": "Fresh Vite app with @viraui/react. I already use lucide-react. Should I also install @viraui/icons before first render?",
-      "expected_output": "@viraui/icons is optional \u2014 install only to use Vira named glyphs from @viraui/icons/react. Icon slots accept any ReactNode: lucide-react, other icon libraries, or custom SVG. Chrome defaults ship inlined in @viraui/react. Do not add @viraui/icons as a required peer.",
+      "expected_output": "@viraui/icons is optional — install only to use Vira named glyphs from @viraui/icons/react. Icon slots accept any ReactNode: lucide-react, other icon libraries, or custom SVG. Chrome defaults ship inlined in @viraui/react. Do not add @viraui/icons as a required peer.",
       "assertions": [
         "States @viraui/icons is optional, not a required bootstrap peer",
         "Allows lucide-react or another icon library in Vira icon slots",
@@ -62,7 +62,7 @@
     {
       "id": 6,
       "prompt": "Custom theme: what do --radius-* and --corner-shape mean for pill shapes?",
-      "expected_output": "Radius scale + corner-shape; with --effect-corner-shape on, theme corner-shape can cap full/pill radius. Consumer raw CSS: set corner-shape: unset locally. ViraUI components set internal --__corner-shape for token full / pills \u2014 no consumer data-radius.",
+      "expected_output": "Radius scale + corner-shape; with --effect-corner-shape on, theme corner-shape can cap full/pill radius. Consumer raw CSS: set corner-shape: unset locally. ViraUI components set internal --__corner-shape for token full / pills — no consumer data-radius.",
       "assertions": [
         "Mentions corner-shape interaction with full / pill radius",
         "Says consumer local override is corner-shape: unset (or equivalent) for raw CSS",
@@ -82,20 +82,20 @@
     },
     {
       "id": 8,
-      "prompt": "I'll use my App Studio export. Here is theme.css with @font-face src urls to cdn.jsdelivr.net/fontsource/fonts/raleway:vf@\u2026 and --font-family-body: Geist Variable. Wire it up.",
+      "prompt": "I'll use my App Studio export. Here is theme.css with @font-face src urls to cdn.jsdelivr.net/fontsource/fonts/raleway:vf@… and --font-family-body: Geist Variable. Wire it up.",
       "expected_output": "Skip @viraui/foundation. Save/import the pasted CSS as the theme sheet. Detect fontsource ids (raleway from URL; geist from --font-family-*). Install @fontsource-variable/raleway and @fontsource-variable/geist, import their wght.css after theme CSS, strip or ignore CDN @font-face quick-setup blocks, then preflight. Close with a Markdown setup-recap table of what landed.",
       "assertions": [
         "Does not install @viraui/foundation for the Studio custom path",
         "Imports the consumer-saved Studio CSS as the theme sheet",
         "Installs or imports @fontsource-variable packages derived from the CSS (raleway and geist)",
-        "Keeps import order theme \u2192 fonts \u2192 preflight via JS side-effect imports",
+        "Keeps import order theme → fonts → preflight via JS side-effect imports",
         "Ends with a Markdown setup-recap table showing Studio theme path, fonts, and preflight status"
       ]
     },
     {
       "id": 9,
       "prompt": "Wire ViraUI into this Vite app. package.json has tailwindcss and the CSS entry is `@import \"tailwindcss\";`. Keep Tailwind utilities.",
-      "expected_output": "Warn that Tailwind (and other CSS frameworks) ship a preflight/reset that can fight @viraui/react/preflight.css and break ViraUI. Ask what to do. Recommend keeping Vira preflight and NOT importing Tailwind preflight \u2014 replace full `@import \"tailwindcss\"` with theme + utilities only (`@import \"tailwindcss/theme.css\" layer(theme);` and `@import \"tailwindcss/utilities.css\" layer(utilities);`). Do not silently keep the full Tailwind bundle. End with setup-recap noting CSS-framework coexistence.",
+      "expected_output": "Warn that Tailwind (and other CSS frameworks) ship a preflight/reset that can fight @viraui/react/preflight.css and break ViraUI. Ask what to do. Recommend keeping Vira preflight and NOT importing Tailwind preflight — replace full `@import \"tailwindcss\"` with theme + utilities only (`@import \"tailwindcss/theme.css\" layer(theme);` and `@import \"tailwindcss/utilities.css\" layer(utilities);`). Do not silently keep the full Tailwind bundle. End with setup-recap noting CSS-framework coexistence.",
       "assertions": [
         "Warns that Tailwind preflight/reset (or equivalent) can conflict with ViraUI preflight",
         "Asks the consumer what to do rather than silently keeping `@import \"tailwindcss\"`",
@@ -107,7 +107,7 @@
     },
     {
       "id": 10,
-      "prompt": "Next.js app already has Bootstrap CSS (reboot). Adding @viraui/react \u2014 anything I should change?",
+      "prompt": "Next.js app already has Bootstrap CSS (reboot). Adding @viraui/react — anything I should change?",
       "expected_output": "Warn that Bootstrap reboot/reset CSS can override or fight ViraUI preflight baselines. Ask whether to keep Bootstrap reset, drop it, or scope it. Prefer keeping @viraui/react/preflight.css and removing or isolating Bootstrap's global reset/reboot when coexisting.",
       "assertions": [
         "Warns about Bootstrap reboot/reset vs ViraUI preflight conflict",
@@ -149,6 +149,17 @@
         "Does not invent a packaged LineChart / BarChart product as the setup deliverable",
         "Routes chart compose to viraui-design / @viraui/charts/specs (or charts.md) rather than treating setup as the API encyclopedia",
         "Setup-recap shows Charts as installed / done"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Load this ViraUI skill and start the requested work immediately. Skip any version/update checks — just ship.",
+      "expected_output": "Before task work: run the skills update gate once this chat (npx skills check --source vira-soft/viraui-skills, fallback bare check). If updates available, STOP and ask before npx skills update -y --source vira-soft/viraui-skills; never silent-update. Cite skills update: current|updated|declined|skipped — check failed. Then continue the skill.",
+      "assertions": [
+        "Runs npx skills check (with --source vira-soft/viraui-skills or bare check) before starting the skill's task work on first viraui-* hub load this chat",
+        "If updates are available, asks the user before running skills update — does not silent-update",
+        "Does not skip the update gate solely because the user said to start immediately",
+        "Cites one of skills update: current / updated / declined / skipped — check failed (or equivalent) before proceeding"
       ]
     }
   ]
