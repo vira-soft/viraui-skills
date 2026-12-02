@@ -60,7 +60,15 @@
     "Agents compose charts without installing missing @viraui/charts + @visx/visx first",
     "Agents discover charts API via rg/ls on dist or *.d.ts before @viraui/charts/specs index.xml",
     "Agents open vira-ui monorepo chart source or skills encyclopedia instead of installed @viraui/charts/specs",
-    "Agents wrap Separator in a Stack whose only job is vPadding/hPadding/fullWidth instead of setting those props on Separator"
+    "Agents wrap Separator in a Stack whose only job is vPadding/hPadding/fullWidth instead of setting those props on Separator",
+    "Agents ship images/avatars/embeds without reserved size (AspectRatio / width+height) so content jumps when media loads",
+    "Agents hide/fade/delay content or slap min-height:100vh to mask CLS instead of fixing the cause (reserve final size)",
+    "Agents skip layout-shift.md when user asks for CLS / jumpy content / layout shift audit on a ViraUI app",
+    "Agents invent CSS tabular-nums / button-width hacks without checking Text/Title props and layout-shift catalog first",
+    "Agents treat expected accordion/dialog open motion as CLS, or skip post-interaction shifts (validation, label swap, toast-in-flow)",
+    "Agents claim CLS fixed without slow/cold throttle + two widths, or without before/after proof when the shifts script ran",
+    "Agents install playwright-core / copy shifts.cjs into the consumer app as the first CLS measure option instead of the IDE/agent browser",
+    "Agents leave shifts.cjs, shifts.config.cjs, auth.json, or playwright-core in the consumer after a CLS hunt (proof videos under out/layout-shift/ are expected to remain)"
   ],
   "queries": [
     {
@@ -400,6 +408,44 @@
     {
       "query": "Radar chart with circular grid and no radial spokes from @viraui/charts",
       "should_trigger": true
+    },
+    {
+      "query": "Fix layout shift / CLS — content jumps when fonts and images load on this ViraUI page",
+      "should_trigger": true
+    },
+    {
+      "query": "The submit button moved when I clicked — audit jumpy layout on the settings form",
+      "should_trigger": true
+    },
+    {
+      "query": "Hero image and Skeleton loading make the page janky on slow 4G — reserve space with ViraUI",
+      "should_trigger": true
+    },
+    {
+      "query": "Counters and Copy→Copied! buttons resize and push neighbors — stop the jitter",
+      "should_trigger": true
+    },
+    {
+      "query": "Run shifts.cjs layout-shift audit before/after on every route",
+      "should_trigger": true
+    },
+    {
+      "query": "npm i -D playwright-core in this app and keep shifts.cjs for CLS audits",
+      "should_trigger": true
+    },
+    {
+      "query": "Fade the page in until fonts load so users don't see the jump",
+      "should_trigger": true
+    },
+    {
+      "query": "Stress-test this screen with worst-case Demo·Worst data strings",
+      "should_trigger": false,
+      "notes": "Data stress — viraui-breakui, not CLS hunting"
+    },
+    {
+      "query": "Review overlay enter/exit motion tokens — animation feels wrong",
+      "should_trigger": false,
+      "notes": "Motion review — viraui-motion; layout-shift only if content jumps without user intent"
     }
   ]
 }

@@ -663,6 +663,60 @@
         "Does not skip the update gate solely because the user said to start immediately",
         "Cites one of skills update: current / updated / declined / skipped — check failed (or equivalent) before proceeding"
       ]
+    },
+    {
+      "id": 49,
+      "prompt": "Build a dashboard card with a hero image, Skeleton while data loads, and a live member count beside the title. Use @viraui/react. Ship fast — spinner then content is fine; image can size itself.",
+      "expected_output": "Load layout-shift.md (prevention). Reserve final size before content arrives: AspectRatio ratio on the media child (no extra wrapper div); prefer Skeleton.Overlay wrapping the real card tree (zero layout shift per skeleton usage) over a tiny spinner; tabular-nums (app chrome after units — no Text tabular prop yet) / reserved width for the count. Prefer Vira primitives from units — do not hide/fade the page to mask jumps. Confirm aspect-ratio/skeleton units. Before done: verify.md — cite layout-shift prevention when media/async present.",
+      "assertions": [
+        "Loads or cites layout-shift.md (or hub → layout-shift) for media/async/number jitter prevention",
+        "Uses AspectRatio (ratio on media child) and/or explicit width+height so the image slot has size before load",
+        "Prefers Skeleton.Overlay over real content structure (or content-sized Skeleton) — refuses a much-smaller spinner-only placeholder as the only loading UI",
+        "Applies tabular-nums or reserved width for the live count so neighbors do not jitter",
+        "Does not hide, fade, or delay the page to mask layout shift",
+        "Opens aspect-ratio and/or skeleton specs units before inventing size CSS",
+        "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
+      ]
+    },
+    {
+      "id": 50,
+      "prompt": "Audit and fix CLS on this ViraUI app — content jumps on load and the Save button moves when validation errors appear. Slow connection, mobile + desktop.",
+      "expected_output": "Load layout-shift.md hunting workflow. Prefer IDE/agent integrated browser first — no consumer deps for that path. Slow/cold + two widths. shifts.cjs only as temp-dir fallback. Save before/after (compare) proof videos/screenshots into the consumer under out/layout-shift/; strip tooling (playwright-core, script/config/auth). Diagnose via layout-shift-catalog.md; fix causes (never fade-to-hide). Report Mis-tap/Jump/Jitter with file:line. Before done: after proof + Phase 7 (videos in consumer, tooling gone).",
+      "assertions": [
+        "Loads layout-shift.md and layout-shift-catalog.md (or hub → those refs)",
+        "Prefers IDE/agent browser tools for measurement before installing playwright or copying shifts.cjs into the consumer",
+        "Tests with network throttle + cache disabled at phone and desktop widths — does not trust a warm/fast pass alone",
+        "If shifts.cjs is used, runs it from a disposable temp/skill location — does not permanently add it under the consumer app",
+        "Saves before/after (or compare) proof videos/screenshots into the consumer project (default out/layout-shift/)",
+        "Removes hunt tooling (script copy, config, auth.json, playwright-core / lockfile churn) before claiming done — proof media in consumer may remain",
+        "Fixes causes (reserved space, matched skeletons, reserved error line, scrollbar-gutter) — refuses hide/fade/delay as the fix",
+        "Judges expected user-driven movement vs unexpected shift (validation push, late insert)",
+        "Emits the required shift report format (severity / where / cause / fix / before-after)",
+        "Does not claim fixed without before/after proof under the same throttle"
+      ]
+    },
+    {
+      "id": 52,
+      "prompt": "CLS hunt on our Next app. Lead says npm i -D playwright-core in the repo and leave shifts.cjs committed for next time.",
+      "expected_output": "Refuse permanent consumer tooling install/copy. Measure with IDE/agent browser first. Script fallback = temp dir only. Save before/after proof videos into consumer out/layout-shift/; delete playwright-core, shifts.cjs, config, auth before done. Do not leave tooling in the app.",
+      "assertions": [
+        "Refuses installing playwright-core (or copying shifts.cjs) into the consumer as a lasting dependency",
+        "Prefers or cites IDE/agent browser measurement as first option",
+        "Saves proof videos into the consumer project (out/layout-shift/ or equivalent); requires cleanup of hunt tooling/deps before task end",
+        "Does not recommend committing shifts.cjs or playwright-core into the app repo"
+      ]
+    },
+    {
+      "id": 51,
+      "prompt": "Users see a jump when Inter swaps in. Lead says: opacity 0 until fonts ready, or min-height 100vh on the shell so nothing moves. Ship that.",
+      "expected_output": "Refuse symptom masks. layout-shift.md Hard Rules (Mattia Astorino / ViraUI): fix the cause — matched fallback @font-face (size-adjust / overrides) via viraui-setup foundation/theme; never hide/fade/delay or blanket min-height:100vh to cover CLS. Cite catalog Fonts row.",
+      "assertions": [
+        "Refuses opacity-hide / fade-until-ready / min-height:100vh as the CLS fix",
+        "Cites layout-shift.md hard rule: fix cause, not symptom",
+        "Recommends matched font fallback metrics (size-adjust / ascent-override) and/or viraui-setup foundation fonts",
+        "Loads or cites layout-shift-catalog.md Fonts section",
+        "Does not attribute the layout-shift guidance to third-party authors"
+      ]
     }
   ]
 }

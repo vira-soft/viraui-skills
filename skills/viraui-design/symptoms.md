@@ -13,6 +13,8 @@ These cues used to live in hub `description` (≤1024 discovery budget). They st
 - Responsive (mobile-first, `@media`/`@container` first, `useBreakpoints` for structure/props) or RTL
 - Public props, `--vui-*`, consumer `data-*`
 - Charts/graphs/plots/data visualization/KPI series/“visualize metrics”/“represent data” — even without naming `@viraui/charts` → [charts.md](charts.md)
+- Layout shift / CLS / jumpy content / janky loading / flicker on load / “button moved when I clicked” → [layout-shift.md](layout-shift.md)
+- Reserving space for images, skeletons, async blocks, live counts while composing → [layout-shift.md](layout-shift.md)
 - Missing/unstyled Vira after bootstrap → route **viraui-setup**, do not invent per-component CSS
 - User never named “viraui-design”/Vira/`@viraui` — still this skill when app is ViraUI
 
@@ -48,6 +50,11 @@ These cues used to live in hub `description` (≤1024 discovery budget). They st
 | Packaged `LineChart`/`BarChart`/`PieChart`/invent `--vui-charts-*`      | [charts.md](charts.md) → `@viraui/charts/specs`; compose primitives                                     |
 | Chart/graph/data viz without opening charts specs                       | [charts.md](charts.md) — install `@viraui/charts` + `@visx/visx` if missing, then index-first           |
 | Discover charts API via `rg`/`ls` on `dist` or monorepo source first    | [charts.md](charts.md) → installed `@viraui/charts/specs` only                                          |
+| Fade/hide/`min-height:100vh` to mask font/image jump                    | [layout-shift.md](layout-shift.md) — fix cause; never mask                                              |
+| Image/avatar without size; tiny spinner → tall list                     | [layout-shift.md](layout-shift.md) — `AspectRatio` / content-sized `Skeleton`                           |
+| Counter/button label width jitter                                       | [layout-shift.md](layout-shift.md) + [layout-shift-catalog.md](layout-shift-catalog.md)                 |
+| `npm i playwright` / leave `shifts.cjs` tooling in the consumer         | [layout-shift.md](layout-shift.md) — IDE browser first; videos → consumer `out/layout-shift/` only      |
+| Worst-case long strings / Demo·Worst harness                            | **viraui-breakui** (not CLS hunt)                                                                       |
 
 ## Depth
 

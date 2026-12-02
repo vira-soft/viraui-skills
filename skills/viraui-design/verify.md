@@ -138,6 +138,17 @@ Depth → [composition.md](composition.md).
 
 Depth → [charts.md](charts.md).
 
+### Layout shift (if media / async / skeleton / live numbers / CLS ask)
+
+- [ ] [layout-shift.md](layout-shift.md) loaded when images, embeds, skeletons, async sections, live counts, or label-swapping controls are in the tree — **or** when the user asked CLS / jumpy / layout-shift audit.
+- [ ] Final size reserved before content arrives (`AspectRatio` on media child / intrinsic dimensions; prefer `Skeleton.Overlay` over real trees; tabular-nums / reserved width; stable field helper/`error` line) — confirm units.
+- [ ] **No** hide / fade / delay / blanket `min-height: 100vh` to mask a shift.
+- [ ] Hunt mode: slow+cold+two widths; causes from [layout-shift-catalog.md](layout-shift-catalog.md); measure via **IDE/agent browser first**; `shifts.cjs` only from a disposable temp dir if needed; expected user motion ≠ shift.
+- [ ] Hunt cleanup: tooling gone (deps/scripts/config/auth); **before/after proof videos** (or screenshots) saved **in the consumer** under `out/layout-shift/` (or named path) and cited ([layout-shift.md](layout-shift.md) Phase 7).
+- [ ] Ship report notes prevention applied **or** hunt table + consumer proof paths + measure rung + cleanup when CLS was the ask.
+
+Depth → [layout-shift.md](layout-shift.md).
+
 ## Ship report (required in final reply)
 
 Copy + fill. Omit = fail (don't claim done).
@@ -150,6 +161,7 @@ Copy + fill. Omit = fail (don't claim done).
 - CSS rewrite inventory: none | declaration → prop/part/--vui-*/justify/delete (every new CSS/utility/style)
 - custom CSS on Vira roots kept: none | list + why (app chrome / explicit ask only)
 - reinvented props-as-CSS: 0
+- layout-shift: n/a | prevention (AspectRatio/Skeleton/tabular/…) | hunt report + consumer `out/layout-shift/` proof (rung A/B/C) + tooling cleanup
 - compose a11y (accessibility.md): pass | findings…
 - motion tokens if custom CSS: … / n/a
 - critical: 0

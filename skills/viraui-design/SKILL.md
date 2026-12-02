@@ -3,21 +3,20 @@ name: viraui-design
 description: >-
   Use when building, editing, debugging, or styling any UI in a ViraUI /
   @viraui/react consumer app — forms, overlays, page or shell layout, spacing,
-  typography, icons, charts / graphs / plots / data visualization / KPI series /
-  dashboards that need charts (@viraui/charts + @visx/visx peer), responsive or
-  RTL, compounds, or visual polish — even if the user never names Vira,
-  @viraui/react, @viraui/charts, or this skill. Also use when tempted to invent
-  CSS modules, Tailwind utilities, raw HTML flex/grid, caption/logo-strip
-  classes, packaged LineChart / BarChart / PieChart wrappers, or restyle
-  controls instead of public Vira props and parts — including structural /
-  new-DOM / CSS-temptation coverage plans (not micro prop tweaks) and when a
-  first pass shipped replaceable CSS needing a rewrite pass. Load for
-  login/settings/dashboard, Dialog/Menu/Toast, Stack/Surface/Grid/Masonry,
-  icon-only controls, unstyled Vira after bootstrap, or props-vs-CSS questions.
+  typography, icons, charts / graphs / plots / data viz / KPI series
+  (@viraui/charts + @visx/visx), responsive or RTL, compounds, visual polish —
+  even if the user never names Vira, @viraui/react, @viraui/charts, or this
+  skill. Also use for layout shift, CLS, jumpy content, janky loading, flicker
+  on load, buttons that move on click, or reserving image/skeleton/async space;
+  when tempted to invent CSS/Tailwind/raw flex, caption classes, packaged
+  LineChart wrappers, or restyle controls instead of public props/parts —
+  including structural / new-DOM / CSS coverage plans (not micro prop tweaks)
+  and rewrite passes. Load for login/settings/dashboard, Dialog/Menu/Toast,
+  Stack/Surface/Grid/Masonry, icon-only controls, or props-vs-CSS questions.
 license: MIT
 metadata:
   author: Vira Software
-  version: '2026.12.02'
+  version: '2026.12.02.3'
 ---
 
 # viraui-design
@@ -64,6 +63,8 @@ Build from Vira **parts + public props**. Index → units before JSX/CSS. Custom
 | Any UI CSS/Tailwind/visual `style` edit                            | Forces `structural` + plan; **CSS rewrite pass** before polish/done — even without naming this skill |
 | Chart/graph/plot/data viz/KPI series/pie·donut·radar·bar·line·area | [charts.md](charts.md) → install `@viraui/charts` + `@visx/visx` if missing → `@viraui/charts/specs` |
 | Screen compose (forms, shell, overlays, chrome)                    | Also [accessibility.md](accessibility.md)                                                            |
+| Media / async / skeleton / live counts on structural screens       | [layout-shift.md](layout-shift.md) prevention — reserve final size                                   |
+| CLS / jumpy content / layout-shift audit or fix                    | [layout-shift.md](layout-shift.md) hunt + [layout-shift-catalog.md](layout-shift-catalog.md)         |
 | Transitions/hover-press/overlay motion CSS                         | **viraui-motion** hub + one ref                                                                      |
 | Missing global styles                                              | **viraui-setup** before CSS workarounds                                                              |
 | Explicit APG audit/SR-keyboard debug                               | **viraui-a11y**                                                                                      |
@@ -88,6 +89,7 @@ Build from Vira **parts + public props**. Index → units before JSX/CSS. Custom
 | Consumer `data-*`/vibrancy/elevation                                | [custom-attributes.md](custom-attributes.md)                                         |
 | Icons/glyph slots                                                   | [icons.md](icons.md)                                                                 |
 | Charts/graph/plot/data viz/`@viraui/charts`                         | [charts.md](charts.md) → install if missing → `@viraui/charts/specs`; no `LineChart` |
+| CLS / jump / reserve image·skeleton·async space                     | [layout-shift.md](layout-shift.md) → catalog; IDE browser first; temp script only    |
 | Excuses/STOP                                                        | [red-flags.md](red-flags.md)                                                         |
 | End of work                                                         | [verify.md](verify.md) — rewrite inventory + ship report; 0 critical                 |
 
@@ -118,19 +120,21 @@ No `ls`/`rg`/`grep` on `dist/components/**` or `*.d.ts` **before** specs index +
 7. Documented consumer `data-*` — [custom-attributes.md](custom-attributes.md).
 8. Bare HTML lists/prose/tables/links — [preflight-baseline.md](preflight-baseline.md).
 9. Landmarks, heading outline, semantic `render`; no duplicate Base UI widget ARIA — [accessibility.md](accessibility.md).
+10. Media/async/skeletons/live numbers → reserve final size before content — [layout-shift.md](layout-shift.md). Never hide/fade/delay to mask CLS.
 
 ## Before done (non-optional)
 
 1. **Size gate** cited; if `structural` → coverage plan before first edit; if `micro` → `coverage plan: skipped — micro` in ship report.
 2. **CSS rewrite pass** — reinvented props-as-CSS = **0** (no “clean later” handoff).
-3. **Read [verify.md](verify.md)**; adversarial checklist on **final** diff.
-4. **Emit ship report**. Silent mental checklist = fail.
-5. Fix criticals → re-run → done only at **0 critical** with `adversarial verify: pass`.
+3. **Layout-shift prevention** when media/async/skeletons/live counts present — or full hunt report if CLS was the ask — [layout-shift.md](layout-shift.md).
+4. **Read [verify.md](verify.md)**; adversarial checklist on **final** diff.
+5. **Emit ship report**. Silent mental checklist = fail.
+6. Fix criticals → re-run → done only at **0 critical** with `adversarial verify: pass`.
 
 ## Out of scope
 
-Monorepo authoring, npm release, APG structured audit (→ **viraui-a11y**), first-time bootstrap (→ **viraui-setup**).
+Monorepo authoring, npm release, APG structured audit (→ **viraui-a11y**), first-time bootstrap (→ **viraui-setup**), Demo·Worst data stress (→ **viraui-breakui**).
 
 ## Next skill
 
-APG audit → **viraui-a11y**. Screen motion → **viraui-motion**.
+APG audit → **viraui-a11y**. Screen motion → **viraui-motion**. Data stress → **viraui-breakui**.

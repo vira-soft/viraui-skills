@@ -4,7 +4,7 @@
 
 Canonical **shapes** only. Full props/defaults → specs `components/<id>/` (`meta` → `props` → `usage` → `patterns`) + types verify. Prefer high-level parts (`Sheet`, `Popup`, `Banner`) over reimplementing Portal/Positioner.
 
-Lower-risk (`Accordion`, `Disclosure`, `Grid`, `Masonry`, `Skeleton`, `Tabs`, `Tooltip`, `Gauge`): follow surface units (`Tooltip.Provider` shared delay; grouped adjacent triggers → `Tooltip.createHandle` + payload so Content morphs, no close/reopen flash; `Skeleton.Overlay` child-sized placeholders; `Disclosure` = `Trigger` + `Panel` one section — not Accordion; `Gauge` = round domain root + SVG parts, optional `GaugeControl` — linear ranges stay `Slider`). Overlay enter/exit → **viraui-motion**.
+Lower-risk (`Accordion`, `Disclosure`, `Grid`, `Masonry`, `Skeleton`, `Tabs`, `Tooltip`, `Gauge`): follow surface units (`Tooltip.Provider` shared delay; grouped adjacent triggers → `Tooltip.createHandle` + payload so Content morphs, no close/reopen flash; `Skeleton.Overlay` child-sized placeholders — zero layout shift, wrap real Title/Text/Button/Surface trees ([layout-shift.md](layout-shift.md)); `Disclosure` = `Trigger` + `Panel` one section — not Accordion; `Gauge` = round domain root + SVG parts, optional `GaugeControl` — linear ranges stay `Slider`). Overlay enter/exit → **viraui-motion**.
 
 `BreakpointsProvider` / `DirectionProvider` **opt-in**, not Dialog/Tooltip/Toast overlay shell. Discipline (CSS `@media`/`@container` first + shared em map, `useBreakpoints` structure/props, RTL + `dir` on `html`, Stack flex vs LTR/RTL) → [responsive.md](responsive.md) → specs `breakpoints` / `direction-provider` units.
 
