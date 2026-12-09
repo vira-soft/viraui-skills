@@ -61,7 +61,7 @@ Confirm names in units. Don't invent CSS `gap`/`padding` on these roots.
 | `Stack`     | `rowGap` / `columnGap`, `hPadding` / `vPadding`, `hAlign` / `vAlign` when alignment matters                                           |
 | `Surface`   | `hPadding` / `vPadding` (inset); nest `Stack`/`Grid` for child gaps                                                                   |
 | `Grid`      | `rowGap` / `columnGap`, `hPadding` / `vPadding`                                                                                       |
-| `Separator` | `hPadding` / `vPadding` (and `fullWidth` when needed) on the Separator — **never** a wrapper Stack whose only job is padding the line |
+| `Separator` | `hPadding` / `vPadding` (and `fullWidth` when needed) on the Separator — **never** a wrapper Stack whose only job is padding the line; mid-line label = `children` + default `gap="m"` + `contentAlign` `start`/`center`/`end` (horizontal CQ-collapses under 30em; vertical `contentOrientation` `follow`/`upright`) — see `separator` units |
 | `Masonry`   | `gap` (columns + within-column spacing) — density maps onto `gap`                                                                     |
 | `Bleed`     | `amount` when escaping matching padding                                                                                               |
 
