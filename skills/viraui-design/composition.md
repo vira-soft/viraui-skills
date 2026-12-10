@@ -168,7 +168,7 @@ Single public `NumberField` (no `.Root` / `.Input`). Owns Base UI value/bounds/`
 
 ## Select, Combobox, and Autocomplete
 
-All own field chrome. Don't add `Field.Root`. Select keeps baked trigger/list. Combobox is composed parts (`InputGroup` / `Input` / `Trigger` / `Clear` / `Icon` / `Value` / `Chips` / `Popup` / `List` / `Empty` / `Status` / `Item`…) — Popup bakes Portal+Positioner; pass product aria on Clear/ChipRemove/Chips. Autocomplete still bakes empty/status. Confirm parts in units — don't invent Portal/Positioner/Backdrop/Arrow/Row.
+All own field chrome. Don't add `Field.Root`. Select keeps baked trigger/list. Combobox is composed parts (`InputGroup` / `Input` / `Trigger` / `Clear` / `Icon` / `Value` / `Chips` / `Popup` / `List` / `Empty` / `Status` / `Item`…) — Popup bakes Portal+Positioner; pass product aria on Clear/ChipRemove/Chips/Trigger (icon-only; main-control when no Field label). Root aria names field Input + List only — not Trigger. Autocomplete still bakes empty/status. Confirm parts in units — don't invent Portal/Positioner/Backdrop/Arrow/Row.
 
 ```tsx
 <Select label="Status">
