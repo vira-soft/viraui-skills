@@ -84,7 +84,7 @@ Styled sheet:
 </Popover>
 ```
 
-Unstyled sheet owns chrome + accessible heading — `components/popover` units. Detached/multiple triggers: `Popover.createHandle()` when documented. Don't invent non-public parts (e.g. `Popover.Arrow`).
+Sheet Surface: `hPadding` / `vPadding` / `radius` (defaults `m` / `m` / `l`) — bump padding on high-radius themes. Unstyled sheet owns chrome + accessible heading — `components/popover` units. Detached/multiple triggers: `Popover.createHandle()` when documented. Don't invent non-public parts (e.g. `Popover.Arrow`).
 
 ## Menu
 
