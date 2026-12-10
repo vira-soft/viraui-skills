@@ -28,6 +28,7 @@ Base: `https://www.w3.org/WAI/ARIA/apg/patterns/<id>/`
 | ------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------ |
 | `Accordion`                                                   | Accordion                           | https://www.w3.org/WAI/ARIA/apg/patterns/accordion/    |
 | `Autocomplete`                                                | Combobox                            | https://www.w3.org/WAI/ARIA/apg/patterns/combobox/     |
+| `Combobox`                                                    | Combobox                            | https://www.w3.org/WAI/ARIA/apg/patterns/combobox/     |
 | `Button` / `IconButton` / `ToggleButton` / `ToggleTextButton` | Button                              | https://www.w3.org/WAI/ARIA/apg/patterns/button/       |
 | `ButtonLink` / `IconButtonLink`                               | Link                                | https://www.w3.org/WAI/ARIA/apg/patterns/link/         |
 | `Checkbox` / `CheckboxGroup`                                  | Checkbox                            | https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/     |

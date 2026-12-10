@@ -79,6 +79,7 @@ Ids below are package folder/index ids (co-located exports share parent folder â
 | Numeric stepper/scrub | `NumberField` | `number-field` |
 | Multi-line input | `Textarea` | `textarea` |
 | Dropdown select | `Select` | `select` |
+| Filterable select (fixed items) | `Combobox` | `combobox` |
 | Free-form suggest/filter | `Autocomplete` | `autocomplete` |
 | Boolean option | `Checkbox` | `checkbox` |
 | Multi-select group | `CheckboxGroup` | `checkbox` |
@@ -87,7 +88,7 @@ Ids below are package folder/index ids (co-located exports share parent folder â
 | Toggle on/off | `Switch` | `switch` |
 | Numeric range | `Slider` | `slider` |
 
-`Field` is from `@base-ui/react`, not Vira. Textfield/Textarea/Select/Autocomplete/OTPField/NumberField own their Field root.
+`Field` is from `@base-ui/react`, not Vira. Textfield/Textarea/Select/Combobox/Autocomplete/OTPField/NumberField own their Field root.
 
 ## Navigation patterns
 

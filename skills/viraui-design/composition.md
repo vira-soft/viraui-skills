@@ -1,6 +1,6 @@
 # High-risk composition
 
-**When to read:** Field ownership, Dialog / Popover / Menu / Toast / ToggleGroup / Select / Autocomplete / OTPField / NumberField trees, or any compound assembly before inventing parts.
+**When to read:** Field ownership, Dialog / Popover / Menu / Toast / ToggleGroup / Select / Combobox / Autocomplete / OTPField / NumberField trees, or any compound assembly before inventing parts.
 
 Canonical **shapes** only. Full props/defaults → specs `components/<id>/` (`meta` → `props` → `usage` → `patterns`) + types verify. Prefer high-level parts (`Sheet`, `Popup`, `Banner`) over reimplementing Portal/Positioner.
 
@@ -10,7 +10,7 @@ Lower-risk (`Accordion`, `Disclosure`, `Grid`, `Masonry`, `Skeleton`, `Tabs`, `T
 
 ## Field ownership
 
-`Field` from `@base-ui/react`, not `@viraui/react`. `Textfield` (unless `controlOnly`), `Textarea`, `Select`, `Autocomplete`, `OTPField`, `NumberField` own `Field.Root` — never double-wrap.
+`Field` from `@base-ui/react`, not `@viraui/react`. `Textfield` (unless `controlOnly`), `Textarea`, `Select`, `Combobox`, `Autocomplete`, `OTPField`, `NumberField` own `Field.Root` — never double-wrap.
 
 Standalone `Checkbox` validation needs Base UI Field:
 
@@ -27,7 +27,7 @@ import { Checkbox } from '@viraui/react';
 
 ### Custom field labels
 
-`Textfield`, `Textarea`, `Select`, `Autocomplete` render `label` via internal `FieldLabel` (`Text` `size="s"` `weight="semibold"`). Prefer string for plain text.
+`Textfield`, `Textarea`, `Select`, `Combobox`, `Autocomplete` render `label` via internal `FieldLabel` (`Text` `size="s"` `weight="semibold"`). Prefer string for plain text.
 
 Side action / badge / rich row (e.g. “Forgot password?”)? Pass ReactNode. Match plain-label title with public `Text` `size="s"` `weight="semibold"`. Extra bits own size/tone (link → `size="xs"`). Layout: `Stack` row + `hAlign="space-between"` + cluster gap `s`. Do **not** import `FieldLabel`. No label CSS. Confirm in surface `patterns` / `usage` / `props`.
 
@@ -166,14 +166,34 @@ Single public `NumberField` (no `.Root` / `.Input`). Owns Base UI value/bounds/`
 <NumberField defaultValue={100} name="amount" label="Amount" description="Local currency." />
 ```
 
-## Select and Autocomplete
+## Select, Combobox, and Autocomplete
 
-Both own field + popup chrome. Don't add `Field.Root`. Confirm `Option` / `Group` / `Item` / `empty` / `modal` in units — don't invent parts.
+All own field chrome. Don't add `Field.Root`. Select keeps baked trigger/list. Combobox is composed parts (`InputGroup` / `Input` / `Trigger` / `Clear` / `Icon` / `Value` / `Chips` / `Popup` / `List` / `Empty` / `Status` / `Item`…) — Popup bakes Portal+Positioner; pass product aria on Clear/ChipRemove/Chips. Autocomplete still bakes empty/status. Confirm parts in units — don't invent Portal/Positioner/Backdrop/Arrow/Row.
 
 ```tsx
 <Select label="Status">
   <Select.Option value="open">Open</Select.Option>
 </Select>
+
+<Combobox label="Fruit" items={fruits}>
+  <Combobox.InputGroup>
+    <Combobox.Input placeholder="e.g. Apple" />
+    <Combobox.Clear aria-label="Clear selection" />
+    <Combobox.Trigger aria-label="Open popup">
+      <Combobox.Icon />
+    </Combobox.Trigger>
+  </Combobox.InputGroup>
+  <Combobox.Popup>
+    <Combobox.Empty>No fruits found.</Combobox.Empty>
+    <Combobox.List>
+      {(fruit) => (
+        <Combobox.Item key={fruit} value={fruit}>
+          {fruit}
+        </Combobox.Item>
+      )}
+    </Combobox.List>
+  </Combobox.Popup>
+</Combobox>
 
 <Autocomplete label="Tag" empty="No tags found">
   <Autocomplete.Item value="feature">feature</Autocomplete.Item>
@@ -192,7 +212,7 @@ Both own field + popup chrome. Don't add `Field.Root`. Confirm `Option` / `Group
 ## Gotchas
 
 - Invented parts (`Dialog.Body`, `Popover.Arrow`, `showBackdrop`).
-- Double-wrapping Textfield/Select/Autocomplete/OTPField/NumberField in `Field.Root`.
+- Double-wrapping Textfield/Select/Combobox/Autocomplete/OTPField/NumberField in `Field.Root`.
 - Importing `Field` from `@viraui/react`.
 - Importing internal `FieldLabel` or inventing label CSS for rich labels — ReactNode `label` + `Text` matching FieldLabel (`s` / `semibold`).
 - Wrapping `Menu` in `Popover`.
