@@ -168,7 +168,15 @@ Single public `NumberField` (no `.Root` / `.Input`). Owns Base UI value/bounds/`
 
 ## Select, Combobox, and Autocomplete
 
-All own field chrome. Don't add `Field.Root`. Select keeps baked trigger/list. Combobox is composed parts (`InputGroup` / `Input` / `Trigger` / `Clear` / `Icon` / `Value` / `Chips` / `Popup` / `List` / `Empty` / `Status` / `Item`…) — Popup bakes Portal+Positioner; pass product aria on Clear/ChipRemove/Chips/Trigger (icon-only; main-control when no Field label). Root aria names field Input + List only — not Trigger. Autocomplete still bakes empty/status. Confirm parts in units — don't invent Portal/Positioner/Backdrop/Arrow/Row.
+All own field chrome. Don't add `Field.Root`. Select keeps baked trigger/list. Combobox composed flat — **no `InputGroup`**:
+
+- Simple: `Combobox` → `Input` (`showClear` + `clearLabel`) + `Popup` → `Empty` + `List` render-fn → `Item`. Prefer `showClear` over `Clear` sibling.
+- Multiple: `Combobox` `multiple` → `Chips` → `Value`→`Chip`/`ChipRemove` + `Input` + `Popup`/`List`.
+- Groups: `Collection` inside `Group`.
+- Button-as-trigger: `Trigger`+`Value`; `Input` inside `Popup`.
+- Filter needs `List` render-fn or `Collection`.
+
+Parts (`Input` / `Trigger` / `Clear` / `Icon` / `Value` / `Chips` / `Popup` / `List` / `Empty` / `Status` / `Item` / `Collection` / `Group`…) — Popup bakes Portal+Positioner; pass product aria on ChipRemove/Chips/Trigger (and `Clear` when used; icon-only; main-control when no Field label). Root aria names field Input + List only — not Trigger. Autocomplete still bakes empty/status. Confirm parts in units — don't invent Portal/Positioner/Backdrop/Arrow/Row/`InputGroup`.
 
 ```tsx
 <Select label="Status">
@@ -176,13 +184,7 @@ All own field chrome. Don't add `Field.Root`. Select keeps baked trigger/list. C
 </Select>
 
 <Combobox label="Fruit" items={fruits}>
-  <Combobox.InputGroup>
-    <Combobox.Input placeholder="e.g. Apple" />
-    <Combobox.Clear aria-label="Clear selection" />
-    <Combobox.Trigger aria-label="Open popup">
-      <Combobox.Icon />
-    </Combobox.Trigger>
-  </Combobox.InputGroup>
+  <Combobox.Input placeholder="e.g. Apple" showClear clearLabel="Clear selection" />
   <Combobox.Popup>
     <Combobox.Empty>No fruits found.</Combobox.Empty>
     <Combobox.List>
@@ -211,7 +213,7 @@ All own field chrome. Don't add `Field.Root`. Select keeps baked trigger/list. C
 
 ## Gotchas
 
-- Invented parts (`Dialog.Body`, `Popover.Arrow`, `showBackdrop`).
+- Invented parts (`Dialog.Body`, `Popover.Arrow`, `showBackdrop`, Combobox `InputGroup`).
 - Double-wrapping Textfield/Select/Combobox/Autocomplete/OTPField/NumberField in `Field.Root`.
 - Importing `Field` from `@viraui/react`.
 - Importing internal `FieldLabel` or inventing label CSS for rich labels — ReactNode `label` + `Text` matching FieldLabel (`s` / `semibold`).
