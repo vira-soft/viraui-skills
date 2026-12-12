@@ -27,6 +27,7 @@ Ids below are package folder/index ids (co-located exports share parent folder �
 | Loading placeholder | `Skeleton` (block or `Skeleton.Overlay`) | `skeleton` |
 | Inline loading indicator | `Spinner` (29 catalog variants + legacy `bars`/`dot-grid`/`dots`; props → `@viraui/react/specs`) | `spinner` |
 | Micro two-face size-match morph | `Interpolator` (Button → check/thin progress; compact faces; origins case-by-case; not icon `interpolateIcons`) | `interpolator` |
+| Card/panel distortion-wave reveal | `MagicWave` inside `Surface` (`children` / `revealedContent` / `overlay`; handle `play`/`reverse`/`reset`/`prepare`; system reduced-motion; engine internal; skip via `data-magic-wave-skip`) | `magic-wave` |
 
 ## Overlays and notifications
 
@@ -109,7 +110,7 @@ Icons/glyphs/icon slots (any library) → [icons.md](icons.md).
 
 ## Effects (decorative)
 
-Use sparingly — `Glow`, `Beam`, `StaticNoise`, `ProgressiveBlur` are GPU/memory/CPU-heavy and hurt performance when stacked or repeated. Prefer **one focal effect per view**; confirm do/dont in that component’s `usage.xml`.
+Use sparingly — `Glow`, `Beam`, `StaticNoise`, `ProgressiveBlur`, `MagicWave` are GPU/memory/CPU-heavy and hurt performance when stacked or repeated. Prefer **one focal effect per view**; confirm do/dont in that component’s `usage.xml`.
 
 | Need | Component | Specs id |
 | ------------------------------- | ----------------- | ------------------ |
@@ -117,6 +118,7 @@ Use sparingly — `Glow`, `Beam`, `StaticNoise`, `ProgressiveBlur` are GPU/memor
 | Progressive blur overlay | `ProgressiveBlur` | `progressive-blur` |
 | Pointer-driven border highlight | `Glow` | `glow` |
 | Animated border/line/pulse | `Beam` | `beam` |
+| Distortion-wave view reveal | `MagicWave` | `magic-wave` |
 
 ## Surface sync (monorepo authors)
 
