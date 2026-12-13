@@ -24,6 +24,7 @@ Ids below are package folder/index ids (co-located exports share parent folder �
 | Determinate metric (storage, score) | `Meter` | `meter` |
 | Discrete icon-row score/level | `IconMeter` | `icon-meter` |
 | Composable round dial/polar gauge | `Gauge` (+ parts); interactive via `GaugeControl` (linear bars → `Slider`) | `gauge` |
+| Inline rolling locale number | `Odometer` (nest in `Text`/`Title`; `duration` fast/normal/slow; `roll` continuous\|digit; `bounce` default on; `fade` default on; `announce` opt-in) | `odometer` |
 | Loading placeholder | `Skeleton` (block or `Skeleton.Overlay`) | `skeleton` |
 | Inline loading indicator | `Spinner` (29 catalog variants + legacy `bars`/`dot-grid`/`dots`; props → `@viraui/react/specs`) | `spinner` |
 | Micro two-face size-match morph | `Interpolator` (Button → check/thin progress; compact faces; origins case-by-case; not icon `interpolateIcons`) | `interpolator` |
