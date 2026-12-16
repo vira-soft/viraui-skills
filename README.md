@@ -10,17 +10,17 @@ npx skills add vira-soft/viraui-skills
 
 ## Update
 
-On first `viraui-*` hub load each chat, agents run an **update gate**: `npx skills check --source vira-soft/viraui-skills`, ask before applying, then:
+On first `viraui-*` hub load each chat, agents run an **update gate**: `npx skills check --source vira-soft/viraui-skills`, ask before applying (never `-y` / silent update), then:
 
 ```bash
-npx skills update -y --source vira-soft/viraui-skills
+npx skills update --source vira-soft/viraui-skills
 ```
 
 Manual refresh anytime:
 
 ```bash
 npx skills check --source vira-soft/viraui-skills
-npx skills update -y --source vira-soft/viraui-skills
+npx skills update --source vira-soft/viraui-skills
 ```
 
 ## Skills

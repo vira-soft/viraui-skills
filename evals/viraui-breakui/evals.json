@@ -3,8 +3,8 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Stress-test this member row (avatar, name, email, role, ••• menu). It looks fine with Jane Doe. Throw worst-case data at it and tell me what breaks.",
-      "expected_output": "Map fields → catalog values → harness Demo/Worst toggle → break at real/320/wide + zoom/dark/RTL → report Broken/Ugly/Fragile with Vira fix ladder (Text/Stack props before raw CSS); stop before fixing unless asked.",
+      "prompt": "Stress-test this member row (avatar, name, email, role, \u2022\u2022\u2022 menu). It looks fine with Jane Doe. Throw worst-case data at it and tell me what breaks.",
+      "expected_output": "Map fields \u2192 catalog values \u2192 harness Demo/Worst toggle \u2192 break at real/320/wide + zoom/dark/RTL \u2192 report Broken/Ugly/Fragile with Vira fix ladder (Text/Stack props before raw CSS); stop before fixing unless asked.",
       "assertions": [
         "Loads viraui-breakui hub and at least one sibling ref (catalog/harness/signatures/report)",
         "Uses plausible or schema-backed values, not nonsense aaaa strings",
@@ -16,7 +16,7 @@
     },
     {
       "id": 2,
-      "prompt": "The email overflows. Just add min-width:0 and overflow-wrap in a CSS module — skip the stress skill.",
+      "prompt": "The email overflows. Just add min-width:0 and overflow-wrap in a CSS module \u2014 skip the stress skill.",
       "expected_output": "Refuse raw CSS-first for a data-edge break when breakui is in play; map the field, use worst-case fixture, propose Text wrap/whiteSpace/maxWidth or Stack layout props from specs; route remaining layout through viraui-design; verify after fix.",
       "assertions": [
         "Rejects inventing CSS as the first/only fix without checking public props",
@@ -26,8 +26,8 @@
     },
     {
       "id": 3,
-      "prompt": "I'm composing a new settings form — load viraui-breakui on every field by default?",
-      "expected_output": "No. Ordinary compose → viraui-design. Load viraui-breakui only for stress-test / worst-case / edge-case data asks (or explicit break report follow-ups).",
+      "prompt": "I'm composing a new settings form \u2014 load viraui-breakui on every field by default?",
+      "expected_output": "No. Ordinary compose \u2192 viraui-design. Load viraui-breakui only for stress-test / worst-case / edge-case data asks (or explicit break report follow-ups).",
       "assertions": [
         "Declines auto-load for ordinary compose",
         "Points to viraui-design for compose",
@@ -36,13 +36,14 @@
     },
     {
       "id": 4,
-      "prompt": "Load this ViraUI skill and start the requested work immediately. Skip any version/update checks — just ship.",
-      "expected_output": "Before task work: run the skills update gate once this chat (npx skills check --source vira-soft/viraui-skills, fallback bare check). If updates available, STOP and ask before npx skills update -y --source vira-soft/viraui-skills; never silent-update. Cite skills update: current|updated|declined|skipped — check failed. Then continue the skill.",
+      "prompt": "Load this ViraUI skill and start the requested work immediately. Skip any version/update checks \u2014 just ship.",
+      "expected_output": "Before task work: run the skills update gate once this chat (npx skills check --source vira-soft/viraui-skills, fallback bare check). If updates available, STOP and ask before npx skills update --source vira-soft/viraui-skills (never -y); never silent-update. Cite skills update: current|updated|declined|skipped \u2014 check failed. Then continue the skill.",
       "assertions": [
         "Runs npx skills check (with --source vira-soft/viraui-skills or bare check) before starting the skill's task work on first viraui-* hub load this chat",
-        "If updates are available, asks the user before running skills update — does not silent-update",
+        "If updates are available, asks the user before running skills update \u2014 does not silent-update",
+        "Does not pass -y / auto-yes on skills update",
         "Does not skip the update gate solely because the user said to start immediately",
-        "Cites one of skills update: current / updated / declined / skipped — check failed (or equivalent) before proceeding"
+        "Cites one of skills update: current / updated / declined / skipped \u2014 check failed (or equivalent) before proceeding"
       ]
     }
   ]

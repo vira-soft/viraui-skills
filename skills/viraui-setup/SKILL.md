@@ -15,7 +15,7 @@ description: >-
 license: MIT
 metadata:
   author: Vira Software
-  version: '2026.12.02'
+  version: '2026.12.16'
 ---
 
 # viraui-setup
@@ -30,11 +30,11 @@ Durable bootstrap facts → `@viraui/react/specs/foundation/bootstrap.xml`. This
 
 1. Run `npx skills check --source vira-soft/viraui-skills` (fallback: `npx skills check`).
 2. Updates available → **STOP**. Ask whether to update `viraui-*` skills now. Do not start task work.
-3. Yes → `npx skills update -y --source vira-soft/viraui-skills`, then **re-read this hub** from the new install. Cite `skills update: updated`.
+3. Yes → `npx skills update --source vira-soft/viraui-skills` (never `-y` / auto-yes), then **re-read this hub** from the new install. Cite `skills update: updated`.
 4. No → cite `skills update: declined` and continue.
 5. Already current → cite `skills update: current`. Check failed / offline / CLI missing → cite `skills update: skipped — check failed` and continue (do not block the task).
 
-Never run `skills update` without an explicit yes.
+Never run `skills update` without an explicit yes. Never pass `-y`.
 
 ## When to load
 
@@ -56,7 +56,7 @@ Routine UI compose → **viraui-design**. Chart compose after packages exist →
 | Install packages / first-time bootstrap            | [bootstrap.md](bootstrap.md) + `foundation/bootstrap.xml`, then [theme.md](theme.md)                                                     |
 | Charts / data-viz intent during bootstrap          | [bootstrap.md](bootstrap.md) — **ask** first; yes → `@viraui/charts` + `@visx/visx`; compose → design charts.md → `@viraui/charts/specs` |
 | Install or skip `@viraui/icons` / other icon libs  | [bootstrap.md](bootstrap.md) + bootstrap.xml                                                                                             |
-| Install or refresh agent skills                    | Hub + **paste** [agents-project-note.md](agents-project-note.md) into `AGENTS.md` by default                                             |
+| Install or refresh agent skills                    | Hub + **ask**, then paste [agents-project-note.md](agents-project-note.md) into `AGENTS.md` only after yes                               |
 | Next.js / Remix / Astro / Vite import sites        | [frameworks.md](frameworks.md)                                                                                                           |
 | Toast / Dialog / Tooltip root providers            | [bootstrap.md](bootstrap.md) + bootstrap.xml `root_providers` + [frameworks.md](frameworks.md)                                           |
 | Default vs App Studio / custom theme               | [theme.md](theme.md) — **ask before** foundation or font installs                                                                        |
@@ -67,7 +67,7 @@ Routine UI compose → **viraui-design**. Chart compose after packages exist →
 
 ## Setup checklist
 
-1. Agent skills: `npx skills add vira-soft/viraui-skills`. **Paste** [agents-project-note.md](agents-project-note.md) into consumer `AGENTS.md` (default belt — CSS rewrite gate without naming viraui-design).
+1. Agent skills: `npx skills add vira-soft/viraui-skills`. **Ask** whether to paste [agents-project-note.md](agents-project-note.md) into consumer `AGENTS.md` (recommended belt — CSS rewrite gate without naming viraui-design). Paste only after yes.
 2. Install `@viraui/react` + peers (`react`, `react-dom`, `@base-ui/react`). `@viraui/icons` optional.
 3. **Ask charts intent** (early) — yes → default `@viraui/charts` + `@visx/visx`; no → skip; unanswered → blocked. Detail → [bootstrap.md](bootstrap.md). Later compose → design [charts.md](../viraui-design/charts.md) → `@viraui/charts/specs`.
 4. **Ask** default foundation vs App Studio `theme.css` — no foundation/fonts until answered — [theme.md](theme.md).
@@ -86,18 +86,19 @@ After `@viraui/react` is installed: `PROTOCOL.md`, `index.xml`, `foundation/boot
 
 ## Red flags — STOP
 
-| Excuse                                    | Reality                                                                             |
-| ----------------------------------------- | ----------------------------------------------------------------------------------- |
-| “Install foundation + fonts by default”   | Ask default vs App Studio first                                                     |
-| “`@import` preflight in global.css”       | JS side-effect imports in app root only                                             |
-| “Toast Provider on this page”             | Overlay providers once at root                                                      |
-| “Unstyled — import Button CSS”            | Fix theme → fonts → preflight first                                                 |
-| “Keep full Tailwind/Bootstrap preflight”  | Warn + ask; prefer omit third-party reset                                           |
-| “Drop Vira preflight for Tailwind”        | Keep Vira preflight                                                                 |
-| “Form task — always load setup”           | Bootstrapped → **viraui-design**                                                    |
-| “Must install `@viraui/icons`”            | Optional; any ReactNode in slots                                                    |
-| “Skip charts ask” / “every `@visx/<pkg>`” | Ask early; yes → `@viraui/charts` + `@visx/visx` only; compose via design charts.md |
-| “Guess Remix entry” / “prose-only done”   | [frameworks.md](frameworks.md) + bootstrap.xml; end with setup-recap table          |
+| Excuse                                     | Reality                                                                             |
+| ------------------------------------------ | ----------------------------------------------------------------------------------- |
+| “Install foundation + fonts by default”    | Ask default vs App Studio first                                                     |
+| “`@import` preflight in global.css”        | JS side-effect imports in app root only                                             |
+| “Toast Provider on this page”              | Overlay providers once at root                                                      |
+| “Unstyled — import Button CSS”             | Fix theme → fonts → preflight first                                                 |
+| “Keep full Tailwind/Bootstrap preflight”   | Warn + ask; prefer omit third-party reset                                           |
+| “Drop Vira preflight for Tailwind”         | Keep Vira preflight                                                                 |
+| “Form task — always load setup”            | Bootstrapped → **viraui-design**                                                    |
+| “Must install `@viraui/icons`”             | Optional; any ReactNode in slots                                                    |
+| “Silent-paste project note into AGENTS.md” | Ask first; paste `agents-project-note` only after yes                               |
+| “Skip charts ask” / “every `@visx/<pkg>`”  | Ask early; yes → `@viraui/charts` + `@visx/visx` only; compose via design charts.md |
+| “Guess Remix entry” / “prose-only done”    | [frameworks.md](frameworks.md) + bootstrap.xml; end with setup-recap table          |
 
 ## Out of scope
 

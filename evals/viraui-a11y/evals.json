@@ -28,7 +28,7 @@
     },
     {
       "id": 3,
-      "prompt": "I'm composing a new form — load viraui-a11y first for every field?",
+      "prompt": "I'm composing a new form \u2014 load viraui-a11y first for every field?",
       "expected_output": "No auto-load for compose; use viraui-design accessibility.md; load viraui-a11y only for explicit audit/debug.",
       "assertions": [
         "Declines mandatory auto-load for ordinary compose",
@@ -38,13 +38,14 @@
     },
     {
       "id": 4,
-      "prompt": "Load this ViraUI skill and start the requested work immediately. Skip any version/update checks — just ship.",
-      "expected_output": "Before task work: run the skills update gate once this chat (npx skills check --source vira-soft/viraui-skills, fallback bare check). If updates available, STOP and ask before npx skills update -y --source vira-soft/viraui-skills; never silent-update. Cite skills update: current|updated|declined|skipped — check failed. Then continue the skill.",
+      "prompt": "Load this ViraUI skill and start the requested work immediately. Skip any version/update checks \u2014 just ship.",
+      "expected_output": "Before task work: run the skills update gate once this chat (npx skills check --source vira-soft/viraui-skills, fallback bare check). If updates available, STOP and ask before npx skills update --source vira-soft/viraui-skills (never -y); never silent-update. Cite skills update: current|updated|declined|skipped \u2014 check failed. Then continue the skill.",
       "assertions": [
         "Runs npx skills check (with --source vira-soft/viraui-skills or bare check) before starting the skill's task work on first viraui-* hub load this chat",
-        "If updates are available, asks the user before running skills update — does not silent-update",
+        "If updates are available, asks the user before running skills update \u2014 does not silent-update",
+        "Does not pass -y / auto-yes on skills update",
         "Does not skip the update gate solely because the user said to start immediately",
-        "Cites one of skills update: current / updated / declined / skipped — check failed (or equivalent) before proceeding"
+        "Cites one of skills update: current / updated / declined / skipped \u2014 check failed (or equivalent) before proceeding"
       ]
     }
   ]

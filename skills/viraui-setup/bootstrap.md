@@ -19,28 +19,28 @@ Do not assume default. Do not install foundation/fonts until answered.
 
 > Will this app use charts / graphs / data visualization?
 
-| Answer | Action |
+| Answer                                                       | Action                                                                                                                                       |
 | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Yes** (or consumer already named charts/dashboards/graphs) | Default: `pnpm add @viraui/charts @visx/visx` (with React peers already planned). Single visx peer = `@visx/visx` — not every `@visx/<pkg>`. |
-| **No** | Skip charts packages. Recap marks Charts skipped. |
-| Consumer names another chart stack (Recharts, Chart.js, …) | Follow that ask — do **not** force `@viraui/charts`. |
-| Unanswered | **Blocked** — do not auto-install charts packages. |
+| **No**                                                       | Skip charts packages. Recap marks Charts skipped.                                                                                            |
+| Consumer names another chart stack (Recharts, Chart.js, …)   | Follow that ask — do **not** force `@viraui/charts`.                                                                                         |
+| Unanswered                                                   | **Blocked** — do not auto-install charts packages.                                                                                           |
 
 Charts does **not** replace theme/preflight. Compose authority after install → **viraui-design** [charts.md](../viraui-design/charts.md) → installed `@viraui/charts/specs/*` (index-first). Setup ≠ charts API encyclopedia.
 
 ## Defaults
 
-| Need | Default |
+| Need             | Default                                                                           |
 | ---------------- | --------------------------------------------------------------------------------- |
-| Agent skills | `npx skills add vira-soft/viraui-skills` |
-| Theme | Ask first — foundation preset **or** Studio/custom CSS (`theme-topics` fit) |
-| Charts | Ask first — yes → `@viraui/charts` + `@visx/visx`; no → skip |
-| Fonts | After theme choice — `@fontsource-variable/*` matching that theme |
-| Preflight | `@viraui/react/preflight.css` after theme + fonts |
-| Import mechanism | JS side-effect imports in root entry — never CSS `@import` |
-| Overlay shell | `Dialog` + `Tooltip` + `Toast` providers once at app root |
-| Content icons | Optional. `@viraui/icons` for Vira glyphs; any ReactNode (other libs, custom SVG) |
-| Components | `@viraui/react` root barrel only |
+| Agent skills     | `npx skills add vira-soft/viraui-skills`                                          |
+| Theme            | Ask first — foundation preset **or** Studio/custom CSS (`theme-topics` fit)       |
+| Charts           | Ask first — yes → `@viraui/charts` + `@visx/visx`; no → skip                      |
+| Fonts            | After theme choice — `@fontsource-variable/*` matching that theme                 |
+| Preflight        | `@viraui/react/preflight.css` after theme + fonts                                 |
+| Import mechanism | JS side-effect imports in root entry — never CSS `@import`                        |
+| Overlay shell    | `Dialog` + `Tooltip` + `Toast` providers once at app root                         |
+| Content icons    | Optional. `@viraui/icons` for Vira glyphs; any ReactNode (other libs, custom SVG) |
+| Components       | `@viraui/react` root barrel only                                                  |
 
 ## Checklist
 
@@ -66,19 +66,19 @@ Same pack for Cursor, Claude Code, Codex, Gemini, and other Agent Skills hosts �
 
 Do **not** use deprecated npm `@viraui/skills` / tarball install paths.
 
-**Default on skills install/refresh:** paste portable project note into consumer `AGENTS.md` (or host-equivalent) — [agents-project-note.md](agents-project-note.md). Carries mid-draft CSS rewrite gate when agent never names viraui-design. Primary enforcement stays in skill descriptions + hubs; do not rely on Cursor-only rules.
+**On skills install/refresh:** **ask** before pasting the portable project note into consumer `AGENTS.md` (or host-equivalent) — [agents-project-note.md](agents-project-note.md). Paste only after yes. Carries mid-draft CSS rewrite gate when agent never names viraui-design. Primary enforcement stays in skill descriptions + hubs; do not rely on Cursor-only rules.
 
 ## Packages (summary)
 
-| Package | Required? | Role |
+| Package               | Required? | Role                                                                |
 | --------------------- | --------- | ------------------------------------------------------------------- |
-| `@viraui/react` | Yes | Components, preflight, package specs |
-| `react` / `react-dom` | Yes | Peers |
-| `@base-ui/react` | Yes | Peer for wrapped primitives |
-| `@viraui/foundation` | No* | Preset brand CSS — only after **default** theme answer |
-| `@viraui/icons` | No | Optional Vira glyphs; slots accept any ReactNode |
-| `@viraui/charts` | No† | Optional token-styled visx primitives + `@viraui/charts/specs` |
-| `@visx/visx` | No† | Required peer when charts is installed (meta — not every `@visx/*`) |
+| `@viraui/react`       | Yes       | Components, preflight, package specs                                |
+| `react` / `react-dom` | Yes       | Peers                                                               |
+| `@base-ui/react`      | Yes       | Peer for wrapped primitives                                         |
+| `@viraui/foundation`  | No*       | Preset brand CSS — only after **default** theme answer              |
+| `@viraui/icons`       | No        | Optional Vira glyphs; slots accept any ReactNode                    |
+| `@viraui/charts`      | No†       | Optional token-styled visx primitives + `@viraui/charts/specs`      |
+| `@visx/visx`          | No†       | Required peer when charts is installed (meta — not every `@visx/*`) |
 
 \*Required for default presets; never auto-install. Studio/custom path skips it.
 †Only after **yes** to charts intent (or consumer already named charts). Default yes-path installs both.

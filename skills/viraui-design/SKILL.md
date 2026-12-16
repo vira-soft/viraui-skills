@@ -16,7 +16,7 @@ description: >-
 license: MIT
 metadata:
   author: Vira Software
-  version: '2026.12.02.4'
+  version: '2026.12.16'
 ---
 
 # viraui-design
@@ -29,11 +29,11 @@ Thin router for `@viraui/react` (+ charts → `@viraui/charts`). When UI/task fi
 
 1. Run `npx skills check --source vira-soft/viraui-skills` (fallback: `npx skills check`).
 2. Updates available → **STOP**. Ask whether to update `viraui-*` skills now. Do not start task work.
-3. Yes → `npx skills update -y --source vira-soft/viraui-skills`, then **re-read this hub** from the new install. Cite `skills update: updated`.
+3. Yes → `npx skills update --source vira-soft/viraui-skills` (never `-y` / auto-yes), then **re-read this hub** from the new install. Cite `skills update: updated`.
 4. No → cite `skills update: declined` and continue.
 5. Already current → cite `skills update: current`. Check failed / offline / CLI missing → cite `skills update: skipped — check failed` and continue (do not block the task).
 
-Never run `skills update` without an explicit yes.
+Never run `skills update` without an explicit yes. Never pass `-y`.
 
 ## Step 0 — size gate → coverage plan (when needed) + CSS rewrite
 

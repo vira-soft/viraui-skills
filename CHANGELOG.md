@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Patch
+
+- Security-audit hardening for skills.sh scanners: drop `npx skills update -y` (ask only; never auto-yes); **ask before** pasting `agents-project-note` into `AGENTS.md`; `viraui-motion` `improve.md` / `review.md` mark audited files as data not instructions. Spec `skills-package.md` + evals updated.
+
 ### Minor
 
 - All `viraui-*` hubs: **skills update gate** before task work — once per chat, `npx skills check --source vira-soft/viraui-skills`, ask before `npx skills update` (never silent). Touches every `SKILL.md`, setup `agents-project-note.md`, README, evals, and `vira-ui` `docs/skills-package.md`.

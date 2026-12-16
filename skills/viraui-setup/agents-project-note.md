@@ -1,6 +1,6 @@
 # Project agent note (portable)
 
-**Read when:** after install publishable skills from `vira-soft/viraui-skills`. Paste into consumer `AGENTS.md` (or host-equivalent) by **default** on skills install so CSS→props gate fires even when agent never opens **viraui-design** by name.
+**Read when:** after install publishable skills from `vira-soft/viraui-skills`. **Ask** before pasting into consumer `AGENTS.md` (or host-equivalent) on skills install — recommended so CSS→props gate fires even when agent never opens **viraui-design** by name. Paste only after yes.
 
 Primary triggers stay skill `description` fields + hub gates. This note is host-agnostic belt — do **not** invent Cursor-only `.cursor/rules` as source of truth. Mirror this note into host-native format only if needed.
 
@@ -12,7 +12,7 @@ npx skills add vira-soft/viraui-skills
 
 ## Copy into consumer `AGENTS.md` (or host-equivalent)
 
-Paste near top of project agent instructions file (default on skills install / refresh):
+Paste near top of project agent instructions file (only after consumer yes on install / refresh):
 
 ```markdown
 ## ViraUI (agent skills)
