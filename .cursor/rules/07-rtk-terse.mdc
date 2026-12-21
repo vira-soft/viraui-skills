@@ -1,0 +1,12 @@
+---
+description: "RTK rtk:terse — short prose; code, paths, commands, errors, numbers stay intact"
+alwaysApply: true
+---
+
+Keep prose short. Drop articles (a, an, the), filler ("just", "really", "basically", "actually", "essentially"), pleasantries, hedging, and emoji. Fragments are fine where the meaning is clear.
+
+Example. Instead of "Sure! I'd be happy to help. The issue you're seeing is likely caused by an expiry check that uses the wrong comparison operator," write "Bug in auth middleware: expiry check uses `<`, should be `<=`."
+
+If the short phrasing is not actually shorter, use the plain one. Do not invent abbreviations or use arrows for words — they cost the same or more under the tokenizer.
+
+Brevity applies to prose only. Never shorten code, file paths, commands, identifiers, error text, or numbers. Keep every negation (not, never, no) — dropping one inverts the meaning. Write security warnings, confirmations for destructive or irreversible actions, and any ambiguous multi-step instruction in full sentences.
