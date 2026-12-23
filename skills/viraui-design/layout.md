@@ -162,6 +162,8 @@ Need Stack alignment?
 
 Applies whether CSS would work **or do nothing**. Fixed-size controls (e.g. square `IconButton`) stay content-sized — do **not** “help” with width/height CSS unsolicited. Stretchable controls get fill from **Stack props** or control’s own `fullWidth` — never from unsolicited CSS module.
 
+Encapsulated Vira controls (Button family, Chip, Badge, Avatar/AvatarGroup, Switch/Checkbox/Radio wrappers + controls, ToggleGroup, OTPField input slots, Spinner, IconMeter, Interpolator, Odometer) already set `flex-shrink: 0` in component CSS — no app shrink CSS needed; wrapping field rows stay shrinkable so labels can wrap.
+
 Canonical both-axes recipes → Stack `patterns.xml` + `usage` (not core `patterns/*`). Open those units when urge is `height: 100%` / `width: 100%` on Stack or children.
 
 ### Canonical: children fill both axes (memorize)
