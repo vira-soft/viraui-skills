@@ -30,7 +30,7 @@ Theme scale (CSS vars on loaded theme; same strings in preset JSON):
 | Press / small popup | `--duration-instant` |
 | Dialog sheet travel | `--duration-normal` enter; shorter exit |
 | Toast evocative | `--duration-slow` |
-| Odometer digit roll | `duration` prop → shared wall-clock (`fast`→`--duration-fast`, `normal`→`--duration-slow`, `slow`→`--duration-slowest`); higher places look slower by digit cadence (not × rank); small continuous steps carry, large jumps still roll every visible place; `bounce` (default on) = rubber-band overscroll on rolled places via `animation-composition: add` (continue past target in scroll dir during roll → decelerate align; not post-land bounce; retarget before land restarts overscroll on the latest roll; `false` → linear roll only) |
+| Odometer digit roll | `duration` `fast`/`normal`/`slow` → `--duration-fast`/`slow`/`slowest`; `bounce` default on; optional `transition` override; `roll` continuous magnitude vs digit; `animateOnView` arms wheels at 0 until first intersection; reduced motion snaps |
 | Shimmer loop | `--duration-slowest` only |
 
 ```css

@@ -102,6 +102,40 @@ Sheet Surface: `hPadding` / `vPadding` / `radius` (defaults `m` / `m` / `l`) —
 
 Don't wrap `Menu` in `Popover` — Menu owns portal, positioning, keyboard. Confirm parts in `components/menu` units.
 
+## SplitButton
+
+Default action beside a related overlay. Chrome (`size` / `variant` / `radius` / pair `disabled` / `fullWidth`) lives on `SplitButton`. The opener is `SplitButton.Trigger` for both overlays. Do not wrap `SplitButton.Trigger` in `Menu.Trigger` or `Popover.Trigger`. Command lists use Menu; free-layout content uses Popover.
+
+```tsx
+<SplitButton>
+  <SplitButton.Action>Save</SplitButton.Action>
+  <Menu>
+    <SplitButton.Trigger aria-label="More save options" />
+    <Menu.Popup align="end" side="bottom">
+      <Menu.Item>Save as draft</Menu.Item>
+      <Menu.Item>Save as template</Menu.Item>
+    </Menu.Popup>
+  </Menu>
+</SplitButton>
+```
+
+```tsx
+<SplitButton>
+  <SplitButton.Action>Share</SplitButton.Action>
+  <Popover>
+    <SplitButton.Trigger aria-label="More share options" />
+    <Popover.Sheet align="end" description="Send this document" side="bottom" title="Share">
+      <Stack rowGap="m">
+        <Text render={<p />}>Copy a link or invite a teammate.</Text>
+        <Popover.Close render={<Button variant="flat">Done</Button>} />
+      </Stack>
+    </Popover.Sheet>
+  </Popover>
+</SplitButton>
+```
+
+One action only → `Button`. Overflow with no default action → `Menu` + `Menu.Trigger` + `IconButton`. Standalone Popover with no default action → `Popover`. Do not fake the pair with two unrelated buttons. Do not put both overlays in one pair. Confirm parts in `components/split-button` units.
+
 ## Toast
 
 Root `Toast.Provider` + viewport mapping = bootstrap — **viraui-setup**. Manager / Banner shapes:

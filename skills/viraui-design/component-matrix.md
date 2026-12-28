@@ -14,6 +14,7 @@ Ids below are package folder/index ids (co-located exports share parent folder â
 | Navigate looking like `Button` | `ButtonLink`                                             | `button`             |
 | Icon-only action               | `IconButton`                                             | `icon-button`        |
 | Icon-only navigation           | `IconButtonLink`                                         | `icon-button`        |
+| Default action + related Menu or Popover | `SplitButton` (`Action` + `Menu` or `Popover` + `Trigger`) | `split-button` |
 | Two-state icon toggle          | `ToggleButton`                                           | `toggle-button`      |
 | Two-state labeled toggle       | `ToggleTextButton`                                       | `toggle-text-button` |
 | Mutually exclusive toggles     | `ToggleGroup` + `ToggleButton` and/or `ToggleTextButton` | `toggle-group`       |
@@ -24,7 +25,7 @@ Ids below are package folder/index ids (co-located exports share parent folder â
 | Determinate metric (storage, score) | `Meter` | `meter` |
 | Discrete icon-row score/level | `IconMeter` | `icon-meter` |
 | Composable round dial/polar gauge | `Gauge` (+ parts); interactive via `GaugeControl` (linear bars â†’ `Slider`) | `gauge` |
-| Inline rolling locale number | `Odometer` (nest in `Text`/`Title`; `duration` fast/normal/slow; `roll` continuous\|digit; `bounce` default on; `fade` default on; `announce` opt-in) | `odometer` |
+| Inline rolling locale number | `Odometer` (nest in `Text`/`Title`; `fractionDigits` default `'auto'`; `duration` token steps; `roll` continuous/digit; `prefix`/`suffix`/`label`; `animateOnView`; optional spring `transition`) | `odometer` |
 | Loading placeholder | `Skeleton` (block or `Skeleton.Overlay`) | `skeleton` |
 | Inline loading indicator | `Spinner` (29 catalog variants + legacy `bars`/`dot-grid`/`dots`; props â†’ `@viraui/react/specs`) | `spinner` |
 | Micro two-face size-match morph | `Interpolator` (Button â†’ check/thin progress; compact faces; origins case-by-case; not icon `interpolateIcons`) | `interpolator` |
