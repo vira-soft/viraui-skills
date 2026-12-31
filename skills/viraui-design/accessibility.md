@@ -38,7 +38,7 @@ Don't fake widgets (`role="button"` on `Stack`/`div` — use `Button` / `IconBut
 | Inline prose link           | `Text` + `a` (`href` required)                               |
 | Stress / importance in copy | `em` / `strong` when meaning needs it — not weight/CSS alone |
 
-Rule: meaning → correct element → `render` that host. Confirm defaults/don’ts in `title` / `text` `a11y` + `usage` units. Don't use `Text` as heading; don't treat `Title` `size` as HTML level.
+Rule: meaning → correct element → `render` that host. Confirm defaults/don’ts in the `title` / `text` DSDS documents + `api.yaml`. Don't use `Text` as heading; don't treat `Title` `size` as HTML level.
 
 ```tsx
 // Don't: visual size as fake outline; span for a datetime
@@ -102,4 +102,4 @@ Confirm labels, Field ownership, Dialog/Popover titles, decorative `aria-hidden`
 - Skipped heading levels (`h2` → `h4`) or `size` used as if it set tag.
 - Treating compose-time a11y as substitute for **viraui-a11y** when user asks APG audit.
 
-Prop / part discovery → [discovery.md](discovery.md). Compound assembly → specs `patterns` / `usage` units.
+Prop / part discovery → [discovery.md](discovery.md). Compound assembly → DSDS documents (`patterns` / guidelines) + `api.yaml`.

@@ -25,7 +25,7 @@ Hub already listed? Still open this file before inventing SVG structure.
 pnpm add @viraui/charts @visx/visx
 ```
 
-(`react`/`react-dom` already required by ViraUI.) Single visx peer = **`@visx/visx`** (meta). Do **not** install every `@visx/<pkg>` as separate peers.
+(`react`/`react-dom` already required by ViraUI.) Single visx peer = **`@visx/visx`** (single package). Do **not** install every `@visx/<pkg>` as separate peers.
 
 3. Theme + `@viraui/react/preflight.css` must already exist (**viraui-setup**). Charts does **not** ship theme CSS or `--vui-charts-*`.
 4. **Then** open installed specs (next section). Do not compose from memory or monorepo source.

@@ -17,7 +17,7 @@
     {
       "id": 2,
       "prompt": "Full accessibility audit of Dialog + Menu checkout flow. Give APG-shaped report.",
-      "expected_output": "Follow audit.md report shape; map widgets via vira-map; verify widget facts in @viraui/react/specs a11y units; fetch only in-scope pattern URLs; separate page landmarks from widget chrome.",
+      "expected_output": "Follow audit.md report shape; map widgets via vira-map; verify widget facts in the DSDS accessibility guidance + api.yaml; fetch only in-scope pattern URLs; separate page landmarks from widget chrome.",
       "assertions": [
         "Uses structured audit steps from audit.md (not generic a11y tips only)",
         "Maps Dialog and Menu via vira-map or roles/properties tables",

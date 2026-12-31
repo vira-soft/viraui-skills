@@ -78,7 +78,7 @@ Do **not** use deprecated npm `@viraui/skills` / tarball install paths.
 | `@viraui/foundation`  | No*       | Preset brand CSS — only after **default** theme answer              |
 | `@viraui/icons`       | No        | Optional Vira glyphs; slots accept any ReactNode                    |
 | `@viraui/charts`      | No†       | Optional token-styled visx primitives + `@viraui/charts/specs`      |
-| `@visx/visx`          | No†       | Required peer when charts is installed (meta — not every `@visx/*`) |
+| `@visx/visx`          | No†       | Required peer when charts is installed (single package — not every `@visx/*`) |
 
 \*Required for default presets; never auto-install. Studio/custom path skips it.
 †Only after **yes** to charts intent (or consumer already named charts). Default yes-path installs both.

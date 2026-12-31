@@ -39,19 +39,19 @@ size: structural
 
 Then for each plan row that might touch a Vira root:
 
-1. Apply **dont** from the opened units as hard stops.
+1. Apply **dont** from the opened DSDS documents + `api.yaml` as hard stops.
 2. If public React prop or Stack/layout pattern covers need → **use it** in JSX. Stop. No className.
 3. Else if public `--vui-*` suffix covers it → set hook via `className`.
 4. Else: is this **app chrome** system does not own, **or** did consumer **expressly ask** for override? → mark `CSS? yes`; minimal CSS for that ask only. Otherwise stop — do not invent.
 
 Classic trap: “smaller caption under hero + logos before names” → `structural` + plan → `Text` `size`/`tone` + `Stack` row + icon/`img` ReactNode. **Not** a `.madeFor` / `.caption` CSS module for font-size, gap, or flex.
 
-| Temptation (CSS / utility)                                                           | Check props first (examples — confirm in units)                                                                                                                                                                                                                                                                                                               |
+| Temptation (CSS / utility)                                                           | Check props first (examples — confirm in DSDS document + `api.yaml`)                                                                                                                                                                                                                                                                                                               |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `letter-spacing`                                                                     | `Text` / `Title` `tracking`                                                                                                                                                                                                                                                                                                                                   |
 | `text-transform`                                                                     | `Text` / `Title` `transform`                                                                                                                                                                                                                                                                                                                                  |
 | `color` on body / heading copy                                                       | `Text` / `Title` `tone` (then literal `color` escape hatch)                                                                                                                                                                                                                                                                                                   |
-| Meter / Chip highlight track or pill fill                                            | `variant` (`primary` or highlight token — confirm in units) before raw `--highlight-*` / `--vui-meter-*`                                                                                                                                                                                                                                                      |
+| Meter / Chip highlight track or pill fill                                            | `variant` (`primary` or highlight token — confirm in DSDS document + `api.yaml`) before raw `--highlight-*` / `--vui-meter-*`                                                                                                                                                                                                                                                      |
 | `gap` / `padding` on layout                                                          | Stack / Surface / Grid / Masonry / Bleed props                                                                                                                                                                                                                                                                                                                |
 | `paddingBlock*` / `paddingInline*` / one-side padding `style`                        | **Forbidden** when root owns `hPadding`/`vPadding`. One side → tuple `[start, end]` with `0` (`vPadding={[0, 'l']}`) — [layout.md](layout.md). Space tokens, not raw `1rem`.                                                                                                                                                                                  |
 | `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill class | **Forbidden** on Vira roots. Component `fullWidth` if any; else Stack `fullWidth` / `fullHeight` / `expandChildren` + stretch align (Stack DSDS document) — [layout.md](layout.md). Fixed-size controls (IconButton) stay content-sized — do not “help” with CSS.                                                                                            |
@@ -61,7 +61,7 @@ Classic trap: “smaller caption under hero + logos before names” → `structu
 | `list-style` / `::marker` / ul-ol padding                                            | Preflight owns lists — [preflight-baseline.md](preflight-baseline.md) / `foundation/modules.dsds.yaml` typography                                                                                                                                                                                                                                              |
 | Table `table-layout` / row hairlines                                                 | `data-layout-fixed` / `data-table-separators` — [custom-attributes.md](custom-attributes.md)                                                                                                                                                                                                                                                                  |
 
-Reinventing documented prop as CSS on same root = violation. `--vui-*` is for hooks prop API does not expose as React props, or for theming beyond prop — not shortcut around unread units.
+Reinventing documented prop as CSS on same root = violation. `--vui-*` is for hooks prop API does not expose as React props, or for theming beyond prop — not shortcut around unread DSDS documents + `api.yaml`.
 
 Never use `style` for Vira-coverable box-model keys on Vira components (`blockSize` / `inlineSize` / `display` / `padding` / `paddingBlock*` / `paddingInline*` / `margin` / `gap`) or themeable values (`color` / `radius` / shadows / elevation / z-index). Prefer props, then `className` (CSS module or Tailwind). One-sided inset → `vPadding`/`hPadding` `[start, end]` tuples — not `paddingBlockEnd: '1rem'`.
 
@@ -69,7 +69,7 @@ Body / heading color: prefer `Text` / `Title` `tone` (`default` | `primary` | `m
 
 Fluid type: Text and Title lock size by default (`fluid` false); pass `fluid` for viewport clamp on page/display copy. Theme `--effect-fluid-typography: initial` locks all instances even when `fluid` is true.
 
-Layout roots first → [layout.md](layout.md). Then layout/visual props from units. Motion **tokens** → **viraui-motion**. Motion **implementation** → prefer modern CSS below before JS/React.
+Layout roots first → [layout.md](layout.md). Then layout/visual props from DSDS documents + `api.yaml`. Motion **tokens** → **viraui-motion**. Motion **implementation** → prefer modern CSS below before JS/React.
 
 ## Paint: defaults first
 
@@ -134,7 +134,7 @@ Whether to animate, functional vs evocative, tokens, reduced-motion → **viraui
 }
 ```
 
-Still Vira for Dialog / Popover / Menu / Tooltip / Toast — do not replace those with raw `popover` + anchor CSS. Anchor / starting-style patterns are for **custom** consumer chrome when Vira has no part. Responsive layout → CSS `@media` / `@container` first (same em map as `useBreakpoints`); structure/prop branches + RTL → [responsive.md](responsive.md) (specs `breakpoints` / `direction-provider` units).
+Still Vira for Dialog / Popover / Menu / Tooltip / Toast — do not replace those with raw `popover` + anchor CSS. Anchor / starting-style patterns are for **custom** consumer chrome when Vira has no part. Responsive layout → CSS `@media` / `@container` first (same em map as `useBreakpoints`); structure/prop branches + RTL → [responsive.md](responsive.md) (`breakpoints` / `direction-provider` DSDS documents + `api.yaml`).
 
 ## CSS hooks
 
@@ -197,7 +197,7 @@ Do not set `z-index` above `4` unless extremely necessary. In-tree exception: th
 3. Else documented `--vui-*` (correct `shared_contract`).
 4. Else `className` / minimal CSS with theme tokens.
 5. **CSS rewrite pass** (hub Step 0): inventory every new declaration → prop/part/`--vui-*`/justify/delete. Mid-draft — do not polish or claim done with replaceable CSS left. Ship-time detail → [verify.md](verify.md).
-6. Re-check: no prop reinvented as CSS; no `--__*`, no invented `data-*`, no `z-index` > 4, no hand-rolled shadow; **no** `:global` pierce into Stack/`data-stack-*` / other Vira internals; **no** `!important` on `--vui-*` or theme spacing unless extreme last resort (named in ship report after units prove no prop path).
+6. Re-check: no prop reinvented as CSS; no `--__*`, no invented `data-*`, no `z-index` > 4, no hand-rolled shadow; **no** `:global` pierce into Stack/`data-stack-*` / other Vira internals; **no** `!important` on `--vui-*` or theme spacing unless extreme last resort (named in ship report after DSDS documents + `api.yaml` prove no prop path).
 7. Motion/reveal/stagger: CSS timeline / sibling / starting-style / interpolate-size / anchor first; JS only if blocked.
 
 ## Gotchas

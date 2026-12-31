@@ -49,7 +49,7 @@ Close with:
 | `fix all` / `fix 1, 3` | Apply named fixes from last report |
 | Earlier ask included `+ fix` | After report, apply every fix **not** listed under Decisions |
 
-Apply via **viraui-design** (specs units, Stack/Text props, CSS rewrite). Then:
+Apply via **viraui-design** (DSDS document + `api.yaml`, Stack/Text props, CSS rewrite). Then:
 
 1. Flip harness through **every** state including Demo
 2. Confirm each fixed break gone + Demo did not regress

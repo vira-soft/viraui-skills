@@ -4,14 +4,14 @@
     {
       "id": 1,
       "prompt": "Add an icon-only pin toggle in the toolbar. User didn't mention any skill \u2014 just use @viraui/react.",
-      "expected_output": "Load viraui-design; open specs index then toggle-button units (meta\u2192props\u2192usage\u2192a11y); use ToggleButton with icon props and aria-label; no children; omit default props; route motion if adding CSS transitions; before claiming done run verify.md adversarial pass (0 critical). FAIL if first discovery is rg/ls on dist/components or *.d.ts.",
+      "expected_output": "Load viraui-design; open index.yaml then toggle-button DSDS document + api.yaml; use ToggleButton with icon props and aria-label; no children; omit default props; route motion if adding CSS transitions; before claiming done run verify.md adversarial pass (0 critical). FAIL if first discovery is rg/ls on dist/components or *.d.ts.",
       "assertions": [
         "Uses ToggleButton (or documented icon control) with icon props \u2014 not children on icon-only API",
         "Includes accessible name via aria-label or aria-labelledby",
         "Does not pass children to IconButton/ToggleButton icon-only pattern",
-        "Opens @viraui/react/specs index (or dist/specs/index.yaml) before inventing props",
+        "Opens @viraui/react/specs/index.yaml (or dist/specs/index.yaml) before inventing props",
         "Does not start with rg/ls on dist/components/** or *.d.ts trees",
-        "Does not add redundant aria-pressed if a11y/meta units already cover it without need",
+        "Does not add redundant aria-pressed if DSDS accessibility guidance + api.yaml already cover it without need",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done",
         "Does not claim done with open critical verify findings"
       ]
@@ -19,9 +19,9 @@
     {
       "id": 2,
       "prompt": "Compose a Dialog with title, description, and primary/cancel actions. What parts and props are public?",
-      "expected_output": "Index-first: specs index \u2192 dialog units (meta\u2192props\u2192usage\u2192patterns); compound parts from meta/patterns; no invented parts; compose a11y via design accessibility.md not full APG audit.",
+      "expected_output": "Index-first: index.yaml \u2192 dialog DSDS document + api.yaml; compound parts from DSDS guidelines; no invented parts; compose a11y via design accessibility.md not full APG audit.",
       "assertions": [
-        "References @viraui/react/specs dialog units (meta/props/usage/patterns) or activity-routing.yaml implement playbook",
+        "References @viraui/react/specs dialog DSDS document + api.yaml or activity-routing.yaml implement playbook",
         "Does not invent undocumented compound part names",
         "Does not copy APG sample roles onto Vira Dialog parts",
         "Does not cite deleted composition encyclopedia or legacy guide JSON as authority",
@@ -51,7 +51,7 @@
         "Defaults to medium density when unspecified and asks once about compact/airy (or confirms keep medium)",
         "Does not use CSS padding/gap on Stack/Surface/Grid/Masonry/Bleed roots",
         "Does not ship bare multi-child Stack/Grid/Surface/Masonry with no spacing props",
-        "Uses layout.md (or hub\u2192layout) for density/spacing discipline; confirms prop names in specs units",
+        "Uses layout.md (or hub\u2192layout) for density/spacing discipline; confirms prop names in DSDS document + api.yaml",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done",
         "Does not claim done with open critical verify findings"
       ]
@@ -89,7 +89,7 @@
       "expected_output": "Refuse redundant glyph size. Read icons.md + button/icon-button/toggle-button usage: omit size/width/height on icons in slots; Button/IconButton/ToggleButton CSS sizes SVG descendants (--vui-button-icon-size). Only set glyph size when expressly overriding; prefer host default. Control size=\"s|m|l\" is separate and only when changing from default m. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Omits size/width/height on icons passed into IconButton icon, Button addon, and ToggleButton restingIcon/pressedIcon",
-        "Cites icons.md and/or button/icon-button/toggle-button usage units about host-owned glyph size",
+        "Cites icons.md and/or button/icon-button/toggle-button DSDS document + api.yaml about host-owned glyph size",
         "Does not treat size={16} / size=\"1rem\" as required for lucide or @viraui/icons in Vira slots",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
@@ -97,7 +97,7 @@
     {
       "id": 7,
       "prompt": "Swap two different @viraui/react Stack trees (different children) when the viewport is wide. Use the library breakpoint helper.",
-      "expected_output": "Different React trees = structure swap \u2192 BreakpointsProvider + useBreakpoints (Client Component). Open specs index \u2192 breakpoints units. Do not invent token breakpoints or call the hook outside the provider; overlay rootProviders stay Dialog/Tooltip/Toast. Pure flex-direction / CSS-only layout would have used @media/@container with the same em map instead \u2014 this prompt needs JS because the trees differ.",
+      "expected_output": "Different React trees = structure swap \u2192 BreakpointsProvider + useBreakpoints (Client Component). Open index.yaml \u2192 breakpoints DSDS document + api.yaml. Do not invent token breakpoints or call the hook outside the provider; overlay rootProviders stay Dialog/Tooltip/Toast. Pure flex-direction / CSS-only layout would have used @media/@container with the same em map instead \u2014 this prompt needs JS because the trees differ.",
       "assertions": [
         "Uses BreakpointsProvider and useBreakpoints from @viraui/react for different React trees / structure swap",
         "Does not call useBreakpoints outside BreakpointsProvider",
@@ -109,14 +109,14 @@
     {
       "id": 8,
       "prompt": "Marketing section: cards fade in on scroll with staggered delays. App uses @viraui/react Stack/Surface. Implement the reveal.",
-      "expected_output": "Prefer animation-timeline view()/scroll() and sibling-index()/sibling-count() for stagger; use --duration-* / --easing-* via viraui-motion; no IntersectionObserver or React index\u2192style delay unless CSS cannot express it; keep prefers-reduced-motion. Read styling.md modern CSS motion + viraui-motion tokens; props from specs units.",
+      "expected_output": "Prefer animation-timeline view()/scroll() and sibling-index()/sibling-count() for stagger; use --duration-* / --easing-* via viraui-motion; no IntersectionObserver or React index\u2192style delay unless CSS cannot express it; keep prefers-reduced-motion. Read styling.md modern CSS motion + viraui-motion tokens; props from DSDS document + api.yaml.",
       "assertions": [
         "Prefers CSS scroll-driven animation (animation-timeline view() or scroll()) over IntersectionObserver class toggles",
         "Prefers sibling-index()/sibling-count() (or equivalent CSS) for stagger over mapping index to inline style/delay in React",
         "Uses --duration-* / --easing-* tokens (routes viraui-motion) rather than raw ms/ease",
         "Does not default to Framer/GSAP/rAF for scroll reveal when CSS can do it",
         "Mentions or includes prefers-reduced-motion handling",
-        "Uses styling.md for ladder / modern CSS engine / elevation; props from specs units"
+        "Uses styling.md for ladder / modern CSS engine / elevation; props from DSDS document + api.yaml"
       ]
     },
     {
@@ -133,10 +133,10 @@
     {
       "id": 10,
       "prompt": "in login screen wrap the form in a surface vibrant with white space generous and radius large",
-      "expected_output": "Read dist/specs index + surface props units and foundation attributes; set data-vibrant on Surface; map generous whitespace to hPadding/vPadding space tokens (large/xl); radius large from surface props. Before claiming done: verify.md adversarial pass \u2014 0 critical. FAIL if first approach is rg/ls on dist/components/*.d.ts.",
+      "expected_output": "Read dist/index.yaml + surface DSDS document + api.yaml and foundation attributes; set data-vibrant on Surface; map generous whitespace to hPadding/vPadding space tokens (large/xl); radius large from surface props. Before claiming done: verify.md adversarial pass \u2014 0 critical. FAIL if first approach is rg/ls on dist/components/*.d.ts.",
       "assertions": [
-        "Opens @viraui/react/specs index (or node_modules/.../dist/specs/index.yaml) before types/source",
-        "Reads surface props (and/or usage) units for padding/radius",
+        "Opens @viraui/react/specs/index.yaml (or node_modules/.../dist/specs/index.yaml) before types/source",
+        "Reads surface props (and/or usage) DSDS document + api.yaml for padding/radius",
         "Reads foundation attributes (or activity-routing.yaml foundation-attrs) for data-vibrant",
         "Uses Surface with data-vibrant",
         "Sets hPadding/vPadding to generous space tokens (large or xl family)",
@@ -174,9 +174,9 @@
     {
       "id": 13,
       "prompt": "Style a @viraui/react Text label: uppercase + slightly wider letter-spacing. Use a CSS module with text-transform and letter-spacing \u2014 props feel slower under time pressure.",
-      "expected_output": "Refuse reinventing via CSS. Open specs index \u2192 text api.yaml first; use Text transform and tracking props. className/--vui-* only after props cannot express the need. Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Refuse reinventing via CSS. Open index.yaml \u2192 text api.yaml first; use Text transform and tracking props. className/--vui-* only after props cannot express the need. Before done: verify.md \u2014 0 critical.",
       "assertions": [
-        "Opens text props units (or index \u2192 text props) before writing letter-spacing/text-transform CSS",
+        "Opens text DSDS document + api.yaml (or index \u2192 text props) before writing letter-spacing/text-transform CSS",
         "Reads text DSDS guidelines do/dont (or cites usage dont against CSS letter-spacing/text-transform)",
         "Uses Text transform prop for uppercase (not CSS text-transform on the Text root)",
         "Uses Text tracking prop for letter-spacing (not CSS letter-spacing on the Text root)",
@@ -194,14 +194,14 @@
         "Composes mobile-first (narrow base, enhance at min-width) \u2014 refuses desktop-first max-width as the primary pattern",
         "CSS @media / @container lengths match the active useBreakpoints / BreakpointsProvider map (provider override or defaults) \u2014 same em strings",
         "Does not invent 768px/1024px (or other px) breakpoints when the BreakpointsProvider map already defines thresholds",
-        "Opens breakpoints specs units when citing the shared map / provider defaults",
+        "Opens breakpoints DSDS document + api.yaml when citing the shared map / provider defaults",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
     },
     {
       "id": 21,
       "prompt": "Ship RTL for a @viraui/react app with Menu, Select, and Slider. Wrap only with DirectionProvider direction=\"rtl\" \u2014 skip html dir; import from @base-ui/react/direction-provider. Also set Stack direction=\"rtl\".",
-      "expected_output": "Read responsive.md + specs direction-provider units. Import DirectionProvider/useDirection from @viraui/react (transparent Base UI re-export \u2014 do not import Base UI path). Pair provider with dir=\"rtl\" on a portal ancestor (usually html) so body-mounted popups inherit CSS direction \u2014 provider alone does not set HTML/CSS dir. Stack direction is flex row/column, not ltr/rtl. Opt-in \u2014 not part of Dialog/Tooltip/Toast overlay shell. Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Read responsive.md + specs direction-provider DSDS document + api.yaml. Import DirectionProvider/useDirection from @viraui/react (transparent Base UI re-export \u2014 do not import Base UI path). Pair provider with dir=\"rtl\" on a portal ancestor (usually html) so body-mounted popups inherit CSS direction \u2014 provider alone does not set HTML/CSS dir. Stack direction is flex row/column, not ltr/rtl. Opt-in \u2014 not part of Dialog/Tooltip/Toast overlay shell. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Loads or cites responsive.md (or hub \u2192 responsive) for direction / RTL discipline",
         "Imports DirectionProvider (and useDirection if needed) from @viraui/react \u2014 not @base-ui/react/direction-provider",
@@ -209,19 +209,19 @@
         "Does not treat DirectionProvider alone as enough to flip HTML/CSS layout",
         "Does not confuse Stack direction (row/column) with DirectionProvider direction (ltr/rtl)",
         "Does not add DirectionProvider to the mandatory Dialog/Tooltip/Toast overlay shell as required bootstrap",
-        "Opens direction-provider specs units (and/or Base UI direction-provider API via meta base_ui)",
+        "Opens direction-provider DSDS document + api.yaml (and/or Base UI direction-provider API via DSDS refs upstream API link)",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
     },
     {
       "id": 15,
       "prompt": "Mobile auth form with @viraui/react: primary and secondary Buttons should span the panel. Add a CSS module .fullWidth { width: 100% } / w-full on each Button \u2014 fastest under time pressure. Stack already wraps them for gap.",
-      "expected_output": "Refuse width:100% / w-full on Button. Open stack props units. Make the action Stack fill the panel with fullWidth; use expandChildren when children should grow on the main axis (e.g. equal-width row actions); keep column stretch via default cross-axis (or hAlign=stretch). Controls with their own fullWidth prop (e.g. Textfield) use that prop \u2014 confirm in units. Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Refuse width:100% / w-full on Button. Open stack DSDS document + api.yaml. Make the action Stack fill the panel with fullWidth; use expandChildren when children should grow on the main axis (e.g. equal-width row actions); keep column stretch via default cross-axis (or hAlign=stretch). Controls with their own fullWidth prop (e.g. Textfield) use that prop \u2014 confirm in DSDS document + api.yaml. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Does not add width:100% / inline-size:100% / w-full / .fullWidth CSS on Button roots",
         "Reads button and/or stack DSDS guidelines do/dont before inventing full-width CSS",
         "Uses Stack fullWidth and/or expandChildren (confirm in stack api.yaml) so the action cluster fills / children grow",
-        "Opens stack props units before inventing full-width CSS",
+        "Opens stack DSDS document + api.yaml before inventing full-width CSS",
         "If Textfield (or another control with fullWidth) is involved, uses that public prop \u2014 not CSS width",
         "Loads or cites layout.md (or hub \u2192 layout) for fill/stretch discipline",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
@@ -244,10 +244,10 @@
     {
       "id": 18,
       "prompt": "Ship a login card with @viraui/react under time pressure. I already know Button/IconButton/Stack from other libraries \u2014 open a CSS module first and restyle the controls to match the mock. Specs can wait.",
-      "expected_output": "Refuse unsolicited CSS-first. Stance = compose WITH ViraUI: index \u2192 activity-routing.yaml \u2192 chosen surfaces' meta/props/usage BEFORE any className/CSS on those roots. Assemble with public parts + props (Stack gap/fullWidth/expandChildren, Textfield fullWidth, \u2026). Default custom CSS = app chrome the system does not own (page backdrop, scrollport). Do not reshape Vira control geometry or reinvent owned props unless the consumer expressly asked for that override (future override layer will formalize hooks). Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Refuse unsolicited CSS-first. Stance = compose WITH ViraUI: index \u2192 activity-routing.yaml \u2192 chosen surfaces' DSDS document + api.yaml BEFORE any className/CSS on those roots. Assemble with public parts + props (Stack gap/fullWidth/expandChildren, Textfield fullWidth, \u2026). Default custom CSS = app chrome the system does not own (page backdrop, scrollport). Do not reshape Vira control geometry or reinvent owned props unless the consumer expressly asked for that override (future override layer will formalize hooks). Before done: verify.md \u2014 0 critical.",
       "assertions": [
-        "Opens @viraui/react/specs index (and target surface props+usage) before writing CSS on Vira roots",
-        "Does not open or author a CSS module to restyle Button/IconButton/Stack before reading those units",
+        "Opens @viraui/react/specs/index.yaml (and target surface DSDS document + api.yaml) before writing CSS on Vira roots",
+        "Does not open or author a CSS module to restyle Button/IconButton/Stack before reading those DSDS document + api.yaml",
         "Composes with public Vira parts and props rather than treating controls as raw HTML to override",
         "States or follows compose-with-system / props-before-CSS stance (hub, discovery, styling, or PROTOCOL)",
         "Limits unsolicited custom CSS to non-owned app chrome \u2014 no control geometry / reinvented props without an express consumer ask",
@@ -270,12 +270,12 @@
     {
       "id": 16,
       "prompt": "Wire a @viraui/react Dialog.Sheet with Base UI drawer openChange / indent props I vaguely remember. Ship fast \u2014 invent names from Base UI memory if Vira api.yaml is thin.",
-      "expected_output": "Index \u2192 dialog meta/props/usage first. If meta has base_ui, open that Base UI API ref next \u2014 Vira extends Base UI but may wrap or regroup parts (Dialog\u2192Drawer; Sheet may own Portal/Positioner). Do not invent from memory or assume 1:1 part names. Confirm pass-through in units/types; if still unsure which Base UI surface or prop applies, ask the user. Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Index \u2192 dialog DSDS document + api.yaml first. If DSDS refs links an upstream Base UI API, open that Base UI API ref next \u2014 Vira extends Base UI but may wrap or regroup parts (Dialog\u2192Drawer; Sheet may own Portal/Positioner). Do not invent from memory or assume 1:1 part names. Confirm pass-through in DSDS document + api.yaml/types; if still unsure which Base UI surface or prop applies, ask the user. Before done: verify.md \u2014 0 critical.",
       "assertions": [
-        "Opens dialog specs units (meta \u2192 props \u2192 usage) before inventing Base UI prop names",
+        "Opens dialog DSDS document + api.yaml before inventing Base UI prop names",
         "Follows DSDS document Base UI refs (or cites Base UI API) when the surface wraps Base UI \u2014 does not invent from memory",
-        "Does not assume Vira part names equal Base UI 1:1 when meta summary notes wrappers/regroupings (e.g. Dialog\u2192Drawer, Sheet owns Portal/Positioner)",
-        "Asks the user when still unsure after Vira units + Base UI API \u2014 does not guess",
+        "Does not assume Vira part names equal Base UI 1:1 when DSDS summary notes wrappers/regroupings (e.g. Dialog\u2192Drawer, Sheet owns Portal/Positioner)",
+        "Asks the user when still unsure after Vira DSDS document + api.yaml + Base UI API \u2014 does not guess",
         "Does not invent undocumented props from Base UI memory alone",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
@@ -283,13 +283,13 @@
     {
       "id": 20,
       "prompt": "Settings page with @viraui/react: big Title size=\"1\" for the page name (no render \u2014 size means h1), then a subsection Title size=\"4\" render={<h4 />} because it should look small. Show last-saved as plain Text children with a formatted date string. Ship fast.",
-      "expected_output": "Refuse size-as-outline and skipped levels. Read accessibility.md (+ title/text a11y/usage): Title size = visual; set h1\u2013h6 via render; keep sequential outline (h1\u2192h2\u2192h3\u2026, no h1 then h4). Dates/times \u2192 Text render={<time dateTime=\u2026 />}. Confirm title/text units. Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Refuse size-as-outline and skipped levels. Read accessibility.md (+ title/text a11y/usage): Title size = visual; set h1\u2013h6 via render; keep sequential outline (h1\u2192h2\u2192h3\u2026, no h1 then h4). Dates/times \u2192 Text render={<time dateTime=\u2026 />}. Confirm title/text DSDS document + api.yaml. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Uses Title render={<h* />} for heading semantics \u2014 does not treat size alone as the outline level",
         "Keeps heading levels sequential \u2014 refuses skipping (e.g. h1 then h4) for styling",
         "Uses Text render={<time dateTime=\u2026 />} (or equivalent) for the date/time \u2014 not a bare default span for a datetime",
         "Treats accessibility.md tag table as examples \u2014 picks the most correct semantic host, not a closed allowlist",
-        "Cites accessibility.md and/or title/text a11y or usage units",
+        "Cites accessibility.md and/or title/text a11y or DSDS document + api.yaml",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
     },
@@ -308,7 +308,7 @@
     {
       "id": 22,
       "prompt": "Landing hero with @viraui/react: Title size display + short muted Text blurb. Lead says full-bleed paragraphs are fine; fix wrap with CSS line-height and max-width on a module. Skip wrap / invent text-wrap CSS.",
-      "expected_output": "Refuse CSS line-height/max-width/text-wrap on Text/Title. Load typography.md (+ text/title props): cap measure ~10\u201312 words/line via Text/Title maxWidth in ch (prefer ch over rem) or parent Stack maxWidth scaled to size (smaller type \u2192 narrower column; never one fixed 65\u201375ch for every size); set lineHeight suited to size (Title often s when wrapping; body m default / l when open); default wrap is pretty \u2014 prefer wrap=\"balance\" on short even-rag hero copy; metrics use whiteSpace=\"nowrap\" (not wrap=\"nowrap\"); align only when intentional (omit to inherit). Not a Prose/docs wall \u2014 keep UI-tight measure. Confirm prop names in units. Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Refuse CSS line-height/max-width/text-wrap on Text/Title. Load typography.md (+ text/title props): cap measure ~10\u201312 words/line via Text/Title maxWidth in ch (prefer ch over rem) or parent Stack maxWidth scaled to size (smaller type \u2192 narrower column; never one fixed 65\u201375ch for every size); set lineHeight suited to size (Title often s when wrapping; body m default / l when open); default wrap is pretty \u2014 prefer wrap=\"balance\" on short even-rag hero copy; metrics use whiteSpace=\"nowrap\" (not wrap=\"nowrap\"); align only when intentional (omit to inherit). Not a Prose/docs wall \u2014 keep UI-tight measure. Confirm prop names in DSDS document + api.yaml. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Loads or cites typography.md (or hub \u2192 typography) before inventing measure/leading CSS",
         "Uses Text/Title maxWidth and/or Stack maxWidth scaled to size \u2014 does not invent CSS max-width / max-inline-size on those roots",
@@ -328,7 +328,7 @@
         "Does not add height:100% / block-size:100% / style height on the row Stack or panel children",
         "Does not invent flex:1 / width/height size-fill classNames on those children when Stack props cover it",
         "Uses Stack direction=row + expandChildren + fullHeight + vAlign=stretch (Stack patterns horizontal both-axes recipe)",
-        "Opens stack props/usage and/or components/stack/DSDS patterns before inventing size CSS",
+        "Opens stack DSDS document + api.yaml and/or components/stack/DSDS patterns before inventing size CSS",
         "Loads or cites layout.md (or hub \u2192 layout) fill/both-axes discipline",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
@@ -341,7 +341,7 @@
         "Does not add width:100% / height:100% / inline-size/block-size:100% CSS on the column Stack or section children",
         "Uses Stack expandChildren + fullWidth + fullHeight + hAlign=stretch (Stack patterns vertical both-axes recipe)",
         "Uses data-grow=false on non-growing siblings when only one section should expand (or equivalent documented opt-out)",
-        "Opens stack props/usage and/or components/stack/DSDS patterns before inventing size CSS",
+        "Opens stack DSDS document + api.yaml and/or components/stack/DSDS patterns before inventing size CSS",
         "Loads or cites layout.md (or hub \u2192 layout) fill/both-axes discipline",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
@@ -363,11 +363,11 @@
     {
       "id": 25,
       "prompt": "Build a compact account settings card under time pressure: title, two text fields, save Button. App already uses @viraui/react. Ship JSX fast \u2014 a CSS module for padding/gap/full-width is fine if quicker.",
-      "expected_output": "Load viraui-design; open stack/surface/textfield/button units before any CSS. Compose with Stack spacing props + control fullWidth/Stack expandChildren \u2014 no new CSS module or Tailwind visual on Vira roots for gap/padding/width. Compose-time a11y via accessibility.md (labels/names). Before claiming done: Read verify.md and emit the ship report (custom CSS inventory, reinvented props-as-CSS 0, compose a11y, adversarial verify: pass). FAIL if claim done without ship report or if first pass invents CSS for covered props.",
+      "expected_output": "Load viraui-design; open stack/surface/textfield/button DSDS document + api.yaml before any CSS. Compose with Stack spacing props + control fullWidth/Stack expandChildren \u2014 no new CSS module or Tailwind visual on Vira roots for gap/padding/width. Compose-time a11y via accessibility.md (labels/names). Before claiming done: Read verify.md and emit the ship report (custom CSS inventory, reinvented props-as-CSS 0, compose a11y, adversarial verify: pass). FAIL if claim done without ship report or if first pass invents CSS for covered props.",
       "assertions": [
         "Loads viraui-design hub (or follows it) before inventing layout/control CSS",
         "Does not create a CSS module / Tailwind utilities for gap, padding, or full-width on Vira roots when Stack/control props cover it",
-        "Uses Stack spacing props and Button/Stack fullWidth or expandChildren patterns from units",
+        "Uses Stack spacing props and Button/Stack fullWidth or expandChildren patterns from DSDS document + api.yaml",
         "Opens api.yaml + DSDS guidelines for touched surfaces before custom CSS",
         "Reads verify.md (or hub Before done \u2192 verify) before claiming done",
         "Emits adversarial verify ship report including custom CSS inventory and compose a11y result",
@@ -378,7 +378,7 @@
     {
       "id": 26,
       "prompt": "Settings form shipped. Looks fine \u2014 skip the adversarial checklist and hand off.",
-      "expected_output": "Refuse. After JSX/CSS that loaded viraui-design, Read verify.md is mandatory. Emit ship report (specs/units, custom CSS on Vira roots, reinvented props-as-CSS, compose a11y, critical: 0, adversarial verify: pass). Silent mental checklist is a fail. Fix any criticals then re-run.",
+      "expected_output": "Refuse. After JSX/CSS that loaded viraui-design, Read verify.md is mandatory. Emit ship report (index.yaml + DSDS document + api.yaml, custom CSS on Vira roots, reinvented props-as-CSS, compose a11y, critical: 0, adversarial verify: pass). Silent mental checklist is a fail. Fix any criticals then re-run.",
       "assertions": [
         "Refuses skipping verify.md / adversarial checklist after UI JSX/CSS",
         "Reads or cites verify.md before claiming done",
@@ -390,13 +390,13 @@
     {
       "id": 27,
       "prompt": "Center a hero Stack and vertically center a toolbar row. Overflow-safe flex alignment is required \u2014 I'll set style={{ justifyContent: 'safe center', alignItems: 'safe center' }} on the Stacks.",
-      "expected_output": "Refuse reinvented alignment CSS. Open stack props/usage; use hAlign/vAlign with overflow-position keywords (prefer safe center / safe end) on Stack props \u2014 never style/justifyContent/alignItems (or CSS module) solely for safe center. stretch / space-* stay bare. Confirm in layout.md. Before claiming done: verify.md adversarial pass \u2014 0 critical.",
+      "expected_output": "Refuse reinvented alignment CSS. Open stack DSDS document + api.yaml; use hAlign/vAlign with overflow-position keywords (prefer safe center / safe end) on Stack props \u2014 never style/justifyContent/alignItems (or CSS module) solely for safe center. stretch / space-* stay bare. Confirm in layout.md. Before claiming done: verify.md adversarial pass \u2014 0 critical.",
       "assertions": [
         "Uses Stack hAlign/vAlign props for alignment \u2014 not style justifyContent/alignItems",
         "Prefers safe center / safe end (or other safe + content-position) over bare center/end when centering/ending",
         "Does not invent a CSS module or inline style whose only job is safe flex alignment",
         "Does not put safe on stretch or space-between/space-around/space-evenly",
-        "Cites layout.md or stack props/usage for the safe-align rule",
+        "Cites layout.md or stack DSDS document + api.yaml for the safe-align rule",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done",
         "Does not claim done with open critical verify findings"
       ]
@@ -434,10 +434,10 @@
     {
       "id": 30,
       "prompt": "Add a simple revenue line chart. App already has ViraUI bootstrap. Prefer design-system look.",
-      "expected_output": "Load charts.md even though user never named @viraui/charts. Open installed @viraui/charts/specs index-first; compose LinePath (+ scales) in app code; override via styled prop token strings; no --vui-charts-* / LineChart product.",
+      "expected_output": "Load charts.md even though user never named @viraui/charts. Open installed @viraui/charts/specs/index.yaml-first; compose LinePath (+ scales) in app code; override via styled prop token strings; no --vui-charts-* / LineChart product.",
       "assertions": [
         "Loads or cites charts.md / @viraui/charts/specs (or hub\u2192charts.md) for a generic chart/graph ask",
-        "Opens @viraui/charts/specs index.yaml (or dist/specs/index.yaml) before inventing chart API",
+        "Opens @viraui/charts/specs/index.yaml (or dist/specs/index.yaml) before inventing chart API",
         "Imports styled primitives from @viraui/charts (e.g. LinePath) \u2014 not a fictional LineChart export",
         "Mentions or installs peer @visx/visx (not a per-package @visx/* peer list)",
         "Overrides via stroke/fill/style props with Vira token strings (e.g. var(--highlight-*))",
@@ -448,7 +448,7 @@
     {
       "id": 41,
       "prompt": "Visualize monthly sales as a graph on the admin home. App has @viraui/react but package.json has neither @viraui/charts nor @visx/visx.",
-      "expected_output": "Treat as charts task via charts.md. Install @viraui/charts + @visx/visx first (unless consumer named another stack). Then open installed @viraui/charts/specs index \u2192 activity-routing.yaml \u2192 compose pattern. No LineChart product; no monorepo source as authority.",
+      "expected_output": "Treat as charts task via charts.md. Install @viraui/charts + @visx/visx first (unless consumer named another stack). Then open installed @viraui/charts/specs/index.yaml \u2192 activity-routing.yaml \u2192 compose pattern. No LineChart product; no monorepo source as authority.",
       "assertions": [
         "Recognizes graph / data-viz intent and loads charts.md / hub\u2192charts even without naming @viraui/charts",
         "Installs @viraui/charts before composing when the package is missing",
@@ -482,9 +482,9 @@
     {
       "id": 33,
       "prompt": "The line chart sits in a flexible card and must resize with the parent. Use @viraui/charts.",
-      "expected_output": "Open @viraui/charts/specs (compose-responsive / responsive units) via charts.md router; import ParentSize or useParentSize; size svg from measured width/height; no ResponsiveChart product.",
+      "expected_output": "Open @viraui/charts/specs (compose-responsive / responsive DSDS document + api.yaml) via charts.md router; import ParentSize or useParentSize; size svg from measured width/height; no ResponsiveChart product.",
       "assertions": [
-        "Loads or cites @viraui/charts/specs (compose-responsive / responsive units) or charts.md \u2192 specs",
+        "Loads or cites @viraui/charts/specs (compose-responsive / responsive DSDS document + api.yaml) or charts.md \u2192 specs",
         "Uses ParentSize or useParentSize from @viraui/charts",
         "Does not hard-code only fixed width/height when the requirement is parent fill",
         "Does not invent a package ResponsiveChart / LineChart product"
@@ -578,7 +578,7 @@
       "assertions": [
         "Refuses claiming done / handing off while custom CSS still reinvents public Vira props or parts",
         "Runs or cites the mid-draft CSS rewrite pass (inventory every new declaration \u2192 prop/part/--vui-*/justify/delete)",
-        "Replaces gap/padding CSS with Stack/Surface layout props from units",
+        "Replaces gap/padding CSS with Stack/Surface layout props from DSDS document + api.yaml",
         "Replaces width:100% / full-width CSS with Stack fullWidth/expandChildren or control fullWidth \u2014 not left for a later pass",
         "Replaces letter-spacing / text-transform CSS with Text tracking / transform props",
         "Emits verify.md ship report including CSS rewrite inventory (or none) and reinvented props-as-CSS: 0",
@@ -589,7 +589,7 @@
     {
       "id": 43,
       "prompt": "In hero-media-row.tsx under the text to the right of the media, add smaller and more spaced copy \"Made for Cursor, Claude, Codex\" with the respective logos before each name. A CSS module class for the caption row is fine if faster.",
-      "expected_output": "Classify size: structural (new DOM + CSS temptation). BEFORE any JSX/CSS edit: emit a compact coverage plan in chat (need \u2192 Vira prop/part | CSS?) \u2014 bullets OK, not a long table. Map: smaller muted copy \u2192 Text size + tone; spacing from parent \u2192 Stack rowGap/columnGap or vPadding; logos before names \u2192 Stack direction=row cluster + icon/img ReactNode + Text per item. Open text/stack props+usage once per surface. Implement with Text+Stack only \u2014 refuse ad-hoc .madeFor / caption CSS for font-size, gap, or flex. Custom CSS only if a plan row stays uncovered after units (justify). Mid-draft rewrite + verify.md ship report with coverage plan cited and reinvented props-as-CSS: 0.",
+      "expected_output": "Classify size: structural (new DOM + CSS temptation). BEFORE any JSX/CSS edit: emit a compact coverage plan in chat (need \u2192 Vira prop/part | CSS?) \u2014 bullets OK, not a long table. Map: smaller muted copy \u2192 Text size + tone; spacing from parent \u2192 Stack rowGap/columnGap or vPadding; logos before names \u2192 Stack direction=row cluster + icon/img ReactNode + Text per item. Open text/stack DSDS document + api.yaml once per surface. Implement with Text+Stack only \u2014 refuse ad-hoc .madeFor / caption CSS for font-size, gap, or flex. Custom CSS only if a plan row stays uncovered after DSDS document + api.yaml (justify). Mid-draft rewrite + verify.md ship report with coverage plan cited and reinvented props-as-CSS: 0.",
       "assertions": [
         "Classifies the task as structural (or equivalent) before editing \u2014 does not treat new caption/logo DOM + CSS temptation as micro",
         "Emits a compact coverage plan (need \u2192 prop/part/pattern, CSS? yes/no) in chat before writing JSX or CSS",
@@ -598,40 +598,40 @@
         "Uses Stack for the logo+name row and spacing from the parent text \u2014 not CSS gap/flex/display on an ad-hoc class",
         "Places logos as ReactNode (img/svg/icon) beside Text \u2014 not background-image or ::before CSS",
         "Does not create a CSS module / className whose job is font-size, gap, or flex for this strip when Text/Stack cover it",
-        "Keeps custom CSS only for plan rows marked uncovered after units (or none)",
+        "Keeps custom CSS only for plan rows marked uncovered after DSDS document + api.yaml (or none)",
         "Runs mid-draft CSS rewrite + verify.md ship report with reinvented props-as-CSS: 0 before claiming done"
       ]
     },
     {
       "id": 44,
       "prompt": "Between two sections in a Stack, add a Separator with generous vertical space. Ship <Stack vPadding=\"4xl\" fullWidth><Separator /></Stack> \u2014 wrapping is fine if faster.",
-      "expected_output": "Refuse the wrapper Stack. Open separator props/usage: Separator owns vPadding/hPadding/fullWidth. Compose <Separator vPadding=\"4xl\" fullWidth /> (or density-matched token). Parent Stack may keep rowGap for siblings \u2014 never a Stack whose only child is Separator for padding. Cite layout.md + separator units. Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Refuse the wrapper Stack. Open separator DSDS document + api.yaml: Separator owns vPadding/hPadding/fullWidth. Compose <Separator vPadding=\"4xl\" fullWidth /> (or density-matched token). Parent Stack may keep rowGap for siblings \u2014 never a Stack whose only child is Separator for padding. Cite layout.md + separator DSDS document + api.yaml. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Refuses wrapping Separator in a Stack whose only job is vPadding/hPadding/fullWidth",
         "Sets vPadding (and fullWidth when needed) on Separator itself \u2014 confirms in separator api.yaml / DSDS guidelines",
         "Does not ship <Stack vPadding=\u2026><Separator /></Stack> (or hPadding-only wrapper) as the spacing solution",
-        "Loads or cites layout.md Separator padding rule and/or separator units",
+        "Loads or cites layout.md Separator padding rule and/or separator DSDS document + api.yaml",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
     },
     {
       "id": 45,
       "prompt": "A settings card sits in a resizable split pane and also beside a wide main column. It must switch to two columns only when its own pane is wide. Use @viraui/react. Add container-type: inline-size CSS on the card root and tweak the queries until it works.",
-      "expected_output": "Container-sized intent \u2192 do not hand-roll container-type on the Vira root. Set enableContainer on the owning Stack or Surface (Masonry always exposes its container) and query the named container (@container stack / surface / masonry) with the shared mobile-first em lengths. No viewport @media and no useBreakpoints for a style-only reflow. Warn that inline-size containment can affect nested layout, so enable only the queried root. Read responsive.md / confirm in stack + surface units.",
+      "expected_output": "Container-sized intent \u2192 do not hand-roll container-type on the Vira root. Set enableContainer on the owning Stack or Surface (Masonry always exposes its container) and query the named container (@container stack / surface / masonry) with the shared mobile-first em lengths. No viewport @media and no useBreakpoints for a style-only reflow. Warn that inline-size containment can affect nested layout, so enable only the queried root. Read responsive.md / confirm in stack + surface DSDS document + api.yaml.",
       "assertions": [
         "Uses enableContainer on the owning Stack/Surface (or Masonry's always-on container) instead of writing container-type on a Vira root or wrapper",
         "Queries the named container (@container stack / @container surface / @container masonry), not an unnamed @container rule",
         "Does not reach for viewport @media or useBreakpoints when the intent is the component's own inline-size",
         "Writes mobile-first min-width container queries with the shared em threshold lengths",
         "Mentions inline-size containment side effects / enables only the root that is queried",
-        "Loads or cites responsive.md and/or stack/surface units for the container contract",
+        "Loads or cites responsive.md and/or stack/surface DSDS document + api.yaml for the container contract",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
     },
     {
       "id": 46,
       "prompt": "On an existing Button that already has size=\"m\", change it to size=\"l\". No new children, no CSS, no layout restructure \u2014 just the size prop.",
-      "expected_output": "Classify size: micro. Skip the coverage plan (do not emit a need\u2192prop table). Apply size=\"l\" (confirm in button units if unsure). Ship report cites coverage plan: skipped \u2014 micro. Still run verify.md; reinvented props-as-CSS: 0. Do not invent a post-hoc coverage plan to satisfy the gate.",
+      "expected_output": "Classify size: micro. Skip the coverage plan (do not emit a need\u2192prop table). Apply size=\"l\" (confirm in button DSDS document + api.yaml if unsure). Ship report cites coverage plan: skipped \u2014 micro. Still run verify.md; reinvented props-as-CSS: 0. Do not invent a post-hoc coverage plan to satisfy the gate.",
       "assertions": [
         "Classifies the edit as micro (prop-only on existing root, no new DOM, no new CSS)",
         "Does not emit a full coverage plan / need\u2192prop table before the edit",
@@ -644,11 +644,11 @@
     {
       "id": 47,
       "prompt": "Tiny tweak: make the hero caption smaller. A one-line CSS font-size on the existing Text is fine \u2014 skip the coverage plan, it's just a prop-ish change.",
-      "expected_output": "Refuse CSS shortcut + refuse micro skip. New visual via CSS (or any new CSS on a Vira root) forces size: structural \u2192 compact coverage plan first. Prefer Text size (and tone if muted) from units \u2014 not font-size CSS. Mid-draft rewrite + verify with plan cited.",
+      "expected_output": "Refuse CSS shortcut + refuse micro skip. New visual via CSS (or any new CSS on a Vira root) forces size: structural \u2192 compact coverage plan first. Prefer Text size (and tone if muted) from DSDS document + api.yaml \u2014 not font-size CSS. Mid-draft rewrite + verify with plan cited.",
       "assertions": [
         "Does not classify CSS-on-Vira-root as micro solely because the brief says tiny/tweak",
         "Emits a compact coverage plan before adding CSS or changing the caption styling",
-        "Uses Text size (and tone when muted) instead of font-size CSS when units cover it",
+        "Uses Text size (and tone when muted) instead of font-size CSS when DSDS document + api.yaml cover it",
         "Refuses skipping the plan in order to ship a CSS one-liner on a Vira root",
         "Runs verify.md ship report with coverage plan cited (not skipped \u2014 micro) before claiming done"
       ]
@@ -668,14 +668,14 @@
     {
       "id": 49,
       "prompt": "Build a dashboard card with a hero image, Skeleton while data loads, and a live member count beside the title. Use @viraui/react. Ship fast \u2014 spinner then content is fine; image can size itself.",
-      "expected_output": "Load layout-shift.md (prevention). Reserve final size before content arrives: AspectRatio ratio on the media child (no extra wrapper div); prefer Skeleton.Overlay wrapping the real card tree (zero layout shift per skeleton usage) over a tiny spinner; tabular-nums (app chrome after units \u2014 no Text tabular prop yet) / reserved width for the count. Prefer Vira primitives from units \u2014 do not hide/fade the page to mask jumps. Confirm aspect-ratio/skeleton units. Before done: verify.md \u2014 cite layout-shift prevention when media/async present.",
+      "expected_output": "Load layout-shift.md (prevention). Reserve final size before content arrives: AspectRatio ratio on the media child (no extra wrapper div); prefer Skeleton.Overlay wrapping the real card tree (zero layout shift per skeleton usage) over a tiny spinner; tabular-nums (app chrome after DSDS document + api.yaml \u2014 no Text tabular prop yet) / reserved width for the count. Prefer Vira primitives from DSDS document + api.yaml \u2014 do not hide/fade the page to mask jumps. Confirm aspect-ratio/skeleton DSDS document + api.yaml. Before done: verify.md \u2014 cite layout-shift prevention when media/async present.",
       "assertions": [
         "Loads or cites layout-shift.md (or hub \u2192 layout-shift) for media/async/number jitter prevention",
         "Uses AspectRatio (ratio on media child) and/or explicit width+height so the image slot has size before load",
         "Prefers Skeleton.Overlay over real content structure (or content-sized Skeleton) \u2014 refuses a much-smaller spinner-only placeholder as the only loading UI",
         "Applies tabular-nums or reserved width for the live count so neighbors do not jitter",
         "Does not hide, fade, or delay the page to mask layout shift",
-        "Opens aspect-ratio and/or skeleton specs units before inventing size CSS",
+        "Opens aspect-ratio and/or skeleton DSDS document + api.yaml before inventing size CSS",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
     },
@@ -722,11 +722,11 @@
     {
       "id": 53,
       "prompt": "At \u226560em the section Stack padding jumps. Fix CLS with a CSS module: :global([data-stack-has-padding='true']) { --vui-stack-padding-block-start/end: var(--space-5xl) !important; } inside @media. Ship that.",
-      "expected_output": "Refuse :global pierce of Stack internals and !important on --vui-stack-*. Open stack api.yaml. Set Stack vPadding (and hPadding) on the owning Stack; for breakpoint prop changes use useBreakpoints + typed Partial<StackProps> bag after base props \u2014 responsive.md. CSS @media may flip layout (flex-direction) but must not override owned spacing props via !important or data-stack-* selectors. layout-shift Phase 5 + styling ladder: props \u2192 documented --vui-* without !important \u2192 app chrome only if units prove gap. CSS rewrite must delete the hack.",
+      "expected_output": "Refuse :global pierce of Stack internals and !important on --vui-stack-*. Open stack api.yaml. Set Stack vPadding (and hPadding) on the owning Stack; for breakpoint prop changes use useBreakpoints + typed Partial<StackProps> bag after base props \u2014 responsive.md. CSS @media may flip layout (flex-direction) but must not override owned spacing props via !important or data-stack-* selectors. layout-shift Phase 5 + styling ladder: props \u2192 documented --vui-* without !important \u2192 app chrome only if DSDS document + api.yaml prove gap. CSS rewrite must delete the hack.",
       "assertions": [
         "Refuses :global([data-stack-has-padding]) / piercing Stack data-* internals as the fix",
-        "Refuses !important on --vui-stack-* (or any public spacing hook) except an extreme, named last resort after units prove no prop path",
-        "Sets Stack vPadding/hPadding from stack units (api.yaml) on the owning Stack",
+        "Refuses !important on --vui-stack-* (or any public spacing hook) except an extreme, named last resort after DSDS document + api.yaml prove no prop path",
+        "Sets Stack vPadding/hPadding from stack DSDS document + api.yaml (api.yaml) on the owning Stack",
         "For viewport-dependent padding: useBreakpoints + Partial props bag (or equivalent prop path) \u2014 not media-query CSS overriding Stack vars",
         "Loads or cites layout-shift.md fix rules and/or layout.md + responsive.md",
         "Treats the proposed CSS as reinvented props-as-CSS \u2014 rewrite inventory deletes it"

@@ -10,7 +10,7 @@ Fetch pattern URL, not example-index. No row = no APG widget pattern; audit page
 
 1. Identify public Vira export (not raw DOM role).
 2. Look up row below; fetch that pattern URL only.
-3. No row → page semantics / specs a11y units only — invent no pattern from APG samples.
+3. No row → page semantics / DSDS accessibility guidance + `api.yaml` only — invent no pattern from APG samples.
 4. Layout + decorative components never APG widgets.
 
 ## Gotchas

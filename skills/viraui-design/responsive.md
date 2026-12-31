@@ -2,7 +2,7 @@
 
 **When to read:** viewport / container / breakpoint UI (`@media`, `@container`, aligned `useBreakpoints`) **or** reading direction / RTL (`DirectionProvider`, `useDirection`, `dir` on `html`).
 
-Exact provider/hook API → specs `components/breakpoints/` + `components/direction-provider/` units. Page = **discipline only**.
+Exact provider/hook API → `components/breakpoints/breakpoints.dsds.yaml` + `components/direction-provider/direction-provider.dsds.yaml` + `api.yaml`. Page = **discipline only**.
 
 ## Two different `direction`s
 
@@ -172,7 +172,7 @@ const bp = useBreakpoints();
 
 `DirectionProvider` + `useDirection` = **opt-in** transparent Base UI re-export from `@viraui/react`. Not part of Dialog / Tooltip / Toast overlay shell. Setup shell notes → **viraui-setup** [frameworks.md](../viraui-setup/frameworks.md).
 
-Authority: specs `direction-provider` units + https://base-ui.com/react/utils/direction-provider (via `meta` `base_ui`).
+Authority: `direction-provider` DSDS document + `api.yaml` + upstream Base UI API link in DSDS `refs` (https://base-ui.com/react/utils/direction-provider).
 
 ## Hard rule: provider + document `dir`
 
@@ -203,7 +203,7 @@ Subtree demo (still need `dir` on ancestor covering portals for real apps):
 
 ## `useDirection`
 
-Use when portaled component must read context direction without relying on DOM `dir`. Confirm in units.
+Use when portaled component must read context direction without relying on DOM `dir`. Confirm in the DSDS document + `api.yaml`.
 
 ```tsx
 const direction = useDirection(); // 'ltr' | 'rtl'

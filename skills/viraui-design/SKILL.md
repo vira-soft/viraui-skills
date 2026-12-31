@@ -45,13 +45,13 @@ Never run `skills update` without an explicit yes. Never pass `-y`.
 
 **2. Coverage plan — only if `structural`.** Compact bullets (need → prop/part | CSS?) — not a long table. Fast path → [styling.md](styling.md). Then: open each touched surface’s `api.yaml` + DSDS document (`components/<id>/<id>.dsds.yaml`) **once** → prop/part if covered → else `--vui-*` → else minimal CSS for uncovered app-chrome / express ask. Opening a CSS module before plan + docs = fail. “Caption / logo strip — class is faster” = fail — [red-flags.md](red-flags.md).
 
-**3. `micro`:** no plan. Cite `coverage plan: skipped — micro` in ship report. Still confirm prop in units if unsure. Props-before-CSS still holds — do not “micro” a CSS one-liner.
+**3. `micro`:** no plan. Cite `coverage plan: skipped — micro` in ship report. Still confirm prop in the DSDS document + `api.yaml` if unsure. Props-before-CSS still holds — do not “micro” a CSS one-liner.
 
 **CSS rewrite (mid-draft, mandatory):** any new CSS/utility/`style` on/around Vira roots → inventory → prop/part/`--vui-*`/justify/**delete**. Leftovers = critical. Detail → [styling.md](styling.md), [verify.md](verify.md).
 
 ## Stance: compose WITH the system
 
-Build from Vira **parts + public props**. Index → units before JSX/CSS. Custom CSS = **app chrome** only (or express ask). Missing globals → **viraui-setup**. Vague → [symptoms.md](symptoms.md). Excuses → [red-flags.md](red-flags.md) (**read with hub**).
+Build from Vira **parts + public props**. Index → DSDS documents + `api.yaml` before JSX/CSS. Custom CSS = **app chrome** only (or express ask). Missing globals → **viraui-setup**. Vague → [symptoms.md](symptoms.md). Excuses → [red-flags.md](red-flags.md) (**read with hub**).
 
 ## Mandatory load
 

@@ -2,7 +2,7 @@
 
 # APG audit
 
-Audit only. Compose rules + “what aria for this control?” → **viraui-design** [accessibility.md](../viraui-design/accessibility.md). Overlay part trees: `@viraui/react/specs` units (`patterns` / `usage`) after index.
+Audit only. Compose rules + “what aria for this control?” → **viraui-design** [accessibility.md](../viraui-design/accessibility.md). Overlay part trees: `@viraui/react/specs` DSDS document + `api.yaml` (`patterns` / guidelines) after `index.yaml`.
 
 ## Checklist
 
@@ -21,7 +21,7 @@ Audit only. Compose rules + “what aria for this control?” → **viraui-desig
 | Unknown DOM | [roles.md](roles.md) / [properties.md](properties.md) |
 | APG fetch | Pattern page only; `examples/` only for concrete keyboard Q |
 | Missing ARIA in JSX source | Inspect rendered DOM first |
-| Widget chrome fail | Fix via specs units / props — stamp no APG sample attrs |
+| Widget chrome fail | Fix via DSDS document + `api.yaml` / props — stamp no APG sample attrs |
 
 ## Gotchas
 
@@ -39,7 +39,7 @@ Stop when any true:
 - Example-index fetched or browsed
 - Report recommends adding `role` / `aria-*` Base UI already emits
 - Audit mixed with ordinary compose without audit ask or design→a11y route
-- Fixes invent widget ARIA instead of specs a11y units + types
+- Fixes invent widget ARIA instead of DSDS accessibility guidance + `api.yaml` + types
 
 ## Report
 

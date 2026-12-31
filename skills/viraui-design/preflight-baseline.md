@@ -10,7 +10,7 @@ Preflight (`@viraui/react/preflight.css`) already owns document baseline after t
 2. `@viraui/react/specs/foundation/attributes.dsds.yaml` — `data-no-link-style`, `data-layout-fixed`, `data-table-separators`, …
 3. Bootstrap/missing styles → **viraui-setup** [preflight.md](../viraui-setup/preflight.md)
 
-Skill table below = orientation only. Confirm ownership in those units.
+Skill table below = orientation only. Confirm ownership in those DSDS documents + `api.yaml`.
 
 ## Stance
 
