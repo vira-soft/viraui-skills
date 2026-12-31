@@ -144,7 +144,7 @@ const sectionPad: Partial<StackProps> = isWide ? { vPadding: '5xl' } : { vPaddin
 </Stack>;
 ```
 
-Confirm space tokens / prop names in `stack` `props.xml`. CSS `@media` stays for flex-direction / tracks / show-hide — not for owned padding/gap.
+Confirm space tokens / prop names in `stack` `api.yaml` + DSDS document. CSS `@media` stays for flex-direction / tracks / show-hide — not for owned padding/gap.
 
 ## Server rendering / hydration
 

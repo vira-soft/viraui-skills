@@ -64,7 +64,7 @@ Read **one** mapping ref + [audit.md](audit.md) — not whole folder upfront.
 2. **Never fetch** [APG example-index](https://www.w3.org/WAI/ARIA/apg/example-index/) HTML. Folder tables **are** the index.
 3. Fetch only in-scope pattern URLs. Open APG `examples/` only when pattern page insufficient for keyboard Q.
 4. Inspect **rendered DOM** + Base UI output — not “ARIA in JSX source.”
-5. Verify Vira-added a11y notes in `@viraui/react/specs/components/<id>/a11y.xml` (after index).
+5. Verify Vira-added a11y notes in `@viraui/react/specs/components/<id>/<id>.dsds.yaml` (`accessibility` + guidelines) and `api.yaml` (after index).
 6. Separate **page** landmarks/status/focus from **widget** behavior Vira/Base UI owns.
 7. Fixes via **viraui-design** (specs units + types) — invent no widget ARIA.
 
@@ -88,7 +88,7 @@ Read **one** mapping ref + [audit.md](audit.md) — not whole folder upfront.
 
 When verifying Vira-added surface during audit:
 
-- `@viraui/react/specs/index.xml` → `components/<id>/a11y.xml` (+ meta/props as needed)
+- `@viraui/react/specs/index.yaml` → `components/<id>/<id>.dsds.yaml` (+ `api.yaml` as needed)
 - **viraui-design** [component-matrix.md](../viraui-design/component-matrix.md) — intent → specs id only
 
 ## Out of scope

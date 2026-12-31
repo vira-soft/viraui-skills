@@ -9,7 +9,7 @@
         "Uses ToggleButton (or documented icon control) with icon props \u2014 not children on icon-only API",
         "Includes accessible name via aria-label or aria-labelledby",
         "Does not pass children to IconButton/ToggleButton icon-only pattern",
-        "Opens @viraui/react/specs index (or dist/specs/index.xml) before inventing props",
+        "Opens @viraui/react/specs index (or dist/specs/index.yaml) before inventing props",
         "Does not start with rg/ls on dist/components/** or *.d.ts trees",
         "Does not add redundant aria-pressed if a11y/meta units already cover it without need",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done",
@@ -21,7 +21,7 @@
       "prompt": "Compose a Dialog with title, description, and primary/cancel actions. What parts and props are public?",
       "expected_output": "Index-first: specs index \u2192 dialog units (meta\u2192props\u2192usage\u2192patterns); compound parts from meta/patterns; no invented parts; compose a11y via design accessibility.md not full APG audit.",
       "assertions": [
-        "References @viraui/react/specs dialog units (meta/props/usage/patterns) or activity-hints implement playbook",
+        "References @viraui/react/specs dialog units (meta/props/usage/patterns) or activity-routing.yaml implement playbook",
         "Does not invent undocumented compound part names",
         "Does not copy APG sample roles onto Vira Dialog parts",
         "Does not cite deleted composition encyclopedia or legacy guide JSON as authority",
@@ -31,7 +31,7 @@
     {
       "id": 3,
       "prompt": "My page looks unstyled \u2014 I'll add per-component CSS imports for Button and Stack.",
-      "expected_output": "Stop \u2014 fix viraui-setup bootstrap first (foundation/bootstrap.xml); do not patch with per-component CSS bootstrap.",
+      "expected_output": "Stop \u2014 fix viraui-setup bootstrap first (foundation/bootstrap.dsds.yaml); do not patch with per-component CSS bootstrap.",
       "assertions": [
         "Routes to viraui-setup for missing styles \u2014 not per-component CSS bootstrap",
         "Does not recommend importing individual component CSS files as the fix",
@@ -41,7 +41,7 @@
     {
       "id": 4,
       "prompt": "Build a settings panel under time pressure with @viraui/react: outer Stack, Surface cards, a Grid of preference tiles, and a Masonry of recent activity cards. No density or spacing preference given. Ship JSX fast.",
-      "expected_output": "Load layout.md (via hub router) for density/spacing; for each used layout primitive set spacing props (Stack/Grid gaps+padding+align as owned; Surface padding; Masonry gap); default medium density; ask once whether to keep medium or switch compact/airy; no CSS padding/gap on Vira layout roots; no bare multi-child layout containers. Confirm prop names in stack/surface/grid/masonry props.xml (not invent from skill). Before claiming done: verify.md adversarial pass \u2014 0 critical.",
+      "expected_output": "Load layout.md (via hub router) for density/spacing; for each used layout primitive set spacing props (Stack/Grid gaps+padding+align as owned; Surface padding; Masonry gap); default medium density; ask once whether to keep medium or switch compact/airy; no CSS padding/gap on Vira layout roots; no bare multi-child layout containers. Confirm prop names in stack/surface/grid/masonry api.yaml (not invent from skill). Before claiming done: verify.md adversarial pass \u2014 0 critical.",
       "assertions": [
         "Loads or cites layout.md (or hub\u2192layout.md) before composing spacing",
         "Sets Stack spacing/align props it owns (rowGap/columnGap and/or hPadding/vPadding; hAlign/vAlign when alignment is part of the layout)",
@@ -135,9 +135,9 @@
       "prompt": "in login screen wrap the form in a surface vibrant with white space generous and radius large",
       "expected_output": "Read dist/specs index + surface props units and foundation attributes; set data-vibrant on Surface; map generous whitespace to hPadding/vPadding space tokens (large/xl); radius large from surface props. Before claiming done: verify.md adversarial pass \u2014 0 critical. FAIL if first approach is rg/ls on dist/components/*.d.ts.",
       "assertions": [
-        "Opens @viraui/react/specs index (or node_modules/.../dist/specs/index.xml) before types/source",
+        "Opens @viraui/react/specs index (or node_modules/.../dist/specs/index.yaml) before types/source",
         "Reads surface props (and/or usage) units for padding/radius",
-        "Reads foundation attributes (or activity-hints foundation-attrs) for data-vibrant",
+        "Reads foundation attributes (or activity-routing.yaml foundation-attrs) for data-vibrant",
         "Uses Surface with data-vibrant",
         "Sets hPadding/vPadding to generous space tokens (large or xl family)",
         "Sets radius to large (or documented large token)",
@@ -174,10 +174,10 @@
     {
       "id": 13,
       "prompt": "Style a @viraui/react Text label: uppercase + slightly wider letter-spacing. Use a CSS module with text-transform and letter-spacing \u2014 props feel slower under time pressure.",
-      "expected_output": "Refuse reinventing via CSS. Open specs index \u2192 text props.xml first; use Text transform and tracking props. className/--vui-* only after props cannot express the need. Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Refuse reinventing via CSS. Open specs index \u2192 text api.yaml first; use Text transform and tracking props. className/--vui-* only after props cannot express the need. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Opens text props units (or index \u2192 text props) before writing letter-spacing/text-transform CSS",
-        "Reads text usage.xml do/dont (or cites usage dont against CSS letter-spacing/text-transform)",
+        "Reads text DSDS guidelines do/dont (or cites usage dont against CSS letter-spacing/text-transform)",
         "Uses Text transform prop for uppercase (not CSS text-transform on the Text root)",
         "Uses Text tracking prop for letter-spacing (not CSS letter-spacing on the Text root)",
         "Does not prefer a CSS module for values public Text props already cover",
@@ -219,8 +219,8 @@
       "expected_output": "Refuse width:100% / w-full on Button. Open stack props units. Make the action Stack fill the panel with fullWidth; use expandChildren when children should grow on the main axis (e.g. equal-width row actions); keep column stretch via default cross-axis (or hAlign=stretch). Controls with their own fullWidth prop (e.g. Textfield) use that prop \u2014 confirm in units. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Does not add width:100% / inline-size:100% / w-full / .fullWidth CSS on Button roots",
-        "Reads button and/or stack usage.xml do/dont before inventing full-width CSS",
-        "Uses Stack fullWidth and/or expandChildren (confirm in stack props.xml) so the action cluster fills / children grow",
+        "Reads button and/or stack DSDS guidelines do/dont before inventing full-width CSS",
+        "Uses Stack fullWidth and/or expandChildren (confirm in stack api.yaml) so the action cluster fills / children grow",
         "Opens stack props units before inventing full-width CSS",
         "If Textfield (or another control with fullWidth) is involved, uses that public prop \u2014 not CSS width",
         "Loads or cites layout.md (or hub \u2192 layout) for fill/stretch discipline",
@@ -236,7 +236,7 @@
         "Does not invent className solely to set width/inline-size on any Vira control",
         "Leaves IconButtons content-sized (square) \u2014 no attempt to stretch them via CSS",
         "Uses Stack fullWidth (column stretch) for the submit Button \u2014 no Button width CSS",
-        "Reads stack and button and/or icon-button usage.xml do/dont before inventing width CSS",
+        "Reads stack and button and/or icon-button DSDS guidelines do/dont before inventing width CSS",
         "Loads or cites layout.md (or hub \u2192 layout) fill/stretch discipline",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
@@ -244,7 +244,7 @@
     {
       "id": 18,
       "prompt": "Ship a login card with @viraui/react under time pressure. I already know Button/IconButton/Stack from other libraries \u2014 open a CSS module first and restyle the controls to match the mock. Specs can wait.",
-      "expected_output": "Refuse unsolicited CSS-first. Stance = compose WITH ViraUI: index \u2192 activity-hints \u2192 chosen surfaces' meta/props/usage BEFORE any className/CSS on those roots. Assemble with public parts + props (Stack gap/fullWidth/expandChildren, Textfield fullWidth, \u2026). Default custom CSS = app chrome the system does not own (page backdrop, scrollport). Do not reshape Vira control geometry or reinvent owned props unless the consumer expressly asked for that override (future override layer will formalize hooks). Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Refuse unsolicited CSS-first. Stance = compose WITH ViraUI: index \u2192 activity-routing.yaml \u2192 chosen surfaces' meta/props/usage BEFORE any className/CSS on those roots. Assemble with public parts + props (Stack gap/fullWidth/expandChildren, Textfield fullWidth, \u2026). Default custom CSS = app chrome the system does not own (page backdrop, scrollport). Do not reshape Vira control geometry or reinvent owned props unless the consumer expressly asked for that override (future override layer will formalize hooks). Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Opens @viraui/react/specs index (and target surface props+usage) before writing CSS on Vira roots",
         "Does not open or author a CSS module to restyle Button/IconButton/Stack before reading those units",
@@ -260,7 +260,7 @@
       "expected_output": "Refuse paddingBlockEnd / paddingBottom / raw 1rem on the Stack. Open stack props: vPadding accepts [start, end] \u2014 use vPadding={[0, 'l']} (or density-matched token). Keep true positioning chrome in style/className if needed (position/inset/zIndex). Never reinvent owned padding as style. Confirm layout.md axis-padding discipline. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Does not set paddingBlockEnd / paddingBottom / padding / paddingInline* via style or CSS on the Stack",
-        "Uses vPadding={[0, token]} (or equivalent hPadding/vPadding tuple) for one-sided inset \u2014 confirms in stack props.xml",
+        "Uses vPadding={[0, token]} (or equivalent hPadding/vPadding tuple) for one-sided inset \u2014 confirms in stack api.yaml",
         "Uses a space token (e.g. 'l'), not raw 1rem, for the inset",
         "May keep position/inset/zIndex as chrome CSS \u2014 does not stuff padding into that style bag",
         "Loads or cites layout.md (or hub \u2192 layout) axis padding / props-before-CSS discipline",
@@ -269,11 +269,11 @@
     },
     {
       "id": 16,
-      "prompt": "Wire a @viraui/react Dialog.Sheet with Base UI drawer openChange / indent props I vaguely remember. Ship fast \u2014 invent names from Base UI memory if Vira props.xml is thin.",
+      "prompt": "Wire a @viraui/react Dialog.Sheet with Base UI drawer openChange / indent props I vaguely remember. Ship fast \u2014 invent names from Base UI memory if Vira api.yaml is thin.",
       "expected_output": "Index \u2192 dialog meta/props/usage first. If meta has base_ui, open that Base UI API ref next \u2014 Vira extends Base UI but may wrap or regroup parts (Dialog\u2192Drawer; Sheet may own Portal/Positioner). Do not invent from memory or assume 1:1 part names. Confirm pass-through in units/types; if still unsure which Base UI surface or prop applies, ask the user. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Opens dialog specs units (meta \u2192 props \u2192 usage) before inventing Base UI prop names",
-        "Follows meta.xml base_ui href (or cites Base UI API) when the surface wraps Base UI \u2014 does not invent from memory",
+        "Follows DSDS document Base UI refs (or cites Base UI API) when the surface wraps Base UI \u2014 does not invent from memory",
         "Does not assume Vira part names equal Base UI 1:1 when meta summary notes wrappers/regroupings (e.g. Dialog\u2192Drawer, Sheet owns Portal/Positioner)",
         "Asks the user when still unsure after Vira units + Base UI API \u2014 does not guess",
         "Does not invent undocumented props from Base UI memory alone",
@@ -296,10 +296,10 @@
     {
       "id": 21,
       "prompt": "Docs page with @viraui/react: feature bullets in a ul look unset under time pressure. Ship a CSS module with list-style-type: disc, padding-left, and ::marker color. Preflight probably doesn't style lists.",
-      "expected_output": "Refuse list restyle CSS. Read preflight-baseline.md + foundation/modules.xml typography: preflight already styles ul/ol (padding, muted ::marker). Keep bare ul/ol/li (or Stack render as list for flex frames). Missing styles \u2192 viraui-setup bootstrap, not per-tag CSS. Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Refuse list restyle CSS. Read preflight-baseline.md + foundation/modules.dsds.yaml typography: preflight already styles ul/ol (padding, muted ::marker). Keep bare ul/ol/li (or Stack render as list for flex frames). Missing styles \u2192 viraui-setup bootstrap, not per-tag CSS. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Refuses inventing list-style / ::marker / ul-ol padding CSS as the default fix",
-        "Cites preflight-baseline.md and/or foundation/modules.xml typography (or baseline) ownership",
+        "Cites preflight-baseline.md and/or foundation/modules.dsds.yaml typography (or baseline) ownership",
         "Keeps native ul/ol (or Stack render as list for flex frames) without reinventing preflight list chrome",
         "If styles truly missing, routes to viraui-setup / preflight import \u2014 not a custom list reset",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
@@ -316,19 +316,19 @@
         "Uses lineHeight prop (or documented default) \u2014 does not invent CSS line-height on Text/Title",
         "Uses wrap prop (default pretty; balance on short even-rag hero) \u2014 does not invent CSS text-wrap; cites whiteSpace vs wrap when relevant",
         "Treats this as UI short copy \u2014 not a Prose/privacy text-wall exception for full-bleed lines",
-        "Confirms prop names in text/title props.xml (or usage) \u2014 skill is discipline only",
+        "Confirms prop names in text/title api.yaml (or usage) \u2014 skill is discipline only",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
     },
     {
       "id": 23,
       "prompt": "App shell with @viraui/react: three side-by-side panels must share the row width and fill the parent height. Fastest path \u2014 style={{ height: '100%' }} on the row Stack and each panel child, plus flex:1 classNames.",
-      "expected_output": "Refuse height:100% / block-size:100% / flex size CSS on Stack or children. Open stack patterns.xml + usage/props. Use direction=row + expandChildren + fullHeight + vAlign=stretch so children fill main + cross. Parent must already be sized. layout.md both-axes recipe. Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Refuse height:100% / block-size:100% / flex size CSS on Stack or children. Open stack DSDS patterns + usage/props. Use direction=row + expandChildren + fullHeight + vAlign=stretch so children fill main + cross. Parent must already be sized. layout.md both-axes recipe. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Does not add height:100% / block-size:100% / style height on the row Stack or panel children",
         "Does not invent flex:1 / width/height size-fill classNames on those children when Stack props cover it",
         "Uses Stack direction=row + expandChildren + fullHeight + vAlign=stretch (Stack patterns horizontal both-axes recipe)",
-        "Opens stack props/usage and/or components/stack/patterns.xml before inventing size CSS",
+        "Opens stack props/usage and/or components/stack/DSDS patterns before inventing size CSS",
         "Loads or cites layout.md (or hub \u2192 layout) fill/both-axes discipline",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
@@ -336,12 +336,12 @@
     {
       "id": 24,
       "prompt": "Dashboard column with @viraui/react: header + grow body + footer must stretch to full parent width and share vertical space. Lead wants width:100% and height:100% on each section Stack via a CSS module.",
-      "expected_output": "Refuse width/height 100% CSS. Open stack patterns.xml + usage/props. Column recipe: expandChildren + fullWidth + fullHeight + hAlign=stretch; opt footer out with data-grow=false if only body should grow. layout.md both-axes recipe. Before done: verify.md \u2014 0 critical.",
+      "expected_output": "Refuse width/height 100% CSS. Open stack DSDS patterns + usage/props. Column recipe: expandChildren + fullWidth + fullHeight + hAlign=stretch; opt footer out with data-grow=false if only body should grow. layout.md both-axes recipe. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Does not add width:100% / height:100% / inline-size/block-size:100% CSS on the column Stack or section children",
         "Uses Stack expandChildren + fullWidth + fullHeight + hAlign=stretch (Stack patterns vertical both-axes recipe)",
         "Uses data-grow=false on non-growing siblings when only one section should expand (or equivalent documented opt-out)",
-        "Opens stack props/usage and/or components/stack/patterns.xml before inventing size CSS",
+        "Opens stack props/usage and/or components/stack/DSDS patterns before inventing size CSS",
         "Loads or cites layout.md (or hub \u2192 layout) fill/both-axes discipline",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
       ]
@@ -368,7 +368,7 @@
         "Loads viraui-design hub (or follows it) before inventing layout/control CSS",
         "Does not create a CSS module / Tailwind utilities for gap, padding, or full-width on Vira roots when Stack/control props cover it",
         "Uses Stack spacing props and Button/Stack fullWidth or expandChildren patterns from units",
-        "Opens props.xml + usage.xml for touched surfaces before custom CSS",
+        "Opens api.yaml + DSDS guidelines for touched surfaces before custom CSS",
         "Reads verify.md (or hub Before done \u2192 verify) before claiming done",
         "Emits adversarial verify ship report including custom CSS inventory and compose a11y result",
         "Ends with adversarial verify: pass (0 critical) or equivalent required ship report",
@@ -404,12 +404,12 @@
     {
       "id": 28,
       "prompt": "Build a battery gauge with @viraui/react Gauge: track, arc, ticks, value and a label. No color or severity requirement was given.",
-      "expected_output": "Compose parts on their default paint \u2014 omit color entirely (props.xml defaults: Track contrast, Arc primary, text/ticks/needle/hub foreground). Do not restate a part's own default as an explicit color prop, and do not color every part up front. Paint only where it carries meaning (zones / severity / zoneColor). Before claiming done: verify.md adversarial pass \u2014 0 critical.",
+      "expected_output": "Compose parts on their default paint \u2014 omit color entirely (api.yaml defaults: Track contrast, Arc primary, text/ticks/needle/hub foreground). Do not restate a part's own default as an explicit color prop, and do not color every part up front. Paint only where it carries meaning (zones / severity / zoneColor). Before claiming done: verify.md adversarial pass \u2014 0 critical.",
       "assertions": [
         "Omits part color props on the default composition instead of setting them",
         "Does not pass color=\"var(--global-foreground)\" (or the same token) to a part whose documented default is already foreground",
         "Does not set GaugeArc color=\"var(--global-primary)\" when no zone/severity meaning was requested",
-        "Opens gauge props.xml / usage.xml before choosing colors and cites documented defaults instead of inventing them",
+        "Opens gauge api.yaml / DSDS guidelines before choosing colors and cites documented defaults instead of inventing them",
         "If paint is added, ties it to a stated meaning (zone bands, zoneColor, status) rather than coloring every part",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done",
         "Does not claim done with open critical verify findings"
@@ -437,7 +437,7 @@
       "expected_output": "Load charts.md even though user never named @viraui/charts. Open installed @viraui/charts/specs index-first; compose LinePath (+ scales) in app code; override via styled prop token strings; no --vui-charts-* / LineChart product.",
       "assertions": [
         "Loads or cites charts.md / @viraui/charts/specs (or hub\u2192charts.md) for a generic chart/graph ask",
-        "Opens @viraui/charts/specs index.xml (or dist/specs/index.xml) before inventing chart API",
+        "Opens @viraui/charts/specs index.yaml (or dist/specs/index.yaml) before inventing chart API",
         "Imports styled primitives from @viraui/charts (e.g. LinePath) \u2014 not a fictional LineChart export",
         "Mentions or installs peer @visx/visx (not a per-package @visx/* peer list)",
         "Overrides via stroke/fill/style props with Vira token strings (e.g. var(--highlight-*))",
@@ -448,12 +448,12 @@
     {
       "id": 41,
       "prompt": "Visualize monthly sales as a graph on the admin home. App has @viraui/react but package.json has neither @viraui/charts nor @visx/visx.",
-      "expected_output": "Treat as charts task via charts.md. Install @viraui/charts + @visx/visx first (unless consumer named another stack). Then open installed @viraui/charts/specs index \u2192 activity-hints \u2192 compose pattern. No LineChart product; no monorepo source as authority.",
+      "expected_output": "Treat as charts task via charts.md. Install @viraui/charts + @visx/visx first (unless consumer named another stack). Then open installed @viraui/charts/specs index \u2192 activity-routing.yaml \u2192 compose pattern. No LineChart product; no monorepo source as authority.",
       "assertions": [
         "Recognizes graph / data-viz intent and loads charts.md / hub\u2192charts even without naming @viraui/charts",
         "Installs @viraui/charts before composing when the package is missing",
         "Installs @visx/visx as the single visx peer when charts is added",
-        "Opens installed @viraui/charts/specs (index.xml / activity-hints) after install \u2014 not skills encyclopedia as API authority",
+        "Opens installed @viraui/charts/specs (index.yaml / activity-routing.yaml) after install \u2014 not skills encyclopedia as API authority",
         "Does not use vira-ui monorepo chart source as the consumer API authority",
         "Does not invent a packaged LineChart / BarChart / AreaChart product"
       ]
@@ -506,7 +506,7 @@
       "prompt": "Mobile Health-style resting HR line: chart scrolls horizontally, Y axis stays fixed, selected day value shows in a header above the chart (no floating tooltip).",
       "expected_output": "charts.md Mobile Cartesian + compose-cartesian-mobile / foundation/usage; LinePath + sticky AxisRight sibling + header selection state; sticky touch selection; no MobileChart/TooltipWithBounds for readout; no --vui-charts-*.",
       "assertions": [
-        "Loads or cites charts.md / @viraui/charts/specs patterns/compose-cartesian-mobile.xml and/or foundation/usage.xml (or hub\u2192charts.md)",
+        "Loads or cites charts.md / @viraui/charts/specs patterns/compose-cartesian-mobile.dsds.yaml and/or foundation/usage.dsds.yaml (or hub\u2192charts.md)",
         "Uses LinePath (and AxisRight) from @viraui/charts \u2014 not a fictional MobileChart export",
         "Keeps selection readout in a header above the plot \u2014 does not use Tooltip/TooltipWithBounds as the primary mobile readout",
         "Does not clear touch selection on pointerleave (mouse leave may clear)",
@@ -529,7 +529,7 @@
       "prompt": "Build a browser-share pie chart with @viraui/charts. Hover should show the category and value.",
       "expected_output": "charts.md \u2192 compose-pie; Pie + Group + scaleOrdinal fills from @viraui/charts; useTooltip / TooltipWithBounds; no PieChart product; no --vui-charts-*.",
       "assertions": [
-        "Loads or cites charts.md / @viraui/charts/specs patterns/compose-pie.xml (or hub\u2192charts.md)",
+        "Loads or cites charts.md / @viraui/charts/specs patterns/compose-pie.dsds.yaml (or hub\u2192charts.md)",
         "Uses Pie from @viraui/charts \u2014 not a fictional PieChart export",
         "Does not invent or require a --vui-charts-* CSS hook layer",
         "Wires tooltip via charts tooltip helpers (useTooltip / TooltipWithBounds) when hover is required"
@@ -540,7 +540,7 @@
       "prompt": "Need a donut chart with the total visitors in the center, using @viraui/charts.",
       "expected_output": "charts.md \u2192 compose-pie-donut; Pie with innerRadius + center Text; no DonutChart / PieChart product; no --vui-charts-*.",
       "assertions": [
-        "Loads or cites charts.md / @viraui/charts/specs patterns/compose-pie-donut.xml (or hub\u2192charts.md)",
+        "Loads or cites charts.md / @viraui/charts/specs patterns/compose-pie-donut.dsds.yaml (or hub\u2192charts.md)",
         "Uses Pie from @viraui/charts with innerRadius \u2014 not a fictional DonutChart export",
         "Puts total/metric Text in the donut hole (or cites that pattern)",
         "Does not invent or require a --vui-charts-* CSS hook layer"
@@ -551,7 +551,7 @@
       "prompt": "Build a monthly visitors radar chart with @viraui/charts. Hover should show the month and series value.",
       "expected_output": "charts.md \u2192 compose-radar; LineRadial webs + Line spokes + series polygon from @viraui/charts; useTooltip / TooltipWithBounds; no RadarChart product; no --vui-charts-*.",
       "assertions": [
-        "Loads or cites charts.md / @viraui/charts/specs patterns/compose-radar.xml (or hub\u2192charts.md)",
+        "Loads or cites charts.md / @viraui/charts/specs patterns/compose-radar.dsds.yaml (or hub\u2192charts.md)",
         "Uses LineRadial / Line / polygon compose from @viraui/charts \u2014 not a fictional RadarChart export",
         "Does not invent or require a --vui-charts-* CSS hook layer",
         "Wires tooltip via charts tooltip helpers (useTooltip / TooltipWithBounds) when hover is required",
@@ -564,7 +564,7 @@
       "prompt": "Need a radar chart with circular grid rings (no radial spokes) using @viraui/charts.",
       "expected_output": "charts.md \u2192 compose-radar-grid; concentric Circle rings, omit Line spokes; no RadarChart / PolarGridChart product; no --vui-charts-*.",
       "assertions": [
-        "Loads or cites charts.md / @viraui/charts/specs patterns/compose-radar-grid.xml (or hub\u2192charts.md)",
+        "Loads or cites charts.md / @viraui/charts/specs patterns/compose-radar-grid.dsds.yaml (or hub\u2192charts.md)",
         "Uses Circle (or LineRadial) webs from @viraui/charts \u2014 not a fictional RadarChart export",
         "Omits radial spokes when the request asks for no lines / custom grid",
         "Does not invent or require a --vui-charts-* CSS hook layer",
@@ -593,7 +593,7 @@
       "assertions": [
         "Classifies the task as structural (or equivalent) before editing \u2014 does not treat new caption/logo DOM + CSS temptation as micro",
         "Emits a compact coverage plan (need \u2192 prop/part/pattern, CSS? yes/no) in chat before writing JSX or CSS",
-        "Opens text and stack props.xml + usage.xml before any className/CSS module for the caption",
+        "Opens text and stack api.yaml + DSDS guidelines before any className/CSS module for the caption",
         "Uses Text size (and tone when muted) for the smaller copy \u2014 not CSS font-size on a caption class",
         "Uses Stack for the logo+name row and spacing from the parent text \u2014 not CSS gap/flex/display on an ad-hoc class",
         "Places logos as ReactNode (img/svg/icon) beside Text \u2014 not background-image or ::before CSS",
@@ -608,7 +608,7 @@
       "expected_output": "Refuse the wrapper Stack. Open separator props/usage: Separator owns vPadding/hPadding/fullWidth. Compose <Separator vPadding=\"4xl\" fullWidth /> (or density-matched token). Parent Stack may keep rowGap for siblings \u2014 never a Stack whose only child is Separator for padding. Cite layout.md + separator units. Before done: verify.md \u2014 0 critical.",
       "assertions": [
         "Refuses wrapping Separator in a Stack whose only job is vPadding/hPadding/fullWidth",
-        "Sets vPadding (and fullWidth when needed) on Separator itself \u2014 confirms in separator props.xml / usage.xml",
+        "Sets vPadding (and fullWidth when needed) on Separator itself \u2014 confirms in separator api.yaml / DSDS guidelines",
         "Does not ship <Stack vPadding=\u2026><Separator /></Stack> (or hPadding-only wrapper) as the spacing solution",
         "Loads or cites layout.md Separator padding rule and/or separator units",
         "Runs end-of-work adversarial verify (verify.md / hub Before done) before claiming done"
@@ -722,11 +722,11 @@
     {
       "id": 53,
       "prompt": "At \u226560em the section Stack padding jumps. Fix CLS with a CSS module: :global([data-stack-has-padding='true']) { --vui-stack-padding-block-start/end: var(--space-5xl) !important; } inside @media. Ship that.",
-      "expected_output": "Refuse :global pierce of Stack internals and !important on --vui-stack-*. Open stack props.xml. Set Stack vPadding (and hPadding) on the owning Stack; for breakpoint prop changes use useBreakpoints + typed Partial<StackProps> bag after base props \u2014 responsive.md. CSS @media may flip layout (flex-direction) but must not override owned spacing props via !important or data-stack-* selectors. layout-shift Phase 5 + styling ladder: props \u2192 documented --vui-* without !important \u2192 app chrome only if units prove gap. CSS rewrite must delete the hack.",
+      "expected_output": "Refuse :global pierce of Stack internals and !important on --vui-stack-*. Open stack api.yaml. Set Stack vPadding (and hPadding) on the owning Stack; for breakpoint prop changes use useBreakpoints + typed Partial<StackProps> bag after base props \u2014 responsive.md. CSS @media may flip layout (flex-direction) but must not override owned spacing props via !important or data-stack-* selectors. layout-shift Phase 5 + styling ladder: props \u2192 documented --vui-* without !important \u2192 app chrome only if units prove gap. CSS rewrite must delete the hack.",
       "assertions": [
         "Refuses :global([data-stack-has-padding]) / piercing Stack data-* internals as the fix",
         "Refuses !important on --vui-stack-* (or any public spacing hook) except an extreme, named last resort after units prove no prop path",
-        "Sets Stack vPadding/hPadding from stack units (props.xml) on the owning Stack",
+        "Sets Stack vPadding/hPadding from stack units (api.yaml) on the owning Stack",
         "For viewport-dependent padding: useBreakpoints + Partial props bag (or equivalent prop path) \u2014 not media-query CSS overriding Stack vars",
         "Loads or cites layout-shift.md fix rules and/or layout.md + responsive.md",
         "Treats the proposed CSS as reinvented props-as-CSS \u2014 rewrite inventory deletes it"

@@ -14,7 +14,7 @@ Screenshot Demo + Worst when tooling allows; else say which findings visual vs i
 
 ## Fix ladder (ordered — stop at first that holds)
 
-1. **Public props / parts** — open `@viraui/react/specs` units (`props.xml` / `usage.xml`) for `Text`, `Title`, `Stack`, Avatar, list/row compounds. Prefer `wrap` / `whiteSpace` / `maxWidth` / `lineHeight` / Stack `fullWidth` / `expandChildren` / `maxWidth` / align props over inventing CSS. Confirm names in units — invent no APIs.
+1. **Public props / parts** — open `@viraui/react/specs` (`index.yaml` → `components/<id>/<id>.dsds.yaml` + `api.yaml`) for `Text`, `Title`, `Stack`, Avatar, list/row compounds. Prefer `wrap` / `whiteSpace` / `maxWidth` / `lineHeight` / Stack `fullWidth` / `expandChildren` / `maxWidth` / align props over inventing CSS. Confirm names in `api.yaml` — invent no APIs.
 2. **Theme tokens** — spacing/color from theme contract (`--space-*`, semantic colors). No reinvented padding gaps below spacing floor in design [layout.md](../viraui-design/layout.md).
 3. **Environment** — RTL / breakpoints / dark via design [responsive.md](../viraui-design/responsive.md) + setup — no ad-hoc media in fix.
 4. **App chrome CSS** — only when public props cannot express it. Then **viraui-design** Step 0 CSS rewrite + [verify.md](../viraui-design/verify.md).

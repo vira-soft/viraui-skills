@@ -8,7 +8,7 @@ Prefer [vira-map.md](vira-map.md) for known Vira widgets. Omit attrs Base UI alr
 
 ## Checklist
 
-1. Confirm control **not** in [vira-map.md](vira-map.md) + specs `a11y.xml` / `meta.xml`.
+1. Confirm control **not** in [vira-map.md](vira-map.md) + specs `components/<id>/<id>.dsds.yaml` (`accessibility` / guidelines).
 2. Read rendered `aria-*` (not JSX alone).
 3. Fetch only matching pattern URLs from table.
 4. Attr duplicates Base UI chrome → fail “add” recommendation; fix via compose.

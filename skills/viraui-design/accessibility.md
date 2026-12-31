@@ -8,7 +8,7 @@ Follow [APG Read Me First](https://www.w3.org/WAI/ARIA/apg/practices/read-me-fir
 
 ## Before adding `role` or `aria-*`
 
-1. Read surface specs `a11y.xml` (+ `meta` / `props`) + types/source if unsure.
+1. Read surface DSDS document (accessibility + guidelines) + `api.yaml` + types/source if unsure.
 2. Base UI or Vira already emit role/state → **omit** (`role`, `aria-pressed`, `aria-expanded`, `aria-selected`, `aria-checked`, `aria-haspopup`, `aria-controls`, `aria-modal`).
 3. Add only consumer-owned names, landmarks, page status.
 
@@ -89,9 +89,9 @@ Rule: meaning → correct element → `render` that host. Confirm defaults/don�
 
 ## Buttons, forms, overlays, decorative
 
-Disabled Button family (`Button` / `IconButton` / `ToggleButton` / `ToggleTextButton`, and `Tabs.Tab` chrome) stays in the tab order by default (`focusableWhenDisabled` true → `aria-disabled`). Opt out with `focusableWhenDisabled={false}`. Confirm surface `a11y.xml`.
+Disabled Button family (`Button` / `IconButton` / `ToggleButton` / `ToggleTextButton`, and `Tabs.Tab` chrome) stays in the tab order by default (`focusableWhenDisabled` true → `aria-disabled`). Opt out with `focusableWhenDisabled={false}`. Confirm surface DSDS document.
 
-Confirm labels, Field ownership, Dialog/Popover titles, decorative `aria-hidden` in target surface `a11y.xml` / `usage.xml`. Don't invent widget ARIA from APG samples.
+Confirm labels, Field ownership, Dialog/Popover titles, decorative `aria-hidden` in target surface DSDS document + `api.yaml`. Don't invent widget ARIA from APG samples.
 
 ## Gotchas
 

@@ -11,7 +11,7 @@ Editing preflight `data-*` (or the skill map for them)? **Same change** update e
 ## Required same-change set
 
 1. Effect CSS under `packages/react/src/core/preflight/` (+ `preflight.css` import if new module)
-2. `packages/react/src/core/specs/attributes.xml` (+ related core units when relevant)
+2. `packages/react/src/core/specs/attributes.dsds.yaml` (+ related DSDS foundation documents when relevant)
 3. `skills/viraui-design/custom-attributes.md` (when/how map) — **always** for consumer-facing add/change/remove
 4. `skills/viraui-setup/preflight.md` when bootstrap/attr tables change
 
@@ -23,4 +23,4 @@ Editing preflight `data-*` (or the skill map for them)? **Same change** update e
 
 ## Before done
 
-Diff preflight `[data-*]` selectors vs `core/specs/attributes.xml` + `custom-attributes.md`. No stale rows.
+Diff preflight `[data-*]` selectors vs `core/specs/attributes.dsds.yaml` + `custom-attributes.md`. No stale rows.

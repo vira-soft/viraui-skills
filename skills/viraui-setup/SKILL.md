@@ -22,7 +22,7 @@ metadata:
 
 Consumer bootstrap for `@viraui/react`. Load when setup, theme, preflight, or root-provider symptoms match — **not** for routine UI compose (→ **viraui-design**). Portable across Agent Skills hosts via `npx skills add vira-soft/viraui-skills`.
 
-Durable bootstrap facts → `@viraui/react/specs/foundation/bootstrap.xml`. This hub = thin checklist + router.
+Durable bootstrap facts → `@viraui/react/specs/foundation/bootstrap.dsds.yaml`. This hub = thin checklist + router.
 
 ## Before anything — skills update gate
 
@@ -53,12 +53,12 @@ Routine UI compose → **viraui-design**. Chart compose after packages exist →
 
 | User intent                                        | Read                                                                                                                                     |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Install packages / first-time bootstrap            | [bootstrap.md](bootstrap.md) + `foundation/bootstrap.xml`, then [theme.md](theme.md)                                                     |
-| Charts / data-viz intent during bootstrap          | [bootstrap.md](bootstrap.md) — **ask** first; yes → `@viraui/charts` + `@visx/visx`; compose → design charts.md → `@viraui/charts/specs` |
-| Install or skip `@viraui/icons` / other icon libs  | [bootstrap.md](bootstrap.md) + bootstrap.xml                                                                                             |
+| Install packages / first-time bootstrap            | [bootstrap.md](bootstrap.md) + `foundation/bootstrap.dsds.yaml`, then [theme.md](theme.md)                                                |
+| Charts / data-viz intent during bootstrap          | [bootstrap.md](bootstrap.md) — **ask** first; yes → `@viraui/charts` + `@visx/visx`; compose → design charts.md → `@viraui/charts/specs/index.yaml` |
+| Install or skip `@viraui/icons` / other icon libs  | [bootstrap.md](bootstrap.md) + bootstrap.dsds.yaml                                                                                       |
 | Install or refresh agent skills                    | Hub + **ask**, then paste [agents-project-note.md](agents-project-note.md) into `AGENTS.md` only after yes                               |
 | Next.js / Remix / Astro / Vite import sites        | [frameworks.md](frameworks.md)                                                                                                           |
-| Toast / Dialog / Tooltip root providers            | [bootstrap.md](bootstrap.md) + bootstrap.xml `root_providers` + [frameworks.md](frameworks.md)                                           |
+| Toast / Dialog / Tooltip root providers            | [bootstrap.md](bootstrap.md) + bootstrap.dsds.yaml `root_providers` + [frameworks.md](frameworks.md)                                     |
 | Default vs App Studio / custom theme               | [theme.md](theme.md) — **ask before** foundation or font installs                                                                        |
 | Custom theme or token overrides                    | [theme.md](theme.md)                                                                                                                     |
 | Foundation preset or brand export                  | [foundation-exports.md](foundation-exports.md) (only after default answer)                                                               |
@@ -76,13 +76,13 @@ Routine UI compose → **viraui-design**. Chart compose after packages exist →
 7. `@viraui/react/preflight.css` after theme + fonts — [preflight.md](preflight.md).
 8. Tailwind/Bootstrap/other reset present → **warn**, **ask**, prefer omit third-party preflight — [css-framework-coexistence.md](css-framework-coexistence.md).
 9. Bootstrap = JS side-effect imports in app root — never CSS `@import` — [frameworks.md](frameworks.md).
-10. Root overlay providers (`Dialog` + indent, `Tooltip`, `Toast` + viewport) — `foundation/bootstrap.xml`.
+10. Root overlay providers (`Dialog` + indent, `Tooltip`, `Toast` + viewport) — `foundation/bootstrap.dsds.yaml`.
 11. Components from `@viraui/react` root only.
 12. `data-mode` on `<html>` or wrapper when using explicit light/dark/inverted.
 
 ## Package specs (authoritative)
 
-After `@viraui/react` is installed: `PROTOCOL.md`, `index.xml`, `foundation/bootstrap.xml`, `theme-topics.xml`, `attributes.xml` under `@viraui/react/specs/*` (`node_modules/.../dist/specs/`). Do **not** shell-parse `dist/components/**` or `*.d.ts` for bootstrap discovery. Charts after yes → also `@viraui/charts/specs/foundation/bootstrap.xml`. Presets → [foundation-exports.md](foundation-exports.md) only after default theme answer.
+After `@viraui/react` is installed: `PROTOCOL.md`, `index.yaml`, `activity-routing.yaml`, `foundation/bootstrap.dsds.yaml`, `foundation/theme-topics.dsds.yaml`, `foundation/attributes.dsds.yaml` under `@viraui/react/specs/*` (`node_modules/.../dist/specs/`). Do **not** shell-parse `dist/components/**` or `*.d.ts` for bootstrap discovery. Charts after yes → `@viraui/charts/specs/index.yaml` → `activity-routing.yaml` → `foundation/bootstrap.dsds.yaml`. Presets → [foundation-exports.md](foundation-exports.md) only after default theme answer.
 
 ## Red flags — STOP
 
@@ -98,7 +98,7 @@ After `@viraui/react` is installed: `PROTOCOL.md`, `index.xml`, `foundation/boot
 | “Must install `@viraui/icons`”             | Optional; any ReactNode in slots                                                    |
 | “Silent-paste project note into AGENTS.md” | Ask first; paste `agents-project-note` only after yes                               |
 | “Skip charts ask” / “every `@visx/<pkg>`”  | Ask early; yes → `@viraui/charts` + `@visx/visx` only; compose via design charts.md |
-| “Guess Remix entry” / “prose-only done”    | [frameworks.md](frameworks.md) + bootstrap.xml; end with setup-recap table          |
+| “Guess Remix entry” / “prose-only done”    | [frameworks.md](frameworks.md) + bootstrap.dsds.yaml; end with setup-recap table    |
 
 ## Out of scope
 

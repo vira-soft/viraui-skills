@@ -39,11 +39,23 @@ Each skill is a thin `SKILL.md` action hub plus sibling reference markdown files
 After your app installs `@viraui/react`, agents read package specs from `node_modules`:
 
 - `@viraui/react/specs/PROTOCOL.md`
-- `@viraui/react/specs/index.xml` + `activity-hints.xml`
-- `@viraui/react/specs/components/<id>/*.xml`
-- `@viraui/react/specs/foundation/*.xml`
+- `@viraui/react/specs/index.yaml` + `activity-routing.yaml`
+- `@viraui/react/specs/components/<id>/<id>.dsds.yaml` + generated `api.yaml`
+- `@viraui/react/specs/foundation/*.dsds.yaml`
 
-On disk: `node_modules/@viraui/react/dist/specs/…`. Types/source verify after units — never first discovery via shell-parse of `dist/components/**` or `*.d.ts`.
+On disk: `node_modules/@viraui/react/dist/specs/…`. Types/source verify after DSDS documents + `api.yaml` — never first discovery via shell-parse of `dist/components/**` or `*.d.ts`.
+
+## Map drift check
+
+`component-matrix.md`, `vira-map.md`, and `charts.md` ids must match the generated `index.yaml` of the installed/built package. Run:
+
+```bash
+pnpm run check:spec-maps
+# or point at explicit indexes:
+node scripts/check-spec-maps.mjs --react-index path/to/react/index.yaml --charts-index path/to/charts/index.yaml
+```
+
+The script auto-discovers `node_modules/@viraui/{react,charts}/dist/specs/index.yaml` (and the sibling monorepo `../vira-ui/packages/*/dist/specs/index.yaml` when present). It skips a package only when no index can be found; an explicit missing `--*-index` path fails.
 
 `viraui-design` auto-loads on UI task fit even when the user never names the skill; when it composes a screen it loads `viraui-motion` (hub, then matching ref). `viraui-setup` loads for setup/bootstrap symptoms only; `viraui-a11y` loads on audit/debug ask (or from `viraui-design` accessibility). `viraui-breakui` loads on stress-test / worst-case data asks — not on ordinary compose.
 

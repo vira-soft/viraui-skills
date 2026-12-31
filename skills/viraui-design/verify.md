@@ -28,13 +28,13 @@ For each declaration, write one line:
 | e.g. `gap: 1rem`                      | Stack `rowGap` / `columnGap`    | **delete** CSS; use prop     |
 | e.g. `letter-spacing`                 | Text `tracking`                 | **delete** CSS; use prop     |
 | e.g. page backdrop blur               | app chrome (system doesn't own) | keep — justify               |
-| e.g. mock-matched Button radius tweak | consumer **expressly asked**    | keep — cite ask; units first |
+| e.g. mock-matched Button radius tweak | consumer **expressly asked**    | keep — cite ask; docs first  |
 
 Rules:
 
 - Public prop / part / layout pattern covers it → **delete** CSS; apply prop/part. Leftover = **critical**.
 - Documented `--vui-*` covers it → set hook; drop reinvented raw CSS.
-- `:global(…)` into Stack/`data-stack-*` / other Vira internals, or `!important` on `--vui-*` / theme spacing → **critical** unless ship report names extreme last resort after units proved no prop path (almost never for padding/gap/CLS).
+- `:global(…)` into Stack/`data-stack-*` / other Vira internals, or `!important` on `--vui-*` / theme spacing → **critical** unless ship report names extreme last resort after DSDS docs + `api.yaml` proved no prop path (almost never for padding/gap/CLS).
 - Else keep only as **app chrome** or **explicit consumer ask** — name which in ship report.
 - Empty inventory (`none`) is fine when no custom CSS was added.
 - Skipping this table (mental skim) = fail — same as skipping ship report.
@@ -44,12 +44,12 @@ Rules:
 ### Discovery / authority
 
 - [ ] **Size gate** cited; if `structural` → compact **coverage plan** before first edit (need → prop/part/pattern | CSS?); if `micro` → `skipped — micro` (prop/copy only, no new DOM/CSS). Logo+label / new caption DOM / any new CSS = structural. Missing plan on structural = critical.
-- [ ] Specs **index-first** for every Vira surface touched (`index.xml` / `@viraui/react/specs` → scoped units). Charts / data viz → `@viraui/charts/specs` via [charts.md](charts.md) (install `@viraui/charts` + `@visx/visx` first if missing). No first discovery via `ls` / `rg` / `grep` on `dist/components/**` or `*.d.ts` trees.
-- [ ] **Compose-with:** `props.xml` + `usage.xml` opened **before** any CSS module / utility / size-fill `className` on those Vira roots. No “I already know this control — style first.” Unsolicited reshape CSS forbidden; consumer-requested overrides still need units first.
+- [ ] Specs **index-first** for every Vira surface touched (`@viraui/react/specs/index.yaml` → `activity-routing.yaml` → scoped DSDS document + `api.yaml`). Charts / data viz → `@viraui/charts/specs` via [charts.md](charts.md) (install `@viraui/charts` + `@visx/visx` first if missing). No first discovery via `ls` / `rg` / `grep` on `dist/components/**` or `*.d.ts` trees.
+- [ ] **Compose-with:** `api.yaml` + DSDS document opened **before** any CSS module / utility / size-fill `className` on those Vira roots. No “I already know this control — style first.” Unsolicited reshape CSS forbidden; consumer-requested overrides still need docs first.
 - [ ] No invented props, parts, hooks, or CSS prefixes. Stories are examples only — never API authority.
-- [ ] Surfaces with `meta.xml` `<base_ui>`: Base UI API checked after Vira `props` — no invented pass-through; no assumed 1:1 wrap/regroup; ask if still unsure.
-- [ ] `usage.xml` **do/dont** read for each touched surface — no CSS that listed dont forbids.
-- [ ] Types/source opened only to **verify** after units, not to browse API.
+- [ ] Surfaces whose DSDS document links Base UI (`refs`): Base UI API checked after Vira `api.yaml` + DSDS document — no invented pass-through; no assumed 1:1 wrap/regroup; ask if still unsure.
+- [ ] DSDS document **do/dont** read for each touched surface — no CSS that listed dont forbids.
+- [ ] Types/source opened only to **verify** after DSDS documents + `api.yaml`, not to browse API.
 
 Depth → [discovery.md](discovery.md).
 
@@ -59,7 +59,7 @@ Depth → [discovery.md](discovery.md).
 - [ ] Icon-only controls use icon slots + accessible name — never `children` on `IconButton` / `IconButtonLink` / `ToggleButton`.
 - [ ] Icons in slots omit `size` / `width` / `height` unless expressly overriding host/library default ([icons.md](icons.md)).
 - [ ] Imports from `@viraui/react` root (icons: any `ReactNode` in slots — [icons.md](icons.md)).
-- [ ] No custom CSS reinventing public prop on same root (`letter-spacing`→`tracking`, `text-transform`→`transform`, gap/padding→layout props, etc.) — `props.xml` opened first.
+- [ ] No custom CSS reinventing public prop on same root (`letter-spacing`→`tracking`, `text-transform`→`transform`, gap/padding→layout props, etc.) — `api.yaml` opened first.
 
 ### Layout
 
@@ -69,9 +69,9 @@ Depth → [discovery.md](discovery.md).
 - [ ] **Scale floor:** container gap/padding is `m` or larger (sections `l`/`xl`, fields & cards `m`). `s` only for tight in-row clusters, `xs`/`2xs` only for optical micro pairs — never as container gap/padding ([layout.md](layout.md)). Scan every `rowGap`/`columnGap`/`hPadding`/`vPadding`/Masonry `gap` in diff.
 - [ ] No CSS `gap`/`padding` on Stack / Surface / Grid / Masonry / Bleed roots.
 - [ ] **No** `style` / CSS `paddingBlock*` / `paddingInline*` / side paddings on roots that own `hPadding`/`vPadding` — one-sided inset → tuples (`vPadding={[0, 'l']}`, …) with space tokens, not raw `1rem` ([layout.md](layout.md)).
-- [ ] **No** wrapper `Stack` whose only job is `vPadding`/`hPadding`/`fullWidth` around `Separator` — those props live on Separator ([layout.md](layout.md) + `separator` units).
+- [ ] **No** wrapper `Stack` whose only job is `vPadding`/`hPadding`/`fullWidth` around `Separator` — those props live on Separator ([layout.md](layout.md) + `separator` DSDS doc + `api.yaml`).
 - [ ] Stack content-position align uses **`safe …`** by default (`hAlign`/`vAlign` e.g. `safe center`, `safe end`) — not bare `center`/`end` when centering/ending. **No** `style`/`justifyContent`/`alignItems` / CSS module whose only job is `safe` flex alignment ([layout.md](layout.md)). `stretch` / `space-*` / `initial` stay bare.
-- [ ] **No** invented `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill `className` (`.Social`, `.Submit`, `.fullWidth`, …) on Stack or **any** Vira control — including fixed-size `IconButton` where it would do nothing. Both-axes fill → Stack `fullWidth` / `fullHeight` / `expandChildren` + `hAlign`/`vAlign="stretch"` (Stack `patterns.xml`) or control’s own `fullWidth` ([layout.md](layout.md)). Scan CSS modules / inline `style` in diff for this.
+- [ ] **No** invented `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill `className` (`.Social`, `.Submit`, `.fullWidth`, …) on Stack or **any** Vira control — including fixed-size `IconButton` where it would do nothing. Both-axes fill → Stack `fullWidth` / `fullHeight` / `expandChildren` + `hAlign`/`vAlign="stretch"` (Stack DSDS document) or control’s own `fullWidth` ([layout.md](layout.md)). Scan CSS modules / inline `style` in diff for this.
 
 Depth → [layout.md](layout.md).
 
@@ -89,12 +89,12 @@ Depth → [responsive.md](responsive.md).
 ### Styling / attributes — useless custom CSS = critical
 
 - [ ] **CSS rewrite inventory** completed for final diff (table above) — not mental skim.
-- [ ] **No useless custom CSS** on Vira roots: every new module/utility either (a) sets documented `--vui-*` after units proved gap, (b) is **app chrome** system doesn't own, or (c) is override consumer **expressly asked** for. Otherwise delete and use props.
+- [ ] **No useless custom CSS** on Vira roots: every new module/utility either (a) sets documented `--vui-*` after DSDS docs + `api.yaml` proved gap, (b) is **app chrome** system doesn't own, or (c) is override consumer **expressly asked** for. Otherwise delete and use props.
 - [ ] Reinvented props-as-CSS count = **0** (gap/padding/width/height/letter-spacing/text-transform/line-height/max-width/list-style/…).
 - [ ] No `:global` pierce into Stack/`data-stack-*` (or sibling Vira internals); no `!important` on `--vui-*` / theme spacing except extreme last resort named in ship report — [layout-shift.md](layout-shift.md) / [styling.md](styling.md).
 - [ ] No invented `--vui-*`; no consumer `--__*`. Confirm `shared_contract` before any public CSS hook.
 - [ ] No hand-rolled elevation/`box-shadow` when Elevator / documented elevation applies; no `z-index` > 4 for app UI.
-- [ ] Consumer `data-*` only from [custom-attributes.md](custom-attributes.md) / foundation attributes units.
+- [ ] Consumer `data-*` only from [custom-attributes.md](custom-attributes.md) / `foundation/attributes.dsds.yaml`.
 - [ ] No reinvent of preflight typography/list/table chrome unless consumer expressly asked — [preflight-baseline.md](preflight-baseline.md).
 
 Depth → [styling.md](styling.md), [preflight-baseline.md](preflight-baseline.md).
@@ -125,7 +125,7 @@ Depth → [accessibility.md](accessibility.md).
 
 ### Compounds (if touched)
 
-- [ ] Parts match specs `meta` / `patterns` — no invented compound names.
+- [ ] Parts match DSDS document / `api.yaml` — no invented compound names.
 - [ ] Field ownership correct; overlays have required titles/names.
 
 Depth → [composition.md](composition.md).
@@ -133,7 +133,7 @@ Depth → [composition.md](composition.md).
 ### Charts (if graph / plot / data viz / `@viraui/charts`)
 
 - [ ] [charts.md](charts.md) loaded; `@viraui/charts` + `@visx/visx` present (installed this task if missing).
-- [ ] Authority = installed `@viraui/charts/specs` index → activity-hints → units — not skill encyclopedia / monorepo clone / `*.d.ts` first.
+- [ ] Authority = installed `@viraui/charts/specs` `index.yaml` → `activity-routing.yaml` → DSDS documents + `api.yaml` — not skill encyclopedia / monorepo clone / `*.d.ts` first.
 - [ ] No packaged `LineChart` / `BarChart` / `PieChart` / `DonutChart` / `RadarChart` / `ResponsiveChart`; no `--vui-charts-*` / `ChartRoot`.
 - [ ] Name collisions (`Text` / `Stack` / `Grid`) aliased vs `@viraui/react` when both appear.
 - [ ] Parent-fill charts use `ParentSize` / `useParentSize` when brief requires resize — not hard-coded svg only.
@@ -143,7 +143,7 @@ Depth → [charts.md](charts.md).
 ### Layout shift (if media / async / skeleton / live numbers / CLS ask)
 
 - [ ] [layout-shift.md](layout-shift.md) loaded when images, embeds, skeletons, async sections, live counts, or label-swapping controls are in the tree — **or** when the user asked CLS / jumpy / layout-shift audit.
-- [ ] Final size reserved before content arrives (`AspectRatio` on media child / intrinsic dimensions; prefer `Skeleton.Overlay` over real trees; tabular-nums / reserved width; stable field helper/`error` line) — confirm units.
+- [ ] Final size reserved before content arrives (`AspectRatio` on media child / intrinsic dimensions; prefer `Skeleton.Overlay` over real trees; tabular-nums / reserved width; stable field helper/`error` line) — confirm DSDS doc + `api.yaml`.
 - [ ] **No** hide / fade / delay / blanket `min-height: 100vh` to mask a shift.
 - [ ] Hunt mode: slow+cold+two widths; causes from [layout-shift-catalog.md](layout-shift-catalog.md); measure via **IDE/agent browser first**; `shifts.cjs` only from a disposable temp dir if needed; expected user motion ≠ shift.
 - [ ] Hunt cleanup: tooling gone (deps/scripts/config/auth); **before/after proof videos** (or screenshots) saved **in the consumer** under `out/layout-shift/` (or named path) and cited ([layout-shift.md](layout-shift.md) Phase 7).
@@ -159,7 +159,7 @@ Copy + fill. Omit = fail (don't claim done).
 ## Adversarial verify
 
 - coverage plan: yes — summary of need→prop/part rows | skipped — micro | **missing on structural = critical**
-- specs/units: …
+- specs: index.yaml → activity-routing → DSDS docs + api.yaml …
 - CSS rewrite inventory: none | declaration → prop/part/--vui-*/justify/delete (every new CSS/utility/style)
 - custom CSS on Vira roots kept: none | list + why (app chrome / explicit ask only)
 - reinvented props-as-CSS: 0

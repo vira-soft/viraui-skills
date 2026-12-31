@@ -2,7 +2,7 @@
 
 **When to read:** quick intent → public component id. **Not** API authority.
 
-Confirm candidate in `@viraui/react/specs/index.xml`, then open that surface’s units (`meta` → `props` → …). Discovery order → [discovery.md](discovery.md).
+Confirm candidate in `@viraui/react/specs/index.yaml`, then open that surface’s DSDS document (`components/<id>/<id>.dsds.yaml`) + generated `api.yaml` for props/hooks. Discovery order → [discovery.md](discovery.md).
 
 Ids below are package folder/index ids (co-located exports share parent folder — e.g. `ButtonLink` → `button`).
 
@@ -112,7 +112,7 @@ Icons/glyphs/icon slots (any library) → [icons.md](icons.md).
 
 ## Effects (decorative)
 
-Use sparingly — `Glow`, `Beam`, `StaticNoise`, `ProgressiveBlur`, `MagicWave` are GPU/memory/CPU-heavy and hurt performance when stacked or repeated. Prefer **one focal effect per view**; confirm do/dont in that component’s `usage.xml`.
+Use sparingly — `Glow`, `Beam`, `StaticNoise`, `ProgressiveBlur`, `MagicWave` are GPU/memory/CPU-heavy and hurt performance when stacked or repeated. Prefer **one focal effect per view**; confirm do/dont in that component’s DSDS document.
 
 | Need                            | Component         | Specs id           |
 | ------------------------------- | ----------------- | ------------------ |
@@ -128,19 +128,19 @@ When public `@viraui/react` component is added/changed/removed, update this inte
 
 ## Charts / data viz
 
-Not `@viraui/react` folder. Intent “line/bar/area/pie/radar chart/graph/plot/data viz/visualize metrics” (even without naming package) → skill [charts.md](charts.md). Missing `@viraui/charts` → install + `@visx/visx` first. Authority = installed `@viraui/charts/specs` (`index.xml` + `patterns/compose-*`/domain units). Compose primitives; no packaged `LineChart`/`AreaChart`/`BarChart`. Collisions: charts `Text`/`Stack`/`Grid` ≠ react layout/type.
+Not `@viraui/react` folder. Intent “line/bar/area/pie/radar chart/graph/plot/data viz/visualize metrics” (even without naming package) → skill [charts.md](charts.md). Missing `@viraui/charts` → install + `@visx/visx` first. Authority = installed `@viraui/charts/specs` (`index.yaml` → `activity-routing.yaml` → `patterns/compose-*.dsds.yaml` / domain DSDS + `api.yaml`). Compose primitives; no packaged `LineChart`/`AreaChart`/`BarChart`. Collisions: charts `Text`/`Stack`/`Grid` ≠ react layout/type.
 
 ## Gotchas
 
 | Mistake                                        | Use instead                              |
 | ---------------------------------------------- | ---------------------------------------- |
-| Treating this matrix as props authority        | Specs units + types after units          |
+| Treating this matrix as props authority        | DSDS document + `api.yaml` + types verify |
 | `Button` with icon only                        | `IconButton` + `aria-label`              |
 | `Surface elevation={…}`                        | `Elevator` around `Surface`              |
 | Raw html + `display:flex`/`grid`/CSS `columns` | `Stack`/`Grid`/`Masonry`                 |
-| Invented props from stories                    | Specs `meta`/`props`/`patterns` + source |
+| Invented props from stories                    | DSDS document + `api.yaml` + source      |
 | Packaged `LineChart` from `@viraui/charts`     | Compose `LinePath` + scales in app code  |
 
 ## Machine catalog
 
-`@viraui/react/catalog.json` is small tooling index. Narrative discovery uses `@viraui/react/specs/index.xml` + units.
+`@viraui/react/catalog.json` is small tooling index. Narrative discovery uses `@viraui/react/specs/index.yaml` → DSDS document + `api.yaml`.

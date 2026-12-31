@@ -1,6 +1,6 @@
 # Typography (readable measure)
 
-**When to read:** body/heading copy that wraps — `Text`, `Title`, `Prose`, bare HTML `p`/`h*`, hero blurbs, empty states, docs/privacy walls. Prop names / defaults → package specs units (`text` / `title` / `prose` / `stack`). This page = **discipline only**.
+**When to read:** body/heading copy that wraps — `Text`, `Title`, `Prose`, bare HTML `p`/`h*`, hero blurbs, empty states, docs/privacy walls. Prop names / defaults → package `api.yaml` + DSDS documents (`text` / `title` / `prose` / `stack`). This page = **discipline only**.
 
 ## Goal
 
@@ -187,7 +187,7 @@ Preflight already styles bare `p` / inline chrome — [preflight-baseline.md](pr
 
 ## Checklist
 
-- [ ] Opened `text` / `title` / `prose` (and Stack if shell) `props.xml` + `usage.xml`
+- [ ] Opened `text` / `title` / `prose` (and Stack if shell) DSDS document + `api.yaml`
 - [ ] UI short copy capped ~10–12 words/line; `maxWidth` / Stack **scaled to `size`** (smaller → narrower) — not full-bleed
 - [ ] `lineHeight` matched to size/context (Title in Prose → `s`)
 - [ ] Default `wrap` is `pretty`; short even-rag blocks use `wrap="balance"`; metrics use `whiteSpace="nowrap"`

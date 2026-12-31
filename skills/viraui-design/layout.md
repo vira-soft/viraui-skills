@@ -2,7 +2,7 @@
 
 **When to read:** any compose that uses `Stack`, `Surface`, `Grid`, `Masonry`, `Bleed`, `AspectRatio`, `ScrollArea`, `Prose`, or other Vira layout roots — including page/section flex, panels, galleries, articles, and container queries. Media/`AspectRatio` + async placeholders → also [layout-shift.md](layout-shift.md).
 
-Exact prop names/defaults → `components/<id>/props.xml` (+ types verify). Multi-surface screen recipes → `@viraui/react/specs/patterns/*` (`compose-layout-first`, `settings-*`, `card-grid`, …). Stack-owned fill / Surface-render / page-chrome / equal-width → `components/stack/patterns.xml` (+ stack `usage`). Activity `compose-layout`. Discipline only.
+Exact prop names/defaults → `components/<id>/api.yaml` (+ DSDS document + types verify). Multi-surface screen recipes → `@viraui/react/specs/patterns/*.dsds.yaml` (`compose-layout-first`, `settings-*`, `card-grid`, …). Stack-owned fill / Surface-render / page-chrome / equal-width → `components/stack/stack.dsds.yaml` (+ `components/stack/api.yaml`). Activity `compose-layout`. Discipline only.
 
 ## Density (required)
 
@@ -20,7 +20,7 @@ Compose layout primitives → density clear?
 
 ### Scale floor (required — read before picking a token)
 
-Theme space scale: `2xs` 2px·`xs` 4px·`s` 8px·`m` 16px · `l` 24px · `xl` 32px · … (confirm in theme / units).
+Theme space scale: `2xs` 2px·`xs` 4px·`s` 8px·`m` 16px · `l` 24px · `xl` 32px · … (confirm in theme / DSDS docs + `api.yaml`).
 
 `m` is baseline. Values below `m` = **exceptions, not defaults**. Picking `xs` / `2xs` for container spacing is #1 cause of cramped, muddy layouts — whitespace makes hierarchy readable.
 
@@ -54,14 +54,14 @@ Nested: outer section often one step larger than inner cluster; still props-only
 
 ## Per-component spacing props
 
-Confirm names in units. Don't invent CSS `gap`/`padding` on these roots.
+Confirm names in `api.yaml` + DSDS document. Don't invent CSS `gap`/`padding` on these roots.
 
 | Component   | Set when that component owns layout                                                                                                   |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | `Stack`     | `rowGap` / `columnGap`, `hPadding` / `vPadding`, `hAlign` / `vAlign` when alignment matters                                           |
 | `Surface`   | `hPadding` / `vPadding` (inset); nest `Stack`/`Grid` for child gaps                                                                   |
 | `Grid`      | `rowGap` / `columnGap`, `hPadding` / `vPadding`                                                                                       |
-| `Separator` | `hPadding` / `vPadding` (and `fullWidth` when needed) on the Separator — **never** a wrapper Stack whose only job is padding the line; mid-line label = `children` + default `gap="m"` + `contentAlign` `start`/`center`/`end` (horizontal CQ-collapses under 30em; vertical `contentOrientation` `follow`/`upright`) — see `separator` units |
+| `Separator` | `hPadding` / `vPadding` (and `fullWidth` when needed) on the Separator — **never** a wrapper Stack whose only job is padding the line; mid-line label = `children` + default `gap="m"` + `contentAlign` `start`/`center`/`end` (horizontal CQ-collapses under 30em; vertical `contentOrientation` `follow`/`upright`) — see `separator` DSDS doc + `api.yaml` |
 | `Masonry`   | `gap` (columns + within-column spacing) — density maps onto `gap`                                                                     |
 | `Bleed`     | `amount` when escaping matching padding                                                                                               |
 
@@ -69,7 +69,7 @@ Confirm names in units. Don't invent CSS `gap`/`padding` on these roots.
 
 ### Axis padding tuples (required)
 
-`hPadding` / `vPadding` accept **one token** (both sides) **or** `[start, end]` tuple. One side only → tuple with `0` on empty side. Confirm in that surface’s `props.xml` (Stack, Surface, Grid, Separator, Text, Title, …).
+`hPadding` / `vPadding` accept **one token** (both sides) **or** `[start, end]` tuple. One side only → tuple with `0` on empty side. Confirm in that surface’s `api.yaml` + DSDS document (Stack, Surface, Grid, Separator, Text, Title, …).
 
 **Hard rule:** never invent `padding` / `paddingBlock*` / `paddingInline*` / `paddingTop` / `paddingBottom` / … via `style` or CSS module on Vira root that owns `hPadding`/`vPadding`. Use space tokens (`'l'`), not raw `1rem`. Also never pierce child Stacks with `:global([data-stack-…])` or `--vui-stack-padding-* !important` — set props on the **owning** Stack; breakpoint padding → `useBreakpoints` + `Partial` bag ([responsive.md](responsive.md), [layout-shift.md](layout-shift.md)).
 
@@ -91,7 +91,7 @@ Confirm names in units. Don't invent CSS `gap`/`padding` on these roots.
 
 ```text
 Need inset on only one logical side?
-  yes → open props.xml for that root
+  yes → open api.yaml + DSDS doc for that root
        block axis → vPadding={[start, end]}   e.g. bottom only: vPadding={[0, 'l']}
        inline axis → hPadding={[start, end]}  e.g. end only:   hPadding={[0, 'm']}
   no  → single token: hPadding="m" / vPadding="m"
@@ -124,7 +124,7 @@ Need inset on only one logical side?
 
 ## Alignment (`hAlign` / `vAlign`) — prefer `safe` (required)
 
-`hAlign` / `vAlign` accept full CSS `justify-content` / `align-items` values (which property maps depends on `direction`) — including overflow-position keywords (`safe` / `unsafe`). Confirm in stack `props.xml`.
+`hAlign` / `vAlign` accept full CSS `justify-content` / `align-items` values (which property maps depends on `direction`) — including overflow-position keywords (`safe` / `unsafe`). Confirm in stack `api.yaml` + DSDS document.
 
 **Hard rule:** never invent `style` / CSS module / Tailwind for `justify-content` / `align-items` / `place-content` on Stack when `hAlign`/`vAlign` cover it — including solely to write `safe center`.
 
@@ -164,7 +164,7 @@ Applies whether CSS would work **or do nothing**. Fixed-size controls (e.g. squa
 
 Encapsulated Vira controls (Button family, Chip, Badge, Avatar/AvatarGroup, Switch/Checkbox/Radio wrappers + controls, ToggleGroup, OTPField input slots, Spinner, IconMeter, Interpolator, Odometer) already set `flex-shrink: 0` in component CSS — no app shrink CSS needed; wrapping field rows stay shrinkable so labels can wrap.
 
-Canonical both-axes recipes → Stack `patterns.xml` + `usage` (not core `patterns/*`). Open those units when urge is `height: 100%` / `width: 100%` on Stack or children.
+Canonical both-axes recipes → Stack DSDS document (`components/stack/stack.dsds.yaml`) + `api.yaml` (not core `patterns/*`). Open those docs when urge is `height: 100%` / `width: 100%` on Stack or children.
 
 ### Canonical: children fill both axes (memorize)
 
@@ -195,16 +195,16 @@ Parent must already be sized (viewport shell, `fullHeight` ancestor, CSS `min-bl
 
 ```text
 Need something to fill parent inline size or share flex space?
-  1. Open that surface’s props.xml — does it own `fullWidth` (e.g. Textfield, Stack, Grid.Item)?
+  1. Open that surface’s api.yaml — does it own `fullWidth` (e.g. Textfield, Stack, Grid.Item)?
        yes → use the prop. Stop. No className.
-  2. Else wrap / place in Stack (confirm stack units + patterns.xml when both axes):
+  2. Else wrap / place in Stack (confirm stack DSDS doc + api.yaml when both axes):
        Stack must fill parent inline size? → fullWidth on that Stack
        Stack must fill parent block size? → fullHeight (never style height/block-size: 100%)
        Direct children grow on main axis (equal row Buttons, tall fillers)? → expandChildren
        Cross-axis stretch? → hAlign="stretch" (column) or vAlign="stretch" (row)
-       Children fill BOTH axes? → use the row/column recipe table above (Stack patterns.xml)
+       Children fill BOTH axes? → use the row/column recipe table above (Stack DSDS document)
        One child grows, siblings stay content-sized? → expandChildren + data-grow="false" on siblings
-         (or data-grow="true" on the one child — attributes.xml)
+         (or data-grow="true" on the one child — foundation/attributes.dsds.yaml)
        Column of stretch actions (full-bleed CTAs)? → fullWidth Stack; cross-axis stretch
          (default hAlign initial/normal ≈ stretch). Do not fight with hAlign="safe center" then CSS-width children.
        Fixed-size children (IconButton, chips of intrinsic size)? → Stack for gap/align only.
@@ -218,7 +218,7 @@ Need something to fill parent inline size or share flex space?
 | Equal-width Buttons in row        | `Stack direction="row" fullWidth expandChildren`                   | per-Button `flex: 1` / `width: 50%` CSS                 |
 | Row panels fill both axes         | `expandChildren` + `fullHeight` + `vAlign="stretch"`               | `style={{ height: '100%' }}` / child `block-size: 100%` |
 | Column sections fill both axes    | `expandChildren` + `fullWidth` + `fullHeight` + `hAlign="stretch"` | child `width`/`height: 100%` CSS                        |
-| Textfield spans form              | Textfield `fullWidth` (units)                                      | CSS width on Textfield root                             |
+| Textfield spans form              | Textfield `fullWidth` (DSDS doc + `api.yaml`)                      | CSS width on Textfield root                             |
 | IconButton / social icon cluster  | Stack gap/align; IconButtons stay square                           | `.Social { inline-size: 100% }` on IconButton           |
 | Stack shell under centered parent | child `fullWidth` + `maxWidth` (see stack usage)                   | wrapper div + `width: 100%`                             |
 
@@ -266,7 +266,7 @@ Flex framing → **`Stack`**. CSS grid tracks → **`Grid`**. Mixed-height colum
 
 `Stack` = default structural box (enriched `div`: flex + gap/padding/align/`fullWidth`/`render`/…). Prefer it over bare wrapper `div`s even for simple nesting.
 
-**Omit default `render` (all components):** never pass `render` that restates surface’s default root (Stack → no `render={<div />}`). Confirm default in that surface’s `props`/`usage`. Use `render` only to change host (semantic tag, `Surface`, another component).
+**Omit default `render` (all components):** never pass `render` that restates surface’s default root (Stack → no `render={<div />}`). Confirm default in that surface’s `api.yaml` + DSDS document. Use `render` only to change host (semantic tag, `Surface`, another component).
 
 ```text
 Need a wrapper box / flex row/column framing?
@@ -332,9 +332,9 @@ CSS module on `styles.Shell` may set `min-block-size` / scroll — **not** `disp
 - CSS `gap`/`padding` on Vira layout roots instead of public props.
 - `style` / CSS `paddingBlock*` / `paddingInline*` / side paddings on Stack/Surface/Grid/… when `vPadding`/`hPadding` tuples cover one-sided inset (`[0, 'l']`, `['l', 0]`, …).
 - `:global([data-stack-has-padding])` / `--vui-stack-padding-* !important` from a parent module — owning Stack props + responsive Partial bag instead.
-- Wrapper `Stack` around `Separator` only for `vPadding`/`hPadding`/`fullWidth` — set those on Separator (`separator` `props.xml` / `usage.xml`).
+- Wrapper `Stack` around `Separator` only for `vPadding`/`hPadding`/`fullWidth` — set those on Separator (`separator` `api.yaml` / DSDS document).
 - Bare `center` / `end` on `hAlign`/`vAlign` when `safe center` / `safe end` is better default; inventing `style`/`justifyContent`/`alignItems` solely for `safe …`.
-- **Any** `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill `className` on Stack or Vira controls — including when it would do nothing (square `IconButton`). Use Stack `fullWidth` / `fullHeight` / `expandChildren` + stretch align (Stack `patterns.xml`) or control’s own `fullWidth`.
+- **Any** `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill `className` on Stack or Vira controls — including when it would do nothing (square `IconButton`). Use Stack `fullWidth` / `fullHeight` / `expandChildren` + stretch align (Stack DSDS document) or control’s own `fullWidth`.
 - Using `expandChildren` when only Stack root must fill parent — = `fullWidth` / `fullHeight`.
 - Reaching for `height: 100%` on row/column panel children instead of both-axes recipes above.
 - Raw `div`/`header`/`main` + `display:flex`/`grid` / CSS `columns`.

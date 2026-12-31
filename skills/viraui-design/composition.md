@@ -49,7 +49,7 @@ Side action / badge / rich row (e.g. “Forgot password?”)? Pass ReactNode. Ma
 
 ## Dialog
 
-Root indent shell = bootstrap — **viraui-setup** [bootstrap.md](../viraui-setup/bootstrap.md) / [frameworks.md](../viraui-setup/frameworks.md). Exact parts → `components/dialog/patterns.xml` + `usage.xml`.
+Root indent shell = bootstrap — **viraui-setup** [bootstrap.md](../viraui-setup/bootstrap.md) / [frameworks.md](../viraui-setup/frameworks.md). Exact parts → `components/dialog/dialog.dsds.yaml` + `components/dialog/api.yaml`.
 
 ```tsx
 <Dialog.Provider>
@@ -84,7 +84,7 @@ Styled sheet:
 </Popover>
 ```
 
-Sheet Surface: `hPadding` / `vPadding` / `radius` (defaults `m` / `m` / `l`) — bump padding on high-radius themes. Unstyled sheet owns chrome + accessible heading — `components/popover` units. Detached/multiple triggers: `Popover.createHandle()` when documented. Don't invent non-public parts (e.g. `Popover.Arrow`).
+Sheet Surface: `hPadding` / `vPadding` / `radius` (defaults `l` / `l` / `l`). Padding floors stay those props; used padding grows to `max(floor, adjacentRadius * 0.35)` so the header clears large corners. Unstyled sheet owns chrome + accessible heading — `components/popover` units. Detached/multiple triggers: `Popover.createHandle()` when documented. Don't invent non-public parts (e.g. `Popover.Arrow`).
 
 ## Menu
 
@@ -257,4 +257,4 @@ Parts (`Input` / `Trigger` / `Clear` / `Icon` / `Value` / `Chips` / `Popup` / `L
 - Copying APG sample roles onto Dialog/Popover parts.
 - Skipping required styled `Sheet` `title` when units require it.
 
-Routing → [component-matrix.md](component-matrix.md). Props → [discovery.md](discovery.md) → specs units.
+Routing → [component-matrix.md](component-matrix.md). Props → [discovery.md](discovery.md) → DSDS document + `api.yaml`.

@@ -14,14 +14,14 @@ Install `@viraui/foundation` **only** when consumer chose **default Vira theme**
 | Install?      | Only after default-theme answer — not for Studio/custom themes               |
 | Motion tokens | Nested JSON from **same brand** as loaded CSS → **viraui-motion** `speed.md` |
 
-`@viraui/react` does **not** depend on foundation at runtime. Compatible custom CSS alone is enough if it matches `@viraui/react/specs/foundation/theme-topics.xml` ([theme.md](theme.md)).
+`@viraui/react` does **not** depend on foundation at runtime. Compatible custom CSS alone is enough if it matches `@viraui/react/specs/foundation/theme-topics.dsds.yaml` ([theme.md](theme.md)).
 
 ## Checklist
 
 - [ ] Consumer answered **default** (not Studio custom) before install
 - [ ] Need shipped brand look or preset token JSON/types → install `@viraui/foundation`
 - [ ] Custom / Studio theme with semantic vars → skip foundation
-- [ ] Import one `*.css` preset before fonts/preflight (`foundation/bootstrap.xml` / hub checklist)
+- [ ] Import one `*.css` preset before fonts/preflight (`foundation/bootstrap.dsds.yaml` / hub checklist)
 - [ ] Match font packages to that brand's `--font-family-*`
 
 ## Preset brands

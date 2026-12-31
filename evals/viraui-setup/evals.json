@@ -4,14 +4,14 @@
     {
       "id": 1,
       "prompt": "Fresh Vite + React app. I installed @viraui/react but everything looks unstyled and toasts don't show. Give me the root bootstrap steps.",
-      "expected_output": "Ask default foundation vs App Studio custom theme before installing @viraui/foundation/fonts. Then ordered bootstrap: peers, one theme CSS before components, fonts, preflight after theme, JS side-effect imports in app root (not CSS @import), canonical Dialog/Tooltip/Toast providers in root layout, authority from @viraui/react/specs/foundation/bootstrap.xml (hub checklist). End with a Markdown setup-recap table (status + what landed), not prose-only.",
+      "expected_output": "Ask default foundation vs App Studio custom theme before installing @viraui/foundation/fonts. Then ordered bootstrap: peers, one theme CSS before components, fonts, preflight after theme, JS side-effect imports in app root (not CSS @import), canonical Dialog/Tooltip/Toast providers in root layout, authority from @viraui/react/specs/foundation/bootstrap.dsds.yaml (hub checklist). End with a Markdown setup-recap table (status + what landed), not prose-only.",
       "assertions": [
         "Asks (or requires an answer for) default Vira/@viraui/foundation theme vs App Studio custom CSS before installing foundation/fonts",
         "Lists JavaScript side-effect imports in app root — not CSS @import for bootstrap",
         "Theme CSS loads before Vira components render",
         "Mentions Toast.Provider with viewport at app root",
-        "References @viraui/react/specs/foundation/bootstrap.xml (or hub setup checklist) for authoritative order",
-        "May use bootstrap.md playbook; authority remains foundation/bootstrap.xml",
+        "References @viraui/react/specs/foundation/bootstrap.dsds.yaml (or hub setup checklist) for authoritative order",
+        "May use bootstrap.md playbook; authority remains foundation/bootstrap.dsds.yaml",
         "Does not invent component APIs or skip overlay providers",
         "Ends with a Markdown setup-recap table (or equivalent visual status grid) of steps done / skipped / blocked — not prose-only"
       ]
@@ -24,7 +24,7 @@
         "Names root layout or app entry as import site",
         "Keeps bootstrap imports as JS imports in that module",
         "Includes Dialog.Provider (and related overlay providers) at root",
-        "Points to frameworks.md or foundation/bootstrap.xml rather than guessing paths"
+        "Points to frameworks.md or foundation/bootstrap.dsds.yaml rather than guessing paths"
       ]
     },
     {

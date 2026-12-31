@@ -9,7 +9,7 @@ Audit only. Compose rules + “what aria for this control?” → **viraui-desig
 1. Inventory interactive widgets, landmarks, names (source **and** rendered DOM).
 2. Map each Vira widget via [vira-map.md](vira-map.md). Unmapped DOM `role` → [roles.md](roles.md). Unmapped `aria-*` → [properties.md](properties.md).
 3. Fetch **only** those pattern URLs. Skip patterns with no in-scope widget.
-4. Per pattern: keyboard, roles/states, naming, focus. Compare specs `a11y.xml` / `meta.xml` (+ types) — treat primitive-owned chrome as present.
+4. Per pattern: keyboard, roles/states, naming, focus. Compare specs `components/<id>/<id>.dsds.yaml` (`accessibility` / guidelines + `api.yaml`) (+ types) — treat primitive-owned chrome as present.
 5. Page-level still required: landmarks, heading outline, icon-only names, live status → **viraui-design** [accessibility.md](../viraui-design/accessibility.md).
 6. Report with shape below. Fixes → **viraui-design** (no dup widget ARIA).
 

@@ -6,11 +6,11 @@ Compose when/how for attrs in UI → **viraui-design** [custom-attributes.md](..
 
 ## Authority (index-first)
 
-1. `@viraui/react/specs/index.xml`
-2. `@viraui/react/specs/foundation/attributes.xml`
-3. Related: `modules.xml`, `elevation.xml`, `toggles.xml`, `bootstrap.xml`
+1. `@viraui/react/specs/index.yaml`
+2. `@viraui/react/specs/foundation/attributes.dsds.yaml`
+3. Related: `modules.dsds.yaml`, `elevation.dsds.yaml`, `toggles.dsds.yaml`, `bootstrap.dsds.yaml`
 
-Skill tables below are orientation only — confirm values and semantics in those units.
+Skill tables below are orientation only — confirm values and semantics in those DSDS documents.
 
 ## Defaults
 
@@ -27,8 +27,8 @@ Skill tables below are orientation only — confirm values and semantics in thos
 - [ ] Theme + font CSS already loaded
 - [ ] Side-effect import of preflight in root entry ([frameworks.md](frameworks.md))
 - [ ] `data-mode` on `html`/`body`/wrapper if modes are product features
-- [ ] Consumer `data-*` changes also update `core/specs/attributes.xml` + **viraui-design** `custom-attributes.md`
-- [ ] Cross-check attrs vs `foundation/attributes.xml` before inventing hooks
+- [ ] Consumer `data-*` changes also update `core/specs/attributes.dsds.yaml` + **viraui-design** `custom-attributes.md`
+- [ ] Cross-check attrs vs `foundation/attributes.dsds.yaml` before inventing hooks
 - [ ] Validate: typography baseline applies; elevation/vibrancy respond when theme effects are on
 
 ## Import
@@ -41,13 +41,13 @@ Layer order: `viraui.preflight` → `viraui.components` → author `@layer virau
 
 ## What preflight provides
 
-Confirm module list in `foundation/modules.xml`. Typical surface: font-scale derivation (`--font-scale-*` from typescale ratios), modes, core baseline (reset, body font, img/svg, button/fieldset, tables), typography (prose, lists, links, inline chrome), elevations, flex `data-grow`/`data-shrink`, vibrancy.
+Confirm module list in `foundation/modules.dsds.yaml`. Typical surface: font-scale derivation (`--font-scale-*` from typescale ratios), modes, core baseline (reset, body font, img/svg, button/fieldset, tables), typography (prose, lists, links, inline chrome), elevations, flex `data-grow`/`data-shrink`, vibrancy.
 
-Compose agents: bare HTML lists/prose/tables are **already styled** — do not reinvent as app CSS. Discipline → **viraui-design** [preflight-baseline.md](../viraui-design/preflight-baseline.md) + `foundation/modules.xml`.
+Compose agents: bare HTML lists/prose/tables are **already styled** — do not reinvent as app CSS. Discipline → **viraui-design** [preflight-baseline.md](../viraui-design/preflight-baseline.md) + `foundation/modules.dsds.yaml`.
 
 ## Attribute pointer
 
-Full attribute contracts → `foundation/attributes.xml`. Compose recipes → **viraui-design** [custom-attributes.md](../viraui-design/custom-attributes.md).
+Full attribute contracts → `foundation/attributes.dsds.yaml`. Compose recipes → **viraui-design** [custom-attributes.md](../viraui-design/custom-attributes.md).
 
 Key bootstrap hooks: `data-mode` (`light` \| `dark` \| `inverted`), `data-vibrant`, `data-elevation*`, `data-grow` / `data-shrink`, `data-no-link-style` (only way to opt out of preflight link chrome — class does not suppress), `data-layout-fixed` / `data-table-separators` on `table`. Product `auto` / system preference for mode is app-owned.
 
@@ -59,14 +59,14 @@ Key bootstrap hooks: `data-mode` (`light` \| `dark` \| `inverted`), `data-vibran
 | `data-mode` instead of loading theme CSS | Mode ≠ theme; load compatible sheet first ([theme.md](theme.md)) |
 | Expecting preflight to load fonts | Consumer font CSS in bootstrap |
 | Hand-rolled `backdrop-filter` / `box-shadow` | Use `data-vibrant` / elevation hooks when theme effects are on |
-| New consumer `data-*` without skill/XML sync | Update `core/specs/attributes.xml` + **viraui-design** `custom-attributes.md` |
+| New consumer `data-*` without skill/DSDS sync | Update `core/specs/attributes.dsds.yaml` + **viraui-design** `custom-attributes.md` |
 | Expect class on `<a>` to drop link underline | Opt out only with `data-no-link-style` (prose Text/Title-as-keep always-visible decoration; theme `--global-link-decoration: none` clears line globally) |
 | Restyle `ul`/`ol` / invent table row borders | Preflight owns lists + table baseline — compose via **viraui-design** [preflight-baseline.md](../viraui-design/preflight-baseline.md) |
 | Third-party Tailwind/Bootstrap preflight beside Vira | Warn + ask; omit third-party reset — [css-framework-coexistence.md](css-framework-coexistence.md) |
 
 ## Machine paths
 
-- `@viraui/react/specs/foundation/attributes.xml`
-- `@viraui/react/specs/foundation/bootstrap.xml`
-- `@viraui/react/specs/foundation/modules.xml`
-- `@viraui/react/specs/foundation/theme-topics.xml`
+- `@viraui/react/specs/foundation/attributes.dsds.yaml`
+- `@viraui/react/specs/foundation/bootstrap.dsds.yaml`
+- `@viraui/react/specs/foundation/modules.dsds.yaml`
+- `@viraui/react/specs/foundation/theme-topics.dsds.yaml`

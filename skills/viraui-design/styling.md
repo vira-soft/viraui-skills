@@ -1,15 +1,15 @@
 # Styling
 
-**When to read:** visual overrides, `--vui-*`, elevation/z-index, or motion **engine** (CSS vs JS). Prop names and defaults → package specs units. Motion **tokens / reduced-motion** → **viraui-motion**.
+**When to read:** visual overrides, `--vui-*`, elevation/z-index, or motion **engine** (CSS vs JS). Prop names and defaults → package `api.yaml` + DSDS documents. Motion **tokens / reduced-motion** → **viraui-motion**.
 
 ## Ladder (defaults, not a menu)
 
 **Default job:** compose with public Vira parts and props. CSS is not step 0.
 
-1. Public Vira props + parent layout parts (specs units + types verify) — assemble screen.
-2. Documented `--vui-*` hooks (`props.xml` CSS suffixes + `meta.xml` `shared_contract`) when props cannot express hook.
-3. Minimal custom CSS for **app chrome** system does not own (page backdrop, document scrollport, true one-offs). Do **not** reshape Vira control geometry or reinvent owned props **unless consumer expressly asked** for that override / personalization (future override layer will own formal hooks; until then: units first, then only asked CSS).
-4. Existing app `className` on Vira root only after units prove gap — or when consumer expressly requested visual override (still not free pass to skip `props`/`usage`).
+1. Public Vira props + parent layout parts (DSDS doc + `api.yaml` + types verify) — assemble screen.
+2. Documented `--vui-*` hooks (`api.yaml` `cssHooks` + DSDS `$extensions.com.viraui.sharedContract`) when props cannot express hook.
+3. Minimal custom CSS for **app chrome** system does not own (page backdrop, document scrollport, true one-offs). Do **not** reshape Vira control geometry or reinvent owned props **unless consumer expressly asked** for that override / personalization (future override layer will own formal hooks; until then: docs first, then only asked CSS).
+4. Existing app `className` on Vira root only after docs prove gap — or when consumer expressly requested visual override (still not free pass to skip `api.yaml` / DSDS document).
 5. Inline `style` only for true runtime values that cannot map to public prop or documented `--vui-*`.
 
 Before inventing CSS on bare HTML tags (`ul`/`ol`/`p`/`a`/`code`/`table`/…): read [preflight-baseline.md](preflight-baseline.md) — preflight already owns that chrome.
@@ -34,7 +34,7 @@ size: structural
 1. One classify line; stop if `micro`.
 2. ≤ ~8 distinct need rows — merge duplicates; no encyclopedia.
 3. Bullets only; skip loading verify/red-flags/full trap tables while drafting the plan.
-4. Open each touched surface’s `props.xml` + `usage.xml` **once** (parallel OK) — not once per bullet.
+4. Open each touched surface’s `api.yaml` + DSDS document **once** (parallel OK) — not once per bullet.
 5. Known ladder mappings may appear in the plan; still open that surface once before implementing.
 
 Then for each plan row that might touch a Vira root:
@@ -54,11 +54,11 @@ Classic trap: “smaller caption under hero + logos before names” → `structu
 | Meter / Chip highlight track or pill fill                                            | `variant` (`primary` or highlight token — confirm in units) before raw `--highlight-*` / `--vui-meter-*`                                                                                                                                                                                                                                                      |
 | `gap` / `padding` on layout                                                          | Stack / Surface / Grid / Masonry / Bleed props                                                                                                                                                                                                                                                                                                                |
 | `paddingBlock*` / `paddingInline*` / one-side padding `style`                        | **Forbidden** when root owns `hPadding`/`vPadding`. One side → tuple `[start, end]` with `0` (`vPadding={[0, 'l']}`) — [layout.md](layout.md). Space tokens, not raw `1rem`.                                                                                                                                                                                  |
-| `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill class | **Forbidden** on Vira roots. Component `fullWidth` if any; else Stack `fullWidth` / `fullHeight` / `expandChildren` + stretch align (Stack `patterns.xml`) — [layout.md](layout.md). Fixed-size controls (IconButton) stay content-sized — do not “help” with CSS.                                                                                            |
+| `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill class | **Forbidden** on Vira roots. Component `fullWidth` if any; else Stack `fullWidth` / `fullHeight` / `expandChildren` + stretch align (Stack DSDS document) — [layout.md](layout.md). Fixed-size controls (IconButton) stay content-sized — do not “help” with CSS.                                                                                            |
 | `justify-content` / `align-items` / `safe center` via `style` or CSS module on Stack | **Forbidden** — Stack `hAlign`/`vAlign` (prefer `safe center` / `safe end` for content-position) — [layout.md](layout.md)                                                                                                                                                                                                                                     |
 | `font-weight` / size / family                                                        | `weight` / `size` / `family` (Text default `body`, Title default `heading`). Title weight defaults to theme `--font-heading-weight` — omit prop for brand default; `weight={n}` only to override one instance. Prefer matching primitive — avoid `Text family="heading"` / `Title family="body"` (rare escape; `mono` OK). See [typography.md](typography.md) |
 | `line-height` / `max-width` / `text-wrap` / `white-space`                            | `lineHeight` / `maxWidth` / `wrap` / `whiteSpace` (+ Stack `maxWidth`) — readable measure → [typography.md](typography.md)                                                                                                                                                                                                                                    |
-| `list-style` / `::marker` / ul-ol padding                                            | Preflight owns lists — [preflight-baseline.md](preflight-baseline.md) / `modules.xml` typography                                                                                                                                                                                                                                                              |
+| `list-style` / `::marker` / ul-ol padding                                            | Preflight owns lists — [preflight-baseline.md](preflight-baseline.md) / `foundation/modules.dsds.yaml` typography                                                                                                                                                                                                                                              |
 | Table `table-layout` / row hairlines                                                 | `data-layout-fixed` / `data-table-separators` — [custom-attributes.md](custom-attributes.md)                                                                                                                                                                                                                                                                  |
 
 Reinventing documented prop as CSS on same root = violation. `--vui-*` is for hooks prop API does not expose as React props, or for theming beyond prop — not shortcut around unread units.
@@ -83,7 +83,7 @@ theme is design. Every Vira surface ships resolved default paint; **omitting col
 
 Restating documented default is quiet failure: it changes nothing on screen, and it pins that part to literal token so theme changes stop reaching it. Treat "set color so it's explicit" as bug, same as passing any other equals-default prop (`discovery.md` → omit equals-default props).
 
-Applies per component family: `Gauge` parts (`color`, `tailColor`, `dimColor`, `haloColor`, `zones[].color`), `Meter` / `Chip` `variant`, `IconMeter` accent, `Text` / `Title` `tone`. Confirm default in that surface's `props.xml` before adding paint.
+Applies per component family: `Gauge` parts (`color`, `tailColor`, `dimColor`, `haloColor`, `zones[].color`), `Meter` / `Chip` `variant`, `IconMeter` accent, `Text` / `Title` `tone`. Confirm default in that surface's `api.yaml` before adding paint.
 
 ## Modern CSS motion (prefer over JS)
 
@@ -138,7 +138,7 @@ Still Vira for Dialog / Popover / Menu / Tooltip / Toast — do not replace thos
 
 ## CSS hooks
 
-`props.xml` CSS keys = public **suffixes**. Full hook: `--vui-{shared_contract}-{suffix}` — contract folder from `meta.xml` `shared_contract` (not always export name).
+`api.yaml` `cssHooks` = public `--vui-*` hooks. Full hook pattern: `--vui-{shared_contract}-{suffix}` — contract folder from DSDS `$extensions.com.viraui.sharedContract` (not always export name).
 
 - `ButtonLink` / `IconButtonLink` share `--vui-button-*`.
 - Compound hooks sit on documented part root (e.g. `Dialog.Sheet`).
@@ -161,7 +161,7 @@ Only public `--vui-{folder}-*` are consumer hooks. Never set or document `--__{f
 
 Shadows (`Elevator`) and `z-index` share layers `0`–`4`. Elevation = visual depth; `z-index` = stacking. Not interchangeable: `Elevator` never sets `z-index`. Preflight elevation needs `--effect-shadows` on active theme (empty/unset = on, `initial` = off).
 
-`Surface` has no `elevation` prop. Wrap valid element child with `Elevator` (no extra DOM). Use `getElevationProps` on host you already own. Raw `data-elevation*` only when those utilities do not fit — [custom-attributes.md](custom-attributes.md) + `specs/foundation/elevation.xml`.
+`Surface` has no `elevation` prop. Wrap valid element child with `Elevator` (no extra DOM). Use `getElevationProps` on host you already own. Raw `data-elevation*` only when those utilities do not fit — [custom-attributes.md](custom-attributes.md) + `@viraui/react/specs/foundation/elevation.dsds.yaml`.
 
 ```tsx
 <Elevator resting={1} hover={2}>
@@ -192,8 +192,8 @@ Do not set `z-index` above `4` unless extremely necessary. In-tree exception: th
 
 ## Validation loop
 
-1. Open `props.xml` **and** `usage.xml` (do/dont) for every Vira surface you are about to style.
-2. Public props that cover need → use them; omit equals-default. Treat usage **dont** as hard stop.
+1. Open `api.yaml` **and** the surface DSDS document (do/dont) for every Vira surface you are about to style.
+2. Public props that cover need → use them; omit equals-default. Treat DSDS guidelines **dont** as hard stop.
 3. Else documented `--vui-*` (correct `shared_contract`).
 4. Else `className` / minimal CSS with theme tokens.
 5. **CSS rewrite pass** (hub Step 0): inventory every new declaration → prop/part/`--vui-*`/justify/delete. Mid-draft — do not polish or claim done with replaceable CSS left. Ship-time detail → [verify.md](verify.md).
@@ -203,7 +203,7 @@ Do not set `z-index` above `4` unless extremely necessary. In-tree exception: th
 ## Gotchas
 
 - CSS `letter-spacing` / `text-transform` on `Text`/`Title` instead of `tracking` / `transform`.
-- `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill `className` on Stack or **any** Vira control (Button, IconButton, …) — including when useless on fixed-size controls. Use Stack fill props (`fullWidth` / `fullHeight` / `expandChildren` + stretch; Stack `patterns.xml`) or control’s `fullWidth`.
+- `width` / `height` / `inline-size` / `block-size: 100%` / `w-full` / size-fill `className` on Stack or **any** Vira control (Button, IconButton, …) — including when useless on fixed-size controls. Use Stack fill props (`fullWidth` / `fullHeight` / `expandChildren` + stretch; Stack DSDS document) or control’s `fullWidth`.
 - `style` / CSS `paddingBlockEnd` (etc.) on Stack/Surface/Grid when `vPadding={[0, 'l']}` / `hPadding` tuples cover it.
 - `:global([data-stack-has-padding])` / parent-module rewrite of `--vui-stack-padding-*` / gap vars (with or without `!important`) — set props on the **owning** Stack; breakpoint padding → `useBreakpoints` + `Partial` bag — [layout-shift.md](layout-shift.md) / [responsive.md](responsive.md).
 - `!important` on `--vui-*` or `--space-*` to beat component defaults — almost always wrong; props/`--vui-*` without `!important` first.
@@ -220,4 +220,4 @@ Do not set `z-index` above `4` unless extremely necessary. In-tree exception: th
 - Replacing Vira overlays with raw CSS anchor/`popover`.
 - Custom full radius under `--effect-corner-shape`: set `corner-shape: unset` (or `round`) on that element — no consumer `data-radius` API.
 
-Machine refs: `components/<id>/props.xml`, `@viraui/react/specs/foundation/theme-topics.xml`, `foundation/attributes.xml`, `foundation/elevation.xml`.
+Machine refs: `components/<id>/api.yaml`, `components/<id>/<id>.dsds.yaml`, `@viraui/react/specs/foundation/theme-topics.dsds.yaml`, `foundation/attributes.dsds.yaml`, `foundation/elevation.dsds.yaml`.
