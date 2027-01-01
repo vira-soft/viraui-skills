@@ -82,7 +82,7 @@ Never run `skills update` without an explicit yes. Never pass `-y`.
 5. Keyboard / 100+/day surfaces → no enter/exit motion ([principles.md](principles.md)).
 6. Prefer `@viraui/react` overlays over hand-rolled drawers; no Vaul/Framer/Sonner as required defaults.
 
-Theme group `motion` in `@viraui/react/specs/foundation/theme-topics.xml`. Full roles/principles/a11y + longer-than-slowest `calc(var(--duration-slowest) * n)`: `@viraui/react/specs/foundation/motion.xml`. Preset JS: `@viraui/foundation/<brand>/nested` (`duration.*`, `easing.*`) — see [speed.md](speed.md).
+Theme group `motion` in `@viraui/react/specs/foundation/theme-topics.dsds.yaml`. Full roles/principles/a11y + longer-than-slowest `calc(var(--duration-slowest) * n)`: `@viraui/react/specs/foundation/motion.dsds.yaml`. Preset JS: `@viraui/foundation/<brand>/nested` (`duration.*`, `easing.*`) — see [speed.md](speed.md).
 
 **Engine** (CSS vs JS): prefer modern CSS timelines / `sibling-index()` / `@starting-style` — see **viraui-design** [styling.md](../viraui-design/styling.md). This skill owns tokens and principles.
 

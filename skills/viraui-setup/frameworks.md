@@ -10,7 +10,7 @@ Same bootstrap everywhere:
 2. Mount `ViraProviders` once around app tree (shell below; confirm in specs)
 3. Never bootstrap via CSS `@import` in global stylesheet
 
-Authority: `@viraui/react/specs/foundation/bootstrap.xml` → Next.js / provider sections.
+Authority: `@viraui/react/specs/foundation/bootstrap.dsds.yaml` → Next.js / provider sections.
 
 ## Canonical import block
 
@@ -37,7 +37,7 @@ Match font packages to `--font-family-*` / Studio `@font-face` fontsource ids �
 
 ## Overlay shell (`ViraProviders`)
 
-Confirm exact tree in `foundation/bootstrap.xml`. Minimal consumer wrapper:
+Confirm exact tree in `foundation/bootstrap.dsds.yaml`. Minimal consumer wrapper:
 
 ```tsx
 import { Dialog, Toast, Tooltip } from '@viraui/react';
@@ -74,7 +74,7 @@ export function ViraProviders({ children }: { children: React.ReactNode }) {
 }
 ```
 
-`BreakpointsProvider` and `DirectionProvider` are **not** part of this overlay shell — add only when needed. Discipline (maps, RTL + `dir`, Stack flex vs LTR/RTL) → **viraui-design** [responsive.md](../viraui-design/responsive.md). Overlay part trees → **viraui-design** discovery + dialog/toast/tooltip specs units.
+`BreakpointsProvider` and `DirectionProvider` are **not** part of this overlay shell — add only when needed. Discipline (maps, RTL + `dir`, Stack flex vs LTR/RTL) → **viraui-design** [responsive.md](../viraui-design/responsive.md). Overlay part trees → **viraui-design** discovery → dialog/toast/tooltip DSDS documents + `api.yaml`.
 
 ## Next.js (App Router) — default
 
@@ -150,7 +150,7 @@ createRoot(document.getElementById('root')!).render(
 - `globals.css` / app CSS = **app-owned** styles only
 - Toggle `data-mode` on `html`, `body`, or wrapper — details [preflight.md](preflight.md)
 - Brand swap = replace theme CSS file; independent from `data-mode` ([theme.md](theme.md))
-- `toastManager.add` needs root `Toast.Provider` + mapped viewport (shell above / bootstrap.xml)
+- `toastManager.add` needs root `Toast.Provider` + mapped viewport (shell above / bootstrap.dsds.yaml)
 - Tailwind / Bootstrap / other CSS resets in same app → [css-framework-coexistence.md](css-framework-coexistence.md)
 
 ## Gotchas
@@ -162,7 +162,7 @@ createRoot(document.getElementById('root')!).render(
 | Astro: providers on layout, overlays in island | Same island owns providers + overlay consumers |
 | Remix: theme via `<link>` only | JS side-effect imports in root |
 | Duplicate bootstrap in route/lazy chunks | One root entry only |
-| Guessing entry paths | This file + `foundation/bootstrap.xml` |
+| Guessing entry paths | This file + `foundation/bootstrap.dsds.yaml` |
 | Full `@import "tailwindcss"` + Vira preflight | Theme+utilities only; see coexistence ref |
 
 ## Stop — validate

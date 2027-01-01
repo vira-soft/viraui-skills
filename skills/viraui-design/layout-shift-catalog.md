@@ -4,7 +4,7 @@ Causes of layout shift, grouped by what arrives or changes late. **Rule:** make 
 
 The report names the element that _moved_. The cause is usually above or beside it that _changed size_.
 
-**Author:** Mattia Astorino. Fix column is Vira-first — confirm names in `@viraui/react/specs` units; app-chrome CSS only after units prove the gap. Router → [layout-shift.md](layout-shift.md).
+**Author:** Mattia Astorino. Fix column is Vira-first — confirm names in DSDS documents + `api.yaml`; app-chrome CSS only after they prove the gap. Router → [layout-shift.md](layout-shift.md).
 
 ---
 
@@ -33,7 +33,7 @@ The report names the element that _moved_. The cause is usually above or beside 
 
 | You see                           | Cause                         | Fix                                                                                                                                                                       |
 | --------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Content below media jumps on load | Unsized replaced element      | `AspectRatio` `ratio` on the media child (merges style onto child — no wrapper div) — `aspect-ratio` units; or intrinsic `width`/`height` + `height:auto; max-width:100%` |
+| Content below media jumps on load | Unsized replaced element      | `AspectRatio` `ratio` on the media child (merges style onto child — no wrapper div) — `aspect-ratio` DSDS document + `api.yaml`; or intrinsic `width`/`height` + `height:auto; max-width:100%` |
 | CMS/user uploads                  | Dimensions unknown            | Store w/h at upload; render them; wrap with `AspectRatio` when ratio known                                                                                                |
 | Avatar 0×0 → 32×32                | Size only on loaded image     | Size the **wrapper** (Stack / fixed box); fallback initials/icon same box                                                                                                 |
 | `next/image` `fill` collapses     | Parent unsized                | Parent size or `AspectRatio` / `aspect-ratio`                                                                                                                             |
@@ -69,9 +69,9 @@ Wrong-size skeleton = layout shift with extra steps. Vira rule: **Overlay wraps 
 
 | You see                            | Cause                    | Fix                                                                                                                     |
 | ---------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Neighbors jitter as numbers update | Proportional digits      | `font-variant-numeric: tabular-nums` after units (no Text/Title public tabular prop yet). Gauge metrics already tabular |
+| Neighbors jitter as numbers update | Proportional digits      | `font-variant-numeric: tabular-nums` after DSDS documents + `api.yaml` (no Text/Title public tabular prop yet). Gauge metrics already tabular |
 | 9 → 10 / “9m” → “10m” pushes       | String longer            | `min-width` in `ch` for realistic max, or end-of-row                                                                    |
-| Button resizes on label change     | Width from current label | Widest-label stack (below); check Button/`Interpolator` units before inventing                                          |
+| Button resizes on label change     | Width from current label | Widest-label stack (below); check Button/`Interpolator` DSDS documents + `api.yaml` before inventing                                          |
 | Spinner replaces label → shrink    | Spinner narrower         | Keep text `visibility: hidden`; spinner on top                                                                          |
 | Bold-on-hover widens text          | Bold wider               | Hidden bold copy / `::after` with `attr(data-text)`                                                                     |
 
@@ -93,8 +93,8 @@ Widest-label button (app chrome when Button props cannot hold both labels):
 
 | You see                               | Cause                                    | Fix                                                                                                                              |
 | ------------------------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Card/tab nudges 1–2px on hover/focus  | Border only in that state                | Transparent border always, or `box-shadow`/`outline`; prefer Vira state styles from units                                        |
-| Submit moves when error appears       | Helper/`error` taller than `description` | Stable field helper slot — same line budget; field `error`/`description` via units (`FieldHelperCopy` swaps while invalid+dirty) |
+| Card/tab nudges 1–2px on hover/focus  | Border only in that state                | Transparent border always, or `box-shadow`/`outline`; prefer Vira state styles from DSDS documents + `api.yaml`                    |
+| Submit moves when error appears       | Helper/`error` taller than `description` | Stable field helper slot — same line budget; field `error`/`description` via DSDS document + `api.yaml` (`FieldHelperCopy` swaps while invalid+dirty) |
 | “Saved”/“Copied” beside button pushes | Inline status in flow                    | Reserve space, tooltip, or **Toast** portal                                                                                      |
 | Toast pushes page                     | Toast in document flow                   | `Toast.Portal` / `Viewport` / `Banner` — [composition.md](composition.md)                                                        |
 | Row expands on its own                | Auto-expand preview                      | Reserve or overlay; user-clicked Accordion/`Disclosure` = expected                                                               |
@@ -144,7 +144,7 @@ const sectionPad: Partial<StackProps> = isWide ? { vPadding: '5xl' } : { vPaddin
 </Stack>;
 ```
 
-Confirm space tokens / prop names in `stack` `props.xml`. CSS `@media` stays for flex-direction / tracks / show-hide — not for owned padding/gap.
+Confirm space tokens / prop names in `stack` `api.yaml` + DSDS document. CSS `@media` stays for flex-direction / tracks / show-hide — not for owned padding/gap.
 
 ## Server rendering / hydration
 

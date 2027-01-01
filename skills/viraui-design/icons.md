@@ -12,7 +12,7 @@ Rules below apply to **every** icon source. `@viraui/icons` is optional; slots o
 
 ## When not to use
 
-- Standalone interactive control → wrap `Button`/`IconButton` (confirm props in specs units)
+- Standalone interactive control → wrap `Button`/`IconButton` (confirm props in its DSDS document + `api.yaml`)
 - Meaningful glyph without accessible name on parent control
 
 ## Slot size — omit by default
@@ -51,7 +51,7 @@ Do **not** confuse with control `size="s"|"m"|"l"` on Button/IconButton/ToggleBu
 - Never use icon as only accessible name for action
 - When glyph carries unique meaning, expose that meaning on interactive parent (`aria-label`/`aria-labelledby`)
 
-Icon-only compose patterns → [accessibility.md](accessibility.md). Related surfaces: `Button`/`IconButton` → [component-matrix.md](component-matrix.md) + specs units.
+Icon-only compose patterns → [accessibility.md](accessibility.md). Related surfaces: `Button`/`IconButton` → [component-matrix.md](component-matrix.md) + their DSDS documents + `api.yaml`.
 
 ## Anti-patterns
 

@@ -13,7 +13,7 @@
 
 Do **not** assume default. Do **not** install foundation or fonts until they answer.
 
-Authority: `@viraui/react/specs/foundation/theme-topics.xml`. Preset paths → [foundation-exports.md](foundation-exports.md). Import order → `foundation/bootstrap.xml` / hub checklist.
+Authority: `@viraui/react/specs/foundation/theme-topics.dsds.yaml`. Preset paths → [foundation-exports.md](foundation-exports.md). Import order → `foundation/bootstrap.dsds.yaml` / hub checklist.
 
 ## Defaults (after choice)
 
@@ -29,7 +29,7 @@ Authority: `@viraui/react/specs/foundation/theme-topics.xml`. Preset paths → [
 
 - [ ] Asked default vs App Studio custom — answered before package installs
 - [ ] One compatible theme CSS before any Vira component renders
-- [ ] Semantic var names match `foundation/theme-topics.xml` (values may differ)
+- [ ] Semantic var names match `foundation/theme-topics.dsds.yaml` (values may differ)
 - [ ] Font CSS after theme, before preflight (packages match chosen theme)
 - [ ] Custom work: change only requested tokens; leave others at Vira defaults
 - [ ] Validate: `--global-*` resolve; font families match loaded faces
@@ -159,7 +159,7 @@ Mode switching ≠ brand switching.
 | Rename semantic vars in custom themes       | Keep documented names; change values only                                      |
 | Load fonts from theme CSS alone             | Separate font CSS in bootstrap                                                 |
 | Theme only raw `--color-*`                  | Override `--global-*`, `--space-*`, etc.                                       |
-| Components before theme CSS                 | Fix root import order (`foundation/bootstrap.xml` / hub checklist)             |
+| Components before theme CSS                 | Fix root import order (`foundation/bootstrap.dsds.yaml` / hub checklist)       |
 | Blank-sheet custom theme                    | Fork `vira.css` or paste Studio export                                         |
 | Rebuild radius/space/base without ask       | Keep Vira ratios                                                               |
 | Author `--font-scale-*` in theme CSS        | Override `--font-*-typescale`; preflight derives sizes                         |
@@ -170,7 +170,7 @@ Mode switching ≠ brand switching.
 ## Stop — validate
 
 - [ ] Theme choice asked and answered before foundation/font installs
-- [ ] Theme sheet defines required semantic groups from `foundation/theme-topics.xml`
+- [ ] Theme sheet defines required semantic groups from `foundation/theme-topics.dsds.yaml`
 - [ ] Import order: theme → fonts → preflight
 - [ ] No renamed `--global-*` / `--space-*` keys
 - [ ] Font family strings match loaded faces

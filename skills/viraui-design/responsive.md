@@ -2,7 +2,7 @@
 
 **When to read:** viewport / container / breakpoint UI (`@media`, `@container`, aligned `useBreakpoints`) **or** reading direction / RTL (`DirectionProvider`, `useDirection`, `dir` on `html`).
 
-Exact provider/hook API → specs `components/breakpoints/` + `components/direction-provider/` units. Page = **discipline only**.
+Exact provider/hook API → `components/breakpoints/breakpoints.dsds.yaml` + `components/direction-provider/direction-provider.dsds.yaml` + `api.yaml`. Page = **discipline only**.
 
 ## Two different `direction`s
 
@@ -30,7 +30,7 @@ Base = mobile / default props / default CSS
 
 `@media`, `@container`, `useBreakpoints` share **one** threshold map — active `BreakpointsProvider` `breakpoints` prop, or hook defaults when unset. Copy those **exact** CSS lengths (prefer `em` as shipped). Do **not** invent parallel system (`768px` / `1024px`, theme token widths, ad-hoc `matchMedia` hooks).
 
-Defaults (em, mobile-first min-width) when app did not override: `extra-small` 30em, `small` 48em, `medium` 60em, `large` 80em, `extra-large` 100em. Confirm in specs units for installed version. If app set `breakpoints` on provider, CSS **must** use **those** strings — not skill defaults.
+Defaults (em, mobile-first min-width) when app did not override: `extra-small` 30em, `small` 48em, `medium` 60em, `large` 80em, `extra-large` 100em. Confirm in `components/breakpoints/breakpoints.dsds.yaml` + `api.yaml` for installed version. If app set `breakpoints` on provider, CSS **must** use **those** strings — not skill defaults.
 
 ## Choose the engine (CSS first — anti-FOUC)
 
@@ -56,7 +56,7 @@ Container-sized layout (not viewport)?
 
 When React tree + Vira props stay same:
 
-1. Read active map — app `BreakpointsProvider` `breakpoints` if set, else hook defaults above (or specs units).
+1. Read active map — app `BreakpointsProvider` `breakpoints` if set, else hook defaults above (or breakpoints DSDS document + `api.yaml`).
 2. Write mobile-first **`min-width`** `@media` and/or `@container` queries with those **exact** lengths.
 3. Documented exception to “props before CSS”: responsive **layout** values that would FOUC under hydration (e.g. flex-direction, grid columns, show/hide via CSS) may live in `@media` / `@container`. Still do **not** reinvent letter-spacing / tracking / non-responsive spacing props as CSS.
 
@@ -102,7 +102,7 @@ Do **not** hand-roll `container-type` on a Vira root or on a wrapper around one.
 
 ## `useBreakpoints` (structure / props only)
 
-1. Open specs index → `breakpoints` units (`meta` → `props` → `usage`).
+1. Open specs `index.yaml` → `components/breakpoints/breakpoints.dsds.yaml` + `api.yaml`.
 2. Wrap tree that calls hook in `BreakpointsProvider` inside Client Component (`'use client'`). Not Server Component module. Overlay bootstrap (`Dialog` / `Tooltip` / `Toast`) stays separate — don't treat provider as mandatory root chrome.
 3. Prefer `useBreakpoints('small')` (one boolean) when only one flag matters; call `useBreakpoints()` once when a branch reads several flags (one subscription, no per-flag hooks).
 4. Compose mobile-first: default JSX = narrow; when flag true, swap **trees**, density / other Vira props, or children CSS cannot express.
@@ -172,7 +172,7 @@ const bp = useBreakpoints();
 
 `DirectionProvider` + `useDirection` = **opt-in** transparent Base UI re-export from `@viraui/react`. Not part of Dialog / Tooltip / Toast overlay shell. Setup shell notes → **viraui-setup** [frameworks.md](../viraui-setup/frameworks.md).
 
-Authority: specs `direction-provider` units + https://base-ui.com/react/utils/direction-provider (via `meta` `base_ui`).
+Authority: `direction-provider` DSDS document + `api.yaml` + upstream Base UI API link in DSDS `refs` (https://base-ui.com/react/utils/direction-provider).
 
 ## Hard rule: provider + document `dir`
 
@@ -203,7 +203,7 @@ Subtree demo (still need `dir` on ancestor covering portals for real apps):
 
 ## `useDirection`
 
-Use when portaled component must read context direction without relying on DOM `dir`. Confirm in units.
+Use when portaled component must read context direction without relying on DOM `dir`. Confirm in the DSDS document + `api.yaml`.
 
 ```tsx
 const direction = useDirection(); // 'ltr' | 'rtl'

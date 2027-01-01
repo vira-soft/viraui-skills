@@ -8,7 +8,7 @@ Follow [APG Read Me First](https://www.w3.org/WAI/ARIA/apg/practices/read-me-fir
 
 ## Before adding `role` or `aria-*`
 
-1. Read surface specs `a11y.xml` (+ `meta` / `props`) + types/source if unsure.
+1. Read surface DSDS document (accessibility + guidelines) + `api.yaml` + types/source if unsure.
 2. Base UI or Vira already emit role/state → **omit** (`role`, `aria-pressed`, `aria-expanded`, `aria-selected`, `aria-checked`, `aria-haspopup`, `aria-controls`, `aria-modal`).
 3. Add only consumer-owned names, landmarks, page status.
 
@@ -38,7 +38,7 @@ Don't fake widgets (`role="button"` on `Stack`/`div` — use `Button` / `IconBut
 | Inline prose link           | `Text` + `a` (`href` required)                               |
 | Stress / importance in copy | `em` / `strong` when meaning needs it — not weight/CSS alone |
 
-Rule: meaning → correct element → `render` that host. Confirm defaults/don’ts in `title` / `text` `a11y` + `usage` units. Don't use `Text` as heading; don't treat `Title` `size` as HTML level.
+Rule: meaning → correct element → `render` that host. Confirm defaults/don’ts in the `title` / `text` DSDS documents + `api.yaml`. Don't use `Text` as heading; don't treat `Title` `size` as HTML level.
 
 ```tsx
 // Don't: visual size as fake outline; span for a datetime
@@ -89,9 +89,9 @@ Rule: meaning → correct element → `render` that host. Confirm defaults/don�
 
 ## Buttons, forms, overlays, decorative
 
-Disabled Button family (`Button` / `IconButton` / `ToggleButton` / `ToggleTextButton`, and `Tabs.Tab` chrome) stays in the tab order by default (`focusableWhenDisabled` true → `aria-disabled`). Opt out with `focusableWhenDisabled={false}`. Confirm surface `a11y.xml`.
+Disabled Button family (`Button` / `IconButton` / `ToggleButton` / `ToggleTextButton`, and `Tabs.Tab` chrome) stays in the tab order by default (`focusableWhenDisabled` true → `aria-disabled`). Opt out with `focusableWhenDisabled={false}`. Confirm surface DSDS document.
 
-Confirm labels, Field ownership, Dialog/Popover titles, decorative `aria-hidden` in target surface `a11y.xml` / `usage.xml`. Don't invent widget ARIA from APG samples.
+Confirm labels, Field ownership, Dialog/Popover titles, decorative `aria-hidden` in target surface DSDS document + `api.yaml`. Don't invent widget ARIA from APG samples.
 
 ## Gotchas
 
@@ -102,4 +102,4 @@ Confirm labels, Field ownership, Dialog/Popover titles, decorative `aria-hidden`
 - Skipped heading levels (`h2` → `h4`) or `size` used as if it set tag.
 - Treating compose-time a11y as substitute for **viraui-a11y** when user asks APG audit.
 
-Prop / part discovery → [discovery.md](discovery.md). Compound assembly → specs `patterns` / `usage` units.
+Prop / part discovery → [discovery.md](discovery.md). Compound assembly → DSDS documents (`patterns` / guidelines) + `api.yaml`.

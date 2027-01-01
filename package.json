@@ -5,7 +5,8 @@
   "description": "Vira UI agent skills",
   "scripts": {
     "lint": "oxlint",
-    "format": "oxfmt --check"
+    "format": "oxfmt --check",
+    "check:spec-maps": "node scripts/check-spec-maps.mjs"
   },
   "devDependencies": {
     "oxfmt": "0.58.0",

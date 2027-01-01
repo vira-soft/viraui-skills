@@ -2,7 +2,7 @@
 
 **When to read:** installing `@viraui/react`, installing agent skills, deciding charts / `@viraui/icons` vs another icon library, fixing missing styles / wrong import order, or mounting root overlay providers.
 
-**Authority:** `@viraui/react/specs/foundation/bootstrap.xml` (packages, import order, root providers, framework rules). Charts install after yes → also `@viraui/charts/specs/foundation/bootstrap.xml`. Theme groups → `foundation/theme-topics.xml`. Page = **playbook**; do not invent paths that contradict bootstrap.xml.
+**Authority:** `@viraui/react/specs/foundation/bootstrap.dsds.yaml` (packages, import order, root providers, framework rules). Charts install after yes → also `@viraui/charts/specs/index.yaml` → `activity-routing.yaml` → `foundation/bootstrap.dsds.yaml`. Theme groups → `foundation/theme-topics.dsds.yaml`. Page = **playbook**; do not invent paths that contradict bootstrap.dsds.yaml.
 
 ## Theme choice — hard gate
 
@@ -52,7 +52,7 @@ Charts does **not** replace theme/preflight. Compose authority after install →
 - [ ] Optional: `@viraui/icons` only for Vira content glyphs
 - [ ] Root entry: theme CSS → font CSS → preflight (then app globals)
 - [ ] If Tailwind/Bootstrap/other CSS reset present: warn → ask → omit third-party preflight — [css-framework-coexistence.md](css-framework-coexistence.md)
-- [ ] Mount provider shell once; framework mount site → [frameworks.md](frameworks.md) + bootstrap.xml `root_providers`
+- [ ] Mount provider shell once; framework mount site → [frameworks.md](frameworks.md) + bootstrap.dsds.yaml `root_providers`
 - [ ] Components from `@viraui/react` root. Icon slots take any ReactNode
 - [ ] Validate: semantic `--global-*` resolve; `toastManager.add` paints `Toast.Banner`
 
@@ -78,12 +78,12 @@ Do **not** use deprecated npm `@viraui/skills` / tarball install paths.
 | `@viraui/foundation`  | No*       | Preset brand CSS — only after **default** theme answer              |
 | `@viraui/icons`       | No        | Optional Vira glyphs; slots accept any ReactNode                    |
 | `@viraui/charts`      | No†       | Optional token-styled visx primitives + `@viraui/charts/specs`      |
-| `@visx/visx`          | No†       | Required peer when charts is installed (meta — not every `@visx/*`) |
+| `@visx/visx`          | No†       | Required peer when charts is installed (single package — not every `@visx/*`) |
 
 \*Required for default presets; never auto-install. Studio/custom path skips it.
 †Only after **yes** to charts intent (or consumer already named charts). Default yes-path installs both.
 
-Full supported/forbidden path list → `foundation/bootstrap.xml` (+ [foundation-exports.md](foundation-exports.md)).
+Full supported/forbidden path list → `foundation/bootstrap.dsds.yaml` (+ [foundation-exports.md](foundation-exports.md)).
 
 ## Import order
 
@@ -98,7 +98,7 @@ CSS alone does not enable overlays — wrap tree in provider shell next.
 
 ## Root providers
 
-Mount **once** at framework root. Exact tree → `foundation/bootstrap.xml` `root_providers`. Overlay compose shapes → **viraui-design** [composition.md](../viraui-design/composition.md).
+Mount **once** at framework root. Exact tree → `foundation/bootstrap.dsds.yaml` `root_providers`. Overlay compose shapes → **viraui-design** [composition.md](../viraui-design/composition.md).
 
 Typical shell: `Dialog.Provider` (+ indent parts when using indent), `Tooltip.Provider`, `Toast.Provider` + viewport mapping. Do not remount providers per page.
 
@@ -112,7 +112,7 @@ Typical shell: `Dialog.Provider` (+ indent parts when using indent), `Tooltip.Pr
 - Provider on single page instead of root layout.
 - Per-component CSS to “fix” missing styles.
 - Treating `@viraui/icons` as mandatory for icon slots.
-- Guessing framework entry paths — [frameworks.md](frameworks.md) + bootstrap.xml.
+- Guessing framework entry paths — [frameworks.md](frameworks.md) + bootstrap.dsds.yaml.
 
 ## Stop — validate
 

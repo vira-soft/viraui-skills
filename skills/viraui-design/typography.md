@@ -1,6 +1,6 @@
 # Typography (readable measure)
 
-**When to read:** body/heading copy that wraps — `Text`, `Title`, `Prose`, bare HTML `p`/`h*`, hero blurbs, empty states, docs/privacy walls. Prop names / defaults → package specs units (`text` / `title` / `prose` / `stack`). This page = **discipline only**.
+**When to read:** body/heading copy that wraps — `Text`, `Title`, `Prose`, bare HTML `p`/`h*`, hero blurbs, empty states, docs/privacy walls. Prop names / defaults → package `api.yaml` + DSDS documents (`text` / `title` / `prose` / `stack`). This page = **discipline only**.
 
 ## Goal
 
@@ -12,7 +12,7 @@ Readable line length + leading matched to type **size**. Default UI copy aims ~*
 Copy wraps / looks hard to read?
   → text wall (docs, privacy, long article)? → Prose path below
   → else UI short copy → measure (from size) + leading + wrap (+ align if needed)
-Confirm props in units. No invented typography CSS on Text/Title.
+Confirm props in the DSDS document + `api.yaml`. No invented typography CSS on Text/Title.
 ```
 
 ## Family (`heading` | `body` | `mono`)
@@ -35,7 +35,7 @@ Leave `family` omitted unless you need `mono` (or a rare intentional cross-swap)
 | Parent `Stack` `maxWidth` (+ `fullWidth` under `hAlign="safe center"`) | Shared column — pick width from **dominant body `size`** in that column |
 | CSS `max-width` on Text/Title                                          | **Forbidden** — public prop covers it                                   |
 
-Rough caps in **`ch`** (tune per content; confirm units — not second API). Ladder = smaller → narrower. Patterns/examples use `ch`, not `rem`.
+Rough caps in **`ch`** (tune per content; confirm in DSDS document + `api.yaml` — not second API). Ladder = smaller → narrower. Patterns/examples use `ch`, not `rem`.
 
 | `Text` `size` | Typical `maxWidth`                             | Notes                                |
 | ------------- | ---------------------------------------------- | ------------------------------------ |
@@ -54,7 +54,7 @@ Rough caps in **`ch`** (tune per content; confirm units — not second API). Lad
 
 ## Leading (`lineHeight`)
 
-Tokens: `'none' | 'xs' | 's' | 'm' | 'l'` → foundation `--font-leading-*`. Confirm defaults in units.
+Tokens: `'none' | 'xs' | 's' | 'm' | 'l'` → foundation `--font-leading-*`. Confirm defaults in the DSDS document + `api.yaml`.
 
 | Context                           | Prefer                                      | Why                                               |
 | --------------------------------- | ------------------------------------------- | ------------------------------------------------- |
@@ -187,7 +187,7 @@ Preflight already styles bare `p` / inline chrome — [preflight-baseline.md](pr
 
 ## Checklist
 
-- [ ] Opened `text` / `title` / `prose` (and Stack if shell) `props.xml` + `usage.xml`
+- [ ] Opened `text` / `title` / `prose` (and Stack if shell) DSDS document + `api.yaml`
 - [ ] UI short copy capped ~10–12 words/line; `maxWidth` / Stack **scaled to `size`** (smaller → narrower) — not full-bleed
 - [ ] `lineHeight` matched to size/context (Title in Prose → `s`)
 - [ ] Default `wrap` is `pretty`; short even-rag blocks use `wrap="balance"`; metrics use `whiteSpace="nowrap"`
@@ -201,7 +201,7 @@ Preflight already styles bare `p` / inline chrome — [preflight-baseline.md](pr
 | ---------------------------------------------- | ----------------------------------------------------------- |
 | Full-width hero blurb across 1200px shell      | `maxWidth` from size (~10–12 words); often `wrap="balance"` |
 | Same `72ch` / `65ch` shell for `s` and `2xl`   | Scale column with `size` — smaller type → narrower cap      |
-| CSS module `line-height` / `max-width` on Text | Props — open units                                          |
+| CSS module `line-height` / `max-width` on Text | Props — open DSDS document + `api.yaml`                     |
 | CSS `text-wrap` instead of `wrap`              | Public `wrap` prop                                          |
 | `wrap="nowrap"` for dollar metric              | Prefer `whiteSpace="nowrap"`                                |
 | Every Title/Text `align="center"` inside Prose | One Prose `align`                                           |

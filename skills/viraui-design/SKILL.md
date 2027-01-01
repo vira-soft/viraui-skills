@@ -43,15 +43,15 @@ Never run `skills update` without an explicit yes. Never pass `-y`.
 | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Swap existing prop/token/copy on an existing root; no new children/DOM; no new CSS/Tailwind/`style`/className | New DOM/subtree, new screen/section, restructure/wrap/unwrap, new layout/compound, new parts; **or any** new CSS/utility/`style`/className on/around Vira roots (even if brief says “tiny”) |
 
-**2. Coverage plan — only if `structural`.** Compact bullets (need → prop/part | CSS?) — not a long table. Fast path → [styling.md](styling.md). Then: open each touched surface’s `props.xml` + `usage.xml` **once** → prop/part if covered → else `--vui-*` → else minimal CSS for uncovered app-chrome / express ask. Opening a CSS module before plan + units = fail. “Caption / logo strip — class is faster” = fail — [red-flags.md](red-flags.md).
+**2. Coverage plan — only if `structural`.** Compact bullets (need → prop/part | CSS?) — not a long table. Fast path → [styling.md](styling.md). Then: open each touched surface’s `api.yaml` + DSDS document (`components/<id>/<id>.dsds.yaml`) **once** → prop/part if covered → else `--vui-*` → else minimal CSS for uncovered app-chrome / express ask. Opening a CSS module before plan + docs = fail. “Caption / logo strip — class is faster” = fail — [red-flags.md](red-flags.md).
 
-**3. `micro`:** no plan. Cite `coverage plan: skipped — micro` in ship report. Still confirm prop in units if unsure. Props-before-CSS still holds — do not “micro” a CSS one-liner.
+**3. `micro`:** no plan. Cite `coverage plan: skipped — micro` in ship report. Still confirm prop in the DSDS document + `api.yaml` if unsure. Props-before-CSS still holds — do not “micro” a CSS one-liner.
 
 **CSS rewrite (mid-draft, mandatory):** any new CSS/utility/`style` on/around Vira roots → inventory → prop/part/`--vui-*`/justify/**delete**. Leftovers = critical. Detail → [styling.md](styling.md), [verify.md](verify.md).
 
 ## Stance: compose WITH the system
 
-Build from Vira **parts + public props**. Index → units before JSX/CSS. Custom CSS = **app chrome** only (or express ask). Missing globals → **viraui-setup**. Vague → [symptoms.md](symptoms.md). Excuses → [red-flags.md](red-flags.md) (**read with hub**).
+Build from Vira **parts + public props**. Index → DSDS documents + `api.yaml` before JSX/CSS. Custom CSS = **app chrome** only (or express ask). Missing globals → **viraui-setup**. Vague → [symptoms.md](symptoms.md). Excuses → [red-flags.md](red-flags.md) (**read with hub**).
 
 ## Mandatory load
 
@@ -75,9 +75,9 @@ Build from Vira **parts + public props**. Index → units before JSX/CSS. Custom
 | Need                                                                | Read                                                                                 |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | Vague intent/anti-pattern                                           | [symptoms.md](symptoms.md)                                                           |
-| Choose component/inspect API                                        | [discovery.md](discovery.md) → specs index + units                                   |
-| Intent → component id                                               | [component-matrix.md](component-matrix.md) — confirm in units                        |
-| Forms, Dialog, Popover, Menu, Toast, compounds, custom field labels | [composition.md](composition.md) → specs `patterns`/`usage`/`props`                  |
+| Choose component/inspect API                                        | [discovery.md](discovery.md) → `index.yaml` → DSDS doc + `api.yaml`                   |
+| Intent → component id                                               | [component-matrix.md](component-matrix.md) — confirm in DSDS doc + `api.yaml`         |
+| Forms, Dialog, Popover, Menu, Toast, compounds, custom field labels | [composition.md](composition.md) → DSDS document + `api.yaml`                        |
 | Layout/density/Stack·Grid·Masonry/prefer-`safe`                     | [layout.md](layout.md)                                                               |
 | Mobile-first/`@media`/`@container`/`useBreakpoints`/RTL             | [responsive.md](responsive.md)                                                       |
 | Props, `--vui-*`, elevation, motion **engine**                      | [styling.md](styling.md)                                                             |
@@ -95,9 +95,9 @@ Build from Vira **parts + public props**. Index → units before JSX/CSS. Custom
 
 ## Authority (in order)
 
-1. **Package specs** — `index.xml` + `activity-hints.xml` + scoped units (`@viraui/react/specs` UI; `@viraui/charts/specs` charts).
-2. **Base UI API** — when `meta.xml` has `<base_ui href>`, after Vira props. Still unsure → ask.
-3. **Types/source** — verify after units. Charts: upstream visx docs after units.
+1. **Package specs** — `index.yaml` + `activity-routing.yaml` + scoped DSDS documents + generated `api.yaml` (`@viraui/react/specs` UI; `@viraui/charts/specs` charts).
+2. **Base UI API** — when the surface DSDS document links an upstream Base UI API (`refs`), after Vira props/`api.yaml`. Still unsure → ask.
+3. **Types/source** — verify after DSDS documents + `api.yaml`. Charts: upstream visx docs after docs.
 4. **Stories** — examples only.
 5. **Skills** — routers only; never second props encyclopedia.
 
@@ -107,13 +107,13 @@ Build from Vira **parts + public props**. Index → units before JSX/CSS. Custom
 
 ## FORBIDDEN discovery
 
-No `ls`/`rg`/`grep` on `dist/components/**` or `*.d.ts` **before** specs index + target units. No monorepo clone/skills prose as charts API when `@viraui/charts` is installed.
+No `ls`/`rg`/`grep` on `dist/components/**` or `*.d.ts` **before** `index.yaml` + target DSDS docs + `api.yaml`. No monorepo clone/skills prose as charts API when `@viraui/charts` is installed.
 
 ## Consumer contract
 
-1. Compose with public parts + props from units. Custom CSS reshape **only** when consumer expressly asks.
+1. Compose with public parts + props from DSDS documents and `api.yaml`. Custom CSS reshape **only** when consumer expressly asks.
 2. Import from `@viraui/react`. Icon slots: any `ReactNode`.
-3. Index-first; omit equals-default props (incl. color) — [styling.md](styling.md). Base UI via `meta` after Vira props.
+3. Index-first; omit equals-default props (incl. color) — [styling.md](styling.md). Base UI via DSDS upstream API link after Vira props/`api.yaml`.
 4. **Size gate → plan when structural → props before CSS** — Step 0.
 5. Layout → [layout.md](layout.md). Responsive/RTL → [responsive.md](responsive.md). Ladder → [styling.md](styling.md). Measure → [typography.md](typography.md).
 6. Icon-only: slots + accessible name; omit glyph `size`/width/height — [icons.md](icons.md).

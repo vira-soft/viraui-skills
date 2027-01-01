@@ -6,11 +6,11 @@ Preflight (`@viraui/react/preflight.css`) already owns document baseline after t
 
 ## Authority (index-first)
 
-1. `@viraui/react/specs/foundation/modules.xml` — `baseline` + `typography` modules
-2. `@viraui/react/specs/foundation/attributes.xml` — `data-no-link-style`, `data-layout-fixed`, `data-table-separators`, …
+1. `@viraui/react/specs/foundation/modules.dsds.yaml` — `baseline` + `typography` modules
+2. `@viraui/react/specs/foundation/attributes.dsds.yaml` — `data-no-link-style`, `data-layout-fixed`, `data-table-separators`, …
 3. Bootstrap/missing styles → **viraui-setup** [preflight.md](../viraui-setup/preflight.md)
 
-Skill table below = orientation only. Confirm ownership in those units.
+Skill table below = orientation only. Confirm ownership in those DSDS documents + `api.yaml`.
 
 ## Stance
 
@@ -53,7 +53,7 @@ Do not invent equivalent `table-layout`/`tr + tr` border CSS.
 
 ## Checklist
 
-- [ ] Opened `foundation/modules.xml` (`baseline` + `typography`) before inventing tag CSS
+- [ ] Opened `foundation/modules.dsds.yaml` (`baseline` + `typography`) before inventing tag CSS
 - [ ] No `list-style`/marker/ul-ol padding CSS without express consumer override ask
 - [ ] No reinvented link underline/code-kbd pills/mark chips
 - [ ] Tables use documented `data-*` instead of hand-rolled layout/separators

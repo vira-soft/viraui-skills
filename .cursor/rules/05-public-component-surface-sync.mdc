@@ -16,6 +16,6 @@ Public component impact requires:
 
 Do **not** reintroduce per-component API encyclopedias into skills; composition/layout/styling/bootstrap stay discipline/playbooks only. Authority for props = `@viraui/react/specs/*`.
 
-Consumer-facing `data-*` sync: update `custom-attributes.md` + setup `preflight.md` pointers to `specs/foundation/attributes.xml` — see sibling rule `04-consumer-data-attrs.mdc`.
+Consumer-facing `data-*` sync: update `custom-attributes.md` + setup `preflight.md` pointers to `specs/foundation/attributes.dsds.yaml` — see sibling rule `04-consumer-data-attrs.mdc`.
 
 Contract (monorepo): [public component surface sync](https://github.com/vira-soft/vira-ui/blob/main/docs/component-and-pattern-contracts.md#public-component-surface-sync).

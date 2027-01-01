@@ -16,7 +16,7 @@ List every value UI renders:
 
 Include forgotten values: header counts, relative timestamps, badge/status text, data-driven button labels, tooltips, avatar images, **list length**.
 
-Look up limits in validation (Zod / Yup / Valibot), DB migrations, API types, form `maxLength`, Vira field units when control exposes max length. Note frontend vs backend disagreement (50-char input → 255-char column).
+Look up limits in validation (Zod / Yup / Valibot), DB migrations, API types, form `maxLength`, Vira field DSDS document + `api.yaml` when control exposes max length. Note frontend vs backend disagreement (50-char input → 255-char column).
 
 **Done when:** every rendered value in table w/ source + limit or `unbounded`.
 

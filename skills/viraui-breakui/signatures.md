@@ -14,7 +14,7 @@ Screenshot Demo + Worst when tooling allows; else say which findings visual vs i
 
 ## Fix ladder (ordered — stop at first that holds)
 
-1. **Public props / parts** — open `@viraui/react/specs` units (`props.xml` / `usage.xml`) for `Text`, `Title`, `Stack`, Avatar, list/row compounds. Prefer `wrap` / `whiteSpace` / `maxWidth` / `lineHeight` / Stack `fullWidth` / `expandChildren` / `maxWidth` / align props over inventing CSS. Confirm names in units — invent no APIs.
+1. **Public props / parts** — open `@viraui/react/specs` (`index.yaml` → `components/<id>/<id>.dsds.yaml` + `api.yaml`) for `Text`, `Title`, `Stack`, Avatar, list/row compounds. Prefer `wrap` / `whiteSpace` / `maxWidth` / `lineHeight` / Stack `fullWidth` / `expandChildren` / `maxWidth` / align props over inventing CSS. Confirm names in `api.yaml` — invent no APIs.
 2. **Theme tokens** — spacing/color from theme contract (`--space-*`, semantic colors). No reinvented padding gaps below spacing floor in design [layout.md](../viraui-design/layout.md).
 3. **Environment** — RTL / breakpoints / dark via design [responsive.md](../viraui-design/responsive.md) + setup — no ad-hoc media in fix.
 4. **App chrome CSS** — only when public props cannot express it. Then **viraui-design** Step 0 CSS rewrite + [verify.md](../viraui-design/verify.md).
@@ -30,10 +30,10 @@ Truncation / overflow without accessible name or hover-only actions → note in 
 | **Wrap** | Names, titles user must identify — prefer `Text`/`Title` `wrap`; 2 lines OK; 4 ⇒ column too narrow |
 | **Truncate end** | Secondary metadata (role, preview) — pair with `title` / tooltip / detail view |
 | **Truncate middle** | Values that differ at end (files, emails, paths, hashes) |
-| **Clamp** | Multi-line card previews — `line-clamp` only via public prop if units expose it; else justify chrome CSS after ladder |
+| **Clamp** | Multi-line card previews — `line-clamp` only via public prop if the DSDS document + `api.yaml` expose it; else justify chrome CSS after ladder |
 | **Never truncate** | Numbers, amounts, dates, compared values — give them room |
 
-Confirm `wrap` / `whiteSpace` / `maxWidth` / `lineHeight` in [typography.md](../viraui-design/typography.md) + text/title units.
+Confirm `wrap` / `whiteSpace` / `maxWidth` / `lineHeight` in [typography.md](../viraui-design/typography.md) + `text` / `title` DSDS documents + `api.yaml`.
 
 ## Signature table
 
@@ -41,13 +41,13 @@ Confirm `wrap` / `whiteSpace` / `maxWidth` / `lineHeight` in [typography.md](../
 | --------------------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Avatar/icon squished to oval | Flex child shrinking | Avatar / fixed-size part: let row Stack not shrink it — content-sized sibling + `expandChildren` on text column (Stack [layout.md](../viraui-design/layout.md)); invent no `flex-shrink: 0` first |
 | Text overflows box | Text column cannot shrink/wrap | `Text` `wrap` / `whiteSpace` / `maxWidth`; Stack text column with `expandChildren` + measure — [typography.md](../viraui-design/typography.md) |
-| Email/URL past the edge | No break opportunities | `Text` wrap/`whiteSpace` props for that node; confirm units before CSS `overflow-wrap` |
+| Email/URL past the edge | No break opportunities | `Text` wrap/`whiteSpace` props for that node; confirm in the DSDS document + `api.yaml` before CSS `overflow-wrap` |
 | Trailing ••• / button clipped | Middle ate the row | Stack row: text column grows (`expandChildren`), action stays content-sized (`data-grow="false"` if needed) |
 | Badge wraps two lines | Badge allowed to shrink | Keep badge content-sized; decide what yields (name wrap vs truncate) |
 | Avatar adrift vs multi-line name | Cross-axis center on tall rows | Stack `vAlign` top/start once text wraps — [layout.md](../viraui-design/layout.md) |
 | Last row cut mid-glyph | Fixed height, no scroll/fade | Intended overflow + scroll affordance; no silent clip |
 | Mid-word breaks in heading | Aggressive break-all | Prefer wrap props that break only when needed |
-| Wrong initials / `�` | `.split` / `.charAt` | `Intl.Segmenter` graphemes; first+last; fallback icon — Avatar fallback path in units |
+| Wrong initials / `�` | `.split` / `.charAt` | `Intl.Segmenter` graphemes; first+last; fallback icon — Avatar fallback path in its DSDS document + `api.yaml` |
 | Orphaned `—` / empty role line | Placeholder for missing optional | Omit line, or reserve height intentionally |
 | “1 members” / “0 member” | Hardcoded plural | `Intl.PluralRules` or per-count strings |
 | Number jitter / column misalign | Proportional figures | Tabular nums via theme/type props if exposed; else justified chrome |

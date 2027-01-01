@@ -76,7 +76,7 @@ Never run `skills update` without an explicit yes. Never pass `-y`.
 | “Load breakui on every new form” | Explicit stress ask only              |
 | “`aaaa…` proves overflow”        | Plausible / schema-backed only        |
 | “Edit CSS so it breaks”          | Tests your edit, not the UI           |
-| “`min-width:0` first”            | Text/Stack props first — design units |
+| “`min-width:0` first”            | Text/Stack props first — DSDS document + `api.yaml` |
 | “Fix while reporting”            | Report → stop → fix on ask            |
 | “Read all breakui refs first”    | Hub + one ref                         |
 
