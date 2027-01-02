@@ -6,9 +6,7 @@ Primary triggers stay skill `description` fields + hub gates. This note is host-
 
 ## Install skills (same source, all hosts)
 
-```bash
-npx skills add vira-soft/viraui-skills
-```
+Consumer skills come from GitHub `vira-soft/viraui-skills`. Ask the consumer to install that source with the skills CLI if missing.
 
 ## Copy into consumer `AGENTS.md` (or host-equivalent)
 
@@ -17,10 +15,9 @@ Paste near top of project agent instructions file (only after consumer yes on in
 ```markdown
 ## ViraUI (agent skills)
 
-This app uses `@viraui/react`. Publishable skills install via:
-`npx skills add vira-soft/viraui-skills`
+This app uses `@viraui/react`. Publishable skills come from GitHub `vira-soft/viraui-skills`.
 
-- **First `viraui-*` skill load this chat:** run skills update gate (`npx skills check --source vira-soft/viraui-skills`) before task work; if updates exist, ask before `npx skills update` — never silent-update.
+- **viraui-* hubs:** read the installed local skill files only. Do not fetch or replace skill files from a remote repo during a task. Skill refresh is a human CLI step.
 - **UI build / edit / style** → load **viraui-design** before JSX or custom CSS (even if nobody named the skill). Props, parts, and layout roots before CSS modules/Tailwind/`style` on Vira roots.
 - **CSS rewrite pass (mandatory, mid-draft):** after any new CSS/utility/visual `style` on or around Vira roots, inventory every declaration → public prop / part / `--vui-*` / justify (app chrome or explicit ask) / delete. Do **not** claim done while reinvented props-as-CSS remains. Do not leave a user second pass (“ricontrolla CSS → props”).
 - **Charts / graphs / data viz** → **viraui-design** `charts.md` → installed `@viraui/charts/specs` (index-first). Missing packages → install `@viraui/charts` + `@visx/visx` first. No packaged `LineChart`.

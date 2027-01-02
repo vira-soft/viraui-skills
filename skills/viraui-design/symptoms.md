@@ -56,7 +56,7 @@ These cues used to live in hub `description` (≤1024 discovery budget). They st
 | `:global([data-stack-*])` / `--vui-stack-* !important` for padding/CLS  | [layout-shift.md](layout-shift.md) + [layout.md](layout.md) — Stack `vPadding`/`hPadding`; responsive → hook + `Partial` |
 | `!important` on `--vui-*` / theme spacing to “stabilize” layout         | [styling.md](styling.md) ladder — props first; `!important` only extreme last resort                                     |
 | Counter/button label width jitter                                       | [layout-shift.md](layout-shift.md) + [layout-shift-catalog.md](layout-shift-catalog.md)                                  |
-| `npm i playwright` / leave `shifts.cjs` tooling in the consumer         | [layout-shift.md](layout-shift.md) — IDE browser first; videos → consumer `out/layout-shift/` only                       |
+| `npm i playwright` / leave `shifts.cjs` tooling in the consumer         | [layout-shift.md](layout-shift.md) — user proof first; videos → consumer `out/layout-shift/` only                        |
 | Worst-case long strings / Demo·Worst harness                            | **viraui-breakui** (not CLS hunt)                                                                                        |
 
 ## Depth

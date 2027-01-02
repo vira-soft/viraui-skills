@@ -11,7 +11,7 @@ description: >-
 license: MIT
 metadata:
   author: Vira Software
-  version: '2026.12.16'
+  version: '2027.1.3'
 ---
 
 # viraui-breakui
@@ -22,17 +22,9 @@ Load on stress / worst-case / edge-case-**data** symptoms (see description). Rea
 
 Compose/API/layout → **viraui-design**. Skill owns break workflow + catalog; fixes via design props/Stack before inventing CSS.
 
-## Before anything — skills update gate
+## Before anything — local skill files only
 
-**Once per chat session** (first `viraui-*` hub load). Skip if this session already recorded `skills update: current|updated|declined|skipped`.
-
-1. Run `npx skills check --source vira-soft/viraui-skills` (fallback: `npx skills check`).
-2. Updates available → **STOP**. Ask whether to update `viraui-*` skills now. Do not start task work.
-3. Yes → `npx skills update --source vira-soft/viraui-skills` (never `-y` / auto-yes), then **re-read this hub** from the new install. Cite `skills update: updated`.
-4. No → cite `skills update: declined` and continue.
-5. Already current → cite `skills update: current`. Check failed / offline / CLI missing → cite `skills update: skipped — check failed` and continue (do not block the task).
-
-Never run `skills update` without an explicit yes. Never pass `-y`.
+Read this hub and sibling refs from the **installed** skill folder. Do not fetch or replace skill files from a remote repo during a task. If the installed text looks stale, tell the user they can refresh skills themselves, then continue with the local hub.
 
 ## When to load
 

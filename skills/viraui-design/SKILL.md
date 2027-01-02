@@ -16,24 +16,16 @@ description: >-
 license: MIT
 metadata:
   author: Vira Software
-  version: '2026.12.16'
+  version: '2027.1.3'
 ---
 
 # viraui-design
 
 Thin router for `@viraui/react` (+ charts → `@viraui/charts`). When UI/task fit is ~1%+, **read this hub before JSX, CSS, or invented props.** Durable API → package specs; skill pages = discipline only. Any Agent Skills host — same hub, same gates.
 
-## Before anything — skills update gate
+## Before anything — local skill files only
 
-**Once per chat session** (first `viraui-*` hub load). Skip if this session already recorded `skills update: current|updated|declined|skipped`.
-
-1. Run `npx skills check --source vira-soft/viraui-skills` (fallback: `npx skills check`).
-2. Updates available → **STOP**. Ask whether to update `viraui-*` skills now. Do not start task work.
-3. Yes → `npx skills update --source vira-soft/viraui-skills` (never `-y` / auto-yes), then **re-read this hub** from the new install. Cite `skills update: updated`.
-4. No → cite `skills update: declined` and continue.
-5. Already current → cite `skills update: current`. Check failed / offline / CLI missing → cite `skills update: skipped — check failed` and continue (do not block the task).
-
-Never run `skills update` without an explicit yes. Never pass `-y`.
+Read this hub and sibling refs from the **installed** skill folder. Do not fetch or replace skill files from a remote repo during a task. If the installed text looks stale, tell the user they can refresh skills themselves, then continue with the local hub.
 
 ## Step 0 — size gate → coverage plan (when needed) + CSS rewrite
 
@@ -89,7 +81,7 @@ Build from Vira **parts + public props**. Index → DSDS documents + `api.yaml` 
 | Consumer `data-*`/vibrancy/elevation                                | [custom-attributes.md](custom-attributes.md)                                         |
 | Icons/glyph slots                                                   | [icons.md](icons.md)                                                                 |
 | Charts/graph/plot/data viz/`@viraui/charts`                         | [charts.md](charts.md) → install if missing → `@viraui/charts/specs`; no `LineChart` |
-| CLS / jump / reserve image·skeleton·async space                     | [layout-shift.md](layout-shift.md) → catalog; IDE browser first; temp script only    |
+| CLS / jump / reserve image·skeleton·async space                     | [layout-shift.md](layout-shift.md) → catalog; user proof first; temp script only     |
 | Excuses/STOP                                                        | [red-flags.md](red-flags.md)                                                         |
 | End of work                                                         | [verify.md](verify.md) — rewrite inventory + ship report; 0 critical                 |
 

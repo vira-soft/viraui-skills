@@ -10,13 +10,7 @@ npx skills add vira-soft/viraui-skills
 
 ## Update
 
-On first `viraui-*` hub load each chat, agents run an **update gate**: `npx skills check --source vira-soft/viraui-skills`, ask before applying (never `-y` / silent update), then:
-
-```bash
-npx skills update --source vira-soft/viraui-skills
-```
-
-Manual refresh anytime:
+Skill refresh is a **human** CLI step. Publishable hubs read installed local files only; they do not fetch or replace skills from a remote repo during a task.
 
 ```bash
 npx skills check --source vira-soft/viraui-skills

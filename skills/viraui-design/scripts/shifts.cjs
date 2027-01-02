@@ -1,10 +1,11 @@
 // ViraUI layout-shift hunter (Mattia Astorino) — FALLBACK only for
-// viraui-design layout-shift.md. Prefer the IDE/agent browser first (no
-// consumer deps). If you run this script: use a disposable temp directory
-// (copy this file + config there; npm i playwright-core there). Keep
-// before/after (compare) proof videos into the consumer's out/layout-shift/;
-// delete the rest (script/config/auth/playwright/node_modules) when the hunt
-// ends — never leave tooling in the consumer app.
+// viraui-design layout-shift.md. Prefer user-provided proof first; host-browser
+// inspect of the local app only when the user asks (no consumer deps). If you
+// run this script: use a disposable temp directory (copy this file + config
+// there; install measure helpers there only after asking). Keep before/after
+// (compare) proof videos into the consumer's out/layout-shift/; delete the rest
+// (script/config/auth/playwright/node_modules) when the hunt ends — never leave
+// tooling in the consumer app.
 //
 // Load every route on a slow connection with the cache disabled, at mobile
 // and desktop widths, and record every layout shift: when it happened, how

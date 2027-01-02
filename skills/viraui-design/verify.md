@@ -145,7 +145,7 @@ Depth → [charts.md](charts.md).
 - [ ] [layout-shift.md](layout-shift.md) loaded when images, embeds, skeletons, async sections, live counts, or label-swapping controls are in the tree — **or** when the user asked CLS / jumpy / layout-shift audit.
 - [ ] Final size reserved before content arrives (`AspectRatio` on media child / intrinsic dimensions; prefer `Skeleton.Overlay` over real trees; tabular-nums / reserved width; stable field helper/`error` line) — confirm DSDS doc + `api.yaml`.
 - [ ] **No** hide / fade / delay / blanket `min-height: 100vh` to mask a shift.
-- [ ] Hunt mode: slow+cold+two widths; causes from [layout-shift-catalog.md](layout-shift-catalog.md); measure via **IDE/agent browser first**; `shifts.cjs` only from a disposable temp dir if needed; expected user motion ≠ shift.
+- [ ] Hunt mode: slow+cold+two widths; causes from [layout-shift-catalog.md](layout-shift-catalog.md); measure via **user-provided proof first**; host-browser inspect of the local app only when the user asks; `shifts.cjs` only from a disposable temp dir if needed; expected user motion ≠ shift.
 - [ ] Hunt cleanup: tooling gone (deps/scripts/config/auth); **before/after proof videos** (or screenshots) saved **in the consumer** under `out/layout-shift/` (or named path) and cited ([layout-shift.md](layout-shift.md) Phase 7).
 - [ ] Ship report notes prevention applied **or** hunt table + consumer proof paths + measure rung + cleanup when CLS was the ask.
 

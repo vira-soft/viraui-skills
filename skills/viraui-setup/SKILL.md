@@ -15,26 +15,18 @@ description: >-
 license: MIT
 metadata:
   author: Vira Software
-  version: '2026.12.16'
+  version: '2027.1.3'
 ---
 
 # viraui-setup
 
-Consumer bootstrap for `@viraui/react`. Load when setup, theme, preflight, or root-provider symptoms match — **not** for routine UI compose (→ **viraui-design**). Portable across Agent Skills hosts via `npx skills add vira-soft/viraui-skills`.
+Consumer bootstrap for `@viraui/react`. Load when setup, theme, preflight, or root-provider symptoms match — **not** for routine UI compose (→ **viraui-design**). Portable across Agent Skills hosts. Consumer skills come from GitHub `vira-soft/viraui-skills`.
 
 Durable bootstrap facts → `@viraui/react/specs/foundation/bootstrap.dsds.yaml`. This hub = thin checklist + router.
 
-## Before anything — skills update gate
+## Before anything — local skill files only
 
-**Once per chat session** (first `viraui-*` hub load). Skip if this session already recorded `skills update: current|updated|declined|skipped`.
-
-1. Run `npx skills check --source vira-soft/viraui-skills` (fallback: `npx skills check`).
-2. Updates available → **STOP**. Ask whether to update `viraui-*` skills now. Do not start task work.
-3. Yes → `npx skills update --source vira-soft/viraui-skills` (never `-y` / auto-yes), then **re-read this hub** from the new install. Cite `skills update: updated`.
-4. No → cite `skills update: declined` and continue.
-5. Already current → cite `skills update: current`. Check failed / offline / CLI missing → cite `skills update: skipped — check failed` and continue (do not block the task).
-
-Never run `skills update` without an explicit yes. Never pass `-y`.
+Read this hub and sibling refs from the **installed** skill folder. Do not fetch or replace skill files from a remote repo during a task. If the installed text looks stale, tell the user they can refresh skills themselves, then continue with the local hub.
 
 ## When to load
 
@@ -67,7 +59,7 @@ Routine UI compose → **viraui-design**. Chart compose after packages exist →
 
 ## Setup checklist
 
-1. Agent skills: `npx skills add vira-soft/viraui-skills`. **Ask** whether to paste [agents-project-note.md](agents-project-note.md) into consumer `AGENTS.md` (recommended belt — CSS rewrite gate without naming viraui-design). Paste only after yes.
+1. Agent skills: GitHub `vira-soft/viraui-skills`. If skills are missing, ask the consumer to install them. **Ask** whether to paste [agents-project-note.md](agents-project-note.md) into consumer `AGENTS.md` (recommended belt — CSS rewrite gate without naming viraui-design). Paste only after yes. Do not fetch remote skill files into this session.
 2. Install `@viraui/react` + peers (`react`, `react-dom`, `@base-ui/react`). `@viraui/icons` optional.
 3. **Ask charts intent** (early) — yes → default `@viraui/charts` + `@visx/visx`; no → skip; unanswered → blocked. Detail → [bootstrap.md](bootstrap.md). Later compose → design [charts.md](../viraui-design/charts.md) → `@viraui/charts/specs`.
 4. **Ask** default foundation vs App Studio `theme.css` — no foundation/fonts until answered — [theme.md](theme.md).

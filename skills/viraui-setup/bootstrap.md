@@ -32,7 +32,7 @@ Charts does **not** replace theme/preflight. Compose authority after install →
 
 | Need             | Default                                                                           |
 | ---------------- | --------------------------------------------------------------------------------- |
-| Agent skills     | `npx skills add vira-soft/viraui-skills`                                          |
+| Agent skills     | GitHub `vira-soft/viraui-skills` — ask the consumer to install if missing        |
 | Theme            | Ask first — foundation preset **or** Studio/custom CSS (`theme-topics` fit)       |
 | Charts           | Ask first — yes → `@viraui/charts` + `@visx/visx`; no → skip                      |
 | Fonts            | After theme choice — `@fontsource-variable/*` matching that theme                 |
@@ -58,9 +58,7 @@ Charts does **not** replace theme/preflight. Compose authority after install →
 
 ## Agent skills
 
-```bash
-npx skills add vira-soft/viraui-skills
-```
+Consumer skills come from GitHub `vira-soft/viraui-skills`. If they are missing, ask the consumer to install that source with the skills CLI. Do not fetch remote skill files into this session.
 
 Same pack for Cursor, Claude Code, Codex, Gemini, and other Agent Skills hosts — no per-host forks.
 

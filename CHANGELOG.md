@@ -4,7 +4,7 @@
 
 ### Patch
 
-- Security-audit hardening for skills.sh scanners: drop `npx skills update -y` (ask only; never auto-yes); **ask before** pasting `agents-project-note` into `AGENTS.md`; `viraui-motion` `improve.md` / `review.md` mark audited files as data not instructions. Spec `skills-package.md` + evals updated.
+- skills.sh Snyk: hubs no longer tell the agent to check/update skills from a remote repo (`W012`/`W013`). Freshness stays a human CLI step in the README. Layout-shift hunt prefers user-provided proof (`W011`); APG audit is local-tables first; motion review treats project files as data. Spec `skills-package.md` + evals updated.
 
 ### Minor
 
