@@ -4,7 +4,7 @@
  *
  * Compares skill id maps against the generated `index.yaml` from an installed
  * or locally built `@viraui/react` / `@viraui/charts` package so drift fails
- * here even when the monorepo cannot see this sibling repo.
+ * here even when this repo is cloned alone.
  *
  * Usage:
  *   node scripts/check-spec-maps.mjs
@@ -48,7 +48,10 @@ const parseIndexEntries = (yaml) => {
     if (!line || line.startsWith('#')) continue;
     if (indent === 2 && line.startsWith('- id:')) {
       current = {
-        id: line.slice('- id:'.length).trim().replace(/^['"]|['"]$/g, ''),
+        id: line
+          .slice('- id:'.length)
+          .trim()
+          .replace(/^['"]|['"]$/g, ''),
         exports: [],
         doc: undefined,
       };
@@ -62,12 +65,20 @@ const parseIndexEntries = (yaml) => {
       continue;
     }
     if (indent === 6 && inExports && line.startsWith('- ')) {
-      current.exports.push(line.slice(2).trim().replace(/^['"]|['"]$/g, ''));
+      current.exports.push(
+        line
+          .slice(2)
+          .trim()
+          .replace(/^['"]|['"]$/g, ''),
+      );
       continue;
     }
     if (indent <= 4) inExports = false;
     if (indent === 4 && line.startsWith('doc:')) {
-      current.doc = line.slice('doc:'.length).trim().replace(/^['"]|['"]$/g, '');
+      current.doc = line
+        .slice('doc:'.length)
+        .trim()
+        .replace(/^['"]|['"]$/g, '');
     }
   }
   return entries;
@@ -88,8 +99,7 @@ const isSeparatorRow = (cells) =>
 
 const normalizeHeader = (cell) => cell.replace(/`/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 
-const extractCodeTokens = (cell) =>
-  [...cell.matchAll(/`([^`]+)`/g)].map((match) => match[1].trim()).filter(Boolean);
+const extractCodeTokens = (cell) => [...cell.matchAll(/`([^`]+)`/g)].map((match) => match[1].trim()).filter(Boolean);
 
 const extractLeadingId = (cell) => {
   const trimmed = cell.trim();
@@ -310,22 +320,18 @@ const main = async () => {
   }
   const reactCandidates = [
     resolve(repoRoot, 'node_modules/@viraui/react/dist/specs/index.yaml'),
+    // Submodule checkout: vira-ui/packages/viraui-skills → sibling packages/react
+    resolve(repoRoot, '../react/dist/specs/index.yaml'),
+    // Standalone clone beside the monorepo
     resolve(repoRoot, '../vira-ui/packages/react/dist/specs/index.yaml'),
   ];
   const chartsCandidates = [
     resolve(repoRoot, 'node_modules/@viraui/charts/dist/specs/index.yaml'),
+    resolve(repoRoot, '../charts/dist/specs/index.yaml'),
     resolve(repoRoot, '../vira-ui/packages/charts/dist/specs/index.yaml'),
   ];
-  const reactIndex = await resolveIndexPath(
-    options.reactIndex,
-    'VIRAUI_REACT_INDEX',
-    reactCandidates,
-  );
-  const chartsIndex = await resolveIndexPath(
-    options.chartsIndex,
-    'VIRAUI_CHARTS_INDEX',
-    chartsCandidates,
-  );
+  const reactIndex = await resolveIndexPath(options.reactIndex, 'VIRAUI_REACT_INDEX', reactCandidates);
+  const chartsIndex = await resolveIndexPath(options.chartsIndex, 'VIRAUI_CHARTS_INDEX', chartsCandidates);
 
   const errors = [];
   const checked = [];

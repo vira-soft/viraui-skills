@@ -55,7 +55,7 @@ pnpm run check:spec-maps
 node scripts/check-spec-maps.mjs --react-index path/to/react/index.yaml --charts-index path/to/charts/index.yaml
 ```
 
-The script auto-discovers `node_modules/@viraui/{react,charts}/dist/specs/index.yaml` (and the sibling monorepo `../vira-ui/packages/*/dist/specs/index.yaml` when present). It skips a package only when no index can be found; an explicit missing `--*-index` path fails.
+The script auto-discovers `node_modules/@viraui/{react,charts}/dist/specs/index.yaml`. When this repo is the `vira-ui` submodule `packages/viraui-skills`, it also looks at sibling `../react` and `../charts` dist specs. A standalone clone beside the monorepo still finds `../vira-ui/packages/*/dist/specs/index.yaml`. It skips a package only when no index can be found; an explicit missing `--*-index` path fails.
 
 `viraui-design` auto-loads on UI task fit even when the user never names the skill; when it composes a screen it loads `viraui-motion` (hub, then matching ref). `viraui-setup` loads for setup/bootstrap symptoms only; `viraui-a11y` loads on audit/debug ask (or from `viraui-design` accessibility). `viraui-breakui` loads on stress-test / worst-case data asks — not on ordinary compose.
 
