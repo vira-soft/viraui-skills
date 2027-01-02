@@ -6,8 +6,15 @@
     "Agents omit prefers-reduced-motion overrides",
     "Agents load entire motion folder instead of hub + one ref",
     "Agents skip motion when transition/hover/overlay symptoms match because user never said viraui-design",
-    "Agents reach for Framer/Vaul/Sonner as default for Vira sheets or gestures",
-    "Agents keep 'gentler' motion under prefers-reduced-motion instead of transition/animation none"
+    "Agents reach for Framer/GSAP/Vaul/Sonner as default stack for Vira sheets, toasts, or gestures",
+    "Agents install or add `motion` (formerly framer-motion) silently when CSS/WAAPI cannot express the behavior, instead of STOP and ASK the user",
+    "Agents keep 'gentler' motion under prefers-reduced-motion instead of transition/animation none",
+    "Agents wait for an interrupted animation to finish, or queue the click, instead of reading interrupt.md and fixing the cause",
+    "Agents cite improve.md / opportunities.md instead of audit.md / find.md after the ref rename",
+    "Agents treat a motion-diff review as write/fix work instead of read-only Block/Approve",
+    "Agents steal APG keyboard audits or CLS / layout-shift hunts when interrupt/review/jump wording appears",
+    "Agents edit source or create plans/ during read-only audit/find, or skip the mode: X / one-question ambiguity rule",
+    "Agents sprinkle will-change or reach for motion before diagnosing properties and main-thread causes in performance mode"
   ],
   "queries": [
     {
@@ -89,19 +96,68 @@
     },
     {
       "query": "What could be animated on this checkout screen — and what should not?",
-      "should_trigger": true
+      "should_trigger": true,
+      "notes": "Find missing motion — find.md"
     },
     {
       "query": "Audit existing motion in the dashboard CSS modules",
-      "should_trigger": true
+      "should_trigger": true,
+      "notes": "Audit roadmap — audit.md"
     },
     {
       "query": "Review this PR's hover and overlay animation changes",
-      "should_trigger": true
+      "should_trigger": true,
+      "notes": "Motion diff review — review.md, read-only Block/Approve"
     },
     {
       "query": "App feels over-animated — remove motion that shouldn't exist",
-      "should_trigger": true
+      "should_trigger": true,
+      "notes": "Remove over-animation — remove.md"
+    },
+    {
+      "query": "Animation jumps, restarts, and ignores clicks when interrupted halfway",
+      "should_trigger": true,
+      "notes": "Interrupt — interrupt.md; do not wait for animation to finish"
+    },
+    {
+      "query": "Close button does nothing until the drawer open animation finishes",
+      "should_trigger": true,
+      "notes": "Interrupt — clicks ignored mid-flight"
+    },
+    {
+      "query": "Give me an audit roadmap of existing motion in this app",
+      "should_trigger": true,
+      "notes": "Audit roadmap of existing motion"
+    },
+    {
+      "query": "Find missing motion on this checkout screen",
+      "should_trigger": true,
+      "notes": "Find missing motion — find.md"
+    },
+    {
+      "query": "Remove over-animation from the dashboard — too much motion",
+      "should_trigger": true,
+      "notes": "Remove over-animation"
+    },
+    {
+      "query": "CSS cannot express this spring — should we install motion?",
+      "should_trigger": true,
+      "notes": "Library rule — STOP and ASK before adding `motion`; never Framer/GSAP/Vaul/Sonner stack"
+    },
+    {
+      "query": "Tabs indicator drops frames during navigation — should I add will-change?",
+      "should_trigger": true,
+      "notes": "Performance mode — performance.md; diagnose properties before will-change"
+    },
+    {
+      "query": "Our motion feels off and the app feels static — fix the animations",
+      "should_trigger": true,
+      "notes": "Ambiguous bad vs missing vs too much motion — ask one question, then route audit/find/remove"
+    },
+    {
+      "query": "Review the step transition so it never restarts from zero when clicked again",
+      "should_trigger": true,
+      "notes": "Interrupt symptoms in a review ask — interrupt.md / review.md"
     },
     {
       "query": "Bootstrap @viraui/react in Remix root",
@@ -162,6 +218,31 @@
       "query": "Show three divergent layout variants behind a picker",
       "should_trigger": false,
       "notes": "viraui-explore — explicit explore, not motion"
+    },
+    {
+      "query": "APG audit Tabs keyboard — arrow keys interrupt focus mid-pattern",
+      "should_trigger": false,
+      "notes": "Near-miss — interrupt wording must not steal viraui-a11y"
+    },
+    {
+      "query": "Hunt CLS — content jumps when images and skeleton swap",
+      "should_trigger": false,
+      "notes": "Near-miss — jump/CLS hunt is viraui-design layout-shift, not interrupt"
+    },
+    {
+      "query": "Review this PR for APG keyboard support on Tabs",
+      "should_trigger": false,
+      "notes": "Near-miss — review wording must not steal viraui-a11y"
+    },
+    {
+      "query": "Find missing aria-expanded on Accordion",
+      "should_trigger": false,
+      "notes": "Near-miss — find missing must not steal viraui-a11y or design compose"
+    },
+    {
+      "query": "Our query cache drops frames and feels laggy on large lists",
+      "should_trigger": false,
+      "notes": "Near-miss — performance/drops-frames wording must not steal viraui-design layout-shift/compose"
     }
   ]
 }

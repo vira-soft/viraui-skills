@@ -1,21 +1,19 @@
-**Read when:** Naming motion effect from vague description (“what’s it called when…”). Not for building — then [build.md](build.md).
-
 # Vocabulary
 
-Return best glossary term first; 1–2 alternates if close. Keep answers short. After naming, point builders to matching motion router row (tokens still [speed.md](speed.md) / [timing.md](timing.md)).
+Naming only — not building; if the user asks to build, go to [build.md](build.md). Return the best glossary term first; 1–2 alternates if close. Keep answers short. After naming, point builders to the matching motion router row (tokens still [speed.md](speed.md) / [timing.md](timing.md)).
 
 ## Entrances & exits
 
 - **Fade in / Fade out** — Opacity appear/disappear.
 - **Slide in** — Enter sliding from edge.
 - **Scale in** — Grow smaller→full, often + fade.
-- **Pop in** — Appear w/ slight overshoot.
+- **Pop in** — Appear with slight overshoot.
 - **Reveal** — Uncover via clip-path/mask.
 - **Enter / Exit** — Motion when added/removed from tree.
 
 ## Sequencing
 
-- **Stagger** — Cascade w/ small delays between items → [choreography.md](choreography.md).
+- **Stagger** — Cascade with small delays between items → [choreography.md](choreography.md).
 - **Orchestration** — Coordinated multi-element timing.
 - **Delay / Duration / Fill mode / Keyframes / Interpolation** — Timing primitives; Vira durations = `--duration-*`.
 - **Stepped animation** — Discrete steps (e.g. countdown).
@@ -43,24 +41,16 @@ Return best glossary term first; 1–2 alternates if close. Keep answers short. 
 ## Feedback
 
 - **Hover effect / Press feedback / Hold to confirm / Drag / Drag to reorder / Swipe to dismiss / Rubber-banding** → [gestures.md](gestures.md) when pointer-driven.
-- **Shake / Wiggle** — Error jitter; Vira: `--easing-wiggle` only when appropriate ([animations.md](animations.md)).
+- **Shake / Wiggle** — Error jitter; use only when appropriate ([animations.md](animations.md)).
 - **Ripple** — Expanding tap confirm (rare in Vira product UI).
 
 ## Easing language → tokens
 
-| Spoken | Prefer |
-| ---------------------- | ------------------------------------------- |
-| Ease-out entrance/exit | `--easing-entrance` / `--easing-exit` |
-| On-screen move | `--easing-standard` |
-| Elastic / overshoot | `--easing-elastic` (evocative / press only) |
-| Wiggle | `--easing-wiggle` |
-| Linear | Constant motion only (spinners, hold fill) |
-
-Do not invent parallel `--ease-*` forks. Authority: [timing.md](timing.md).
+Map spoken easing words to `--easing-*` in [timing.md](timing.md) and never invent parallel `--ease-*` forks. Authority: [timing.md](timing.md).
 
 ## Spring language
 
-Springs = physics metaphors. On ViraUI screens prefer token CSS/WAAPI; gesture release may need velocity-aware settle ([gestures.md](gestures.md)) without mandating spring library.
+Springs = physics metaphors. On ViraUI screens prefer token CSS/WAAPI; gesture release may need velocity-aware settle ([gestures.md](gestures.md)) without mandating a spring library. The only allowed JS animation library is `motion`, only if necessary and only after **STOP + ASK** the user.
 
 ## Performance words
 
@@ -72,8 +62,7 @@ Springs = physics metaphors. On ViraUI screens prefer token CSS/WAAPI; gesture r
 
 ## Gotchas
 
-- Naming ≠ implementing; after term, stop unless asked to build.
-- Do not load whole motion folder.
+- Naming ≠ implementing; after the term, stop unless asked to build.
 
 ## Validation
 

@@ -25,7 +25,7 @@ These cues used to live in hub `description` (≤1024 discovery budget). They st
 | Raw HTML `div`/`header` + `display:flex`/`display:grid`/CSS columns     | [layout.md](layout.md) — Stack/Grid/Masonry                                                                              |
 | CSS/Tailwind `gap`/`padding` on Stack/Surface/Grid/Masonry/Bleed        | [layout.md](layout.md) — public spacing props                                                                            |
 | `style`/CSS `paddingBlock*`/`paddingInline*`/one-side padding           | [layout.md](layout.md) — `hPadding`/`vPadding` `[start, end]` tuples                                                     |
-| Wrapper `Stack` only to pad/`fullWidth` a `Separator`                   | [layout.md](layout.md) + `separator` DSDS document + `api.yaml` — Separator owns `hPadding`/`vPadding`/`fullWidth`                            |
+| Wrapper `Stack` only to pad/`fullWidth` a `Separator`                   | [layout.md](layout.md) + `separator` DSDS document + `api.yaml` — Separator owns `hPadding`/`vPadding`/`fullWidth`       |
 | `style`/CSS `justify-content`/`align-items`/`safe center` on Stack      | [layout.md](layout.md) — `hAlign`/`vAlign` with prefer-`safe` content-position                                           |
 | `width:100%`/`w-full`/size-fill `className` on Button or other controls | [layout.md](layout.md) — Stack `fullWidth`/`expandChildren` or control `fullWidth`                                       |
 | `height:100%`/`block-size:100%` on panels/Stack children                | [layout.md](layout.md) — Stack `fullHeight` + `expandChildren` + stretch                                                 |
@@ -44,6 +44,7 @@ These cues used to live in hub `description` (≤1024 discovery budget). They st
 | Hover/overlay/press CSS without motion tokens                           | **viraui-motion**                                                                                                        |
 | Drag/swipe/sheet feel/mobile PWA gesture lag                            | **viraui-motion** → `gestures.md`                                                                                        |
 | Animation jank/dropped frames/`transition: all`                         | **viraui-motion** → `performance.md`                                                                                     |
+| Animation jumps/restarts or ignores clicks when interrupted halfway     | **viraui-motion** → `interrupt.md`                                                                                       |
 | Stagger/multi-element entrance feels mechanical or slow                 | **viraui-motion** → `choreography.md`                                                                                    |
 | Stress-test/worst-case data/Demo·Worst harness/overflow from data       | **viraui-breakui** (not this skill’s compose path)                                                                       |
 | Show N directions/explore variants/prototype picker (explicit ask)      | **viraui-explore** (explicit only — not ambient compose)                                                                 |

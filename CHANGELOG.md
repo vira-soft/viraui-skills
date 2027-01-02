@@ -8,6 +8,7 @@
 
 ### Minor
 
+- `viraui-motion`: keyed six-way skill — `review`, `audit`, `find`, `remove`, `interrupt`, `performance` (`improve.md` → `audit.md`, `opportunities.md` → `find.md`, new `interrupt.md`). Framer/GSAP/Vaul wording replaced by Vira parts + tokens; JS animation library is only `motion`, and only after asking the user. Evals + spec registry updated.
 - All `viraui-*` hubs: **skills update gate** before task work — once per chat, `npx skills check --source vira-soft/viraui-skills`, ask before `npx skills update` (never silent). Touches every `SKILL.md`, setup `agents-project-note.md`, README, evals, and `vira-ui` `docs/skills-package.md`.
 
 ### Patch
