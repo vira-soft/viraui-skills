@@ -102,6 +102,26 @@ Sheet Surface: `hPadding` / `vPadding` / `radius` (defaults `l` / `l` / `l`). Pa
 
 Don't wrap `Menu` in `Popover` — Menu owns portal, positioning, keyboard. Confirm parts in the `components/menu` DSDS document + `api.yaml`.
 
+## Context Menu
+
+Pointer / long-press / host context commands. Open host can be almost any region (`Trigger` default `div`; `render` allowed). Keep the same actions on a visible control — Context Menu is enhancement-only.
+
+```tsx
+<ContextMenu>
+  <ContextMenu.Trigger>
+    <Surface hPadding="m" vPadding="m">
+      <Text>Project card</Text>
+    </Surface>
+  </ContextMenu.Trigger>
+  <ContextMenu.Popup>
+    <ContextMenu.Item>Rename</ContextMenu.Item>
+    <ContextMenu.Item>Duplicate</ContextMenu.Item>
+  </ContextMenu.Popup>
+</ContextMenu>
+```
+
+Do not mix `Menu.*` parts into a Context Menu tree. Do not wrap `ContextMenu` in `Popover` — Popup already owns portal and positioning. Confirm parts in the `components/context-menu` DSDS document + `api.yaml`.
+
 ## SplitButton
 
 Default action beside a related overlay. Chrome (`size` / `variant` / `radius` / pair `disabled` / `fullWidth`) lives on `SplitButton`. The opener is `SplitButton.Trigger` for both overlays. Do not wrap `SplitButton.Trigger` in `Menu.Trigger` or `Popover.Trigger`. Command lists use Menu; free-layout content uses Popover.

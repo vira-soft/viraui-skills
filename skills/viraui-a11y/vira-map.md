@@ -36,6 +36,7 @@ Base: `https://www.w3.org/WAI/ARIA/apg/patterns/<id>/`
 | `Dialog`                                                      | Dialog (Modal)                      | https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ |
 | `Disclosure`                                                  | Disclosure                          | https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/   |
 | `Menu`                                                        | Menu Button                         | https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/  |
+| `ContextMenu`                                                 | Menu                                | https://www.w3.org/WAI/ARIA/apg/patterns/menu/         |
 | `SplitButton`                                                 | Button + Menu Button, or Button + Popover disclosure | https://www.w3.org/WAI/ARIA/apg/patterns/button/ · https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/ · https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/ |
 | `OTPField`                                                    | n/a (Base UI OTP labeling)          | —                                                      |
 | `NumberField`                                                 | n/a (Base UI Number Field labeling) | —                                                      |

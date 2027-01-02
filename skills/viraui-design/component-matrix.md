@@ -33,15 +33,16 @@ Ids below are package folder/index ids (co-located exports share parent folder �
 
 ## Overlays and notifications
 
-| Need                      | Component | Specs id  |
-| ------------------------- | --------- | --------- |
-| Bottom sheet/focused task | `Dialog`  | `dialog`  |
-| Anchored contextual panel | `Popover` | `popover` |
-| Action/account menu       | `Menu`    | `menu`    |
-| Hover/focus hint          | `Tooltip` | `tooltip` |
-| Transient notification    | `Toast`   | `toast`   |
+| Need                                         | Component     | Specs id       |
+| -------------------------------------------- | ------------- | -------------- |
+| Bottom sheet/focused task                    | `Dialog`      | `dialog`       |
+| Anchored contextual panel                    | `Popover`     | `popover`      |
+| Action/account menu                          | `Menu`        | `menu`         |
+| Pointer / long-press / host context commands | `ContextMenu` | `context-menu` |
+| Hover/focus hint                             | `Tooltip`     | `tooltip`      |
+| Transient notification                       | `Toast`       | `toast`        |
 
-**Dialog vs Popover:** Dialog interrupts with sheet + scrim; Popover anchors for lightweight context. **Menu** owns portal + list keyboard — do not wrap Menu in Popover.
+**Dialog vs Popover:** Dialog interrupts with sheet + scrim; Popover anchors for lightweight context. **Menu** is button-anchored (and handle-detached) command lists. **Context Menu** is pointer / long-press / host context commands. Neither wraps in Popover — each owns portal + list keyboard. Do not mix `Menu.*` parts into a Context Menu tree.
 
 ## Layout and structure
 
